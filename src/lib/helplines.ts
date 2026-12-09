@@ -9,7 +9,7 @@
  * That is the point: when a number changes, as one national line's did in 2024, it changes here once
  * and every site that embeds the card is right the next time it loads.
  *
- * Only what the app already treats as the national lines: Tele-MANAS and 112.
+ * Only what the app already treats as the national lines: Tele-MANAS, 112 and the 14446 de-addiction helpline.
  * Never add a number that has not been checked against an official source.
  */
 import { createTranslator } from "@/lib/i18n/dictionaries";
@@ -25,7 +25,7 @@ import { BASE_URL } from "@/lib/seo/alternates";
 export const HELPLINES_CHECKED = "2026-10-11";
 
 export type HelplineEntry = {
-  id: "tele-manas" | "emergency";
+  id: "tele-manas" | "emergency" | "de-addiction";
   name: string;
   /** What to dial, with no spaces or hyphens: safe to put straight into `tel:`. */
   number: string;
@@ -71,6 +71,12 @@ export function buildHelplineCard(locale: Locale = DEFAULT_LOCALE): HelplineCard
         name: t("support.emergencyName"),
         number: HELPLINES.india.emergency,
         detail: t("support.emergencyDetail")
+      },
+      {
+        id: "de-addiction",
+        name: t("support.deaddictionName"),
+        number: HELPLINES.india.deaddiction,
+        detail: t("support.deaddictionDetail")
       }
     ],
     notice: t("safety.notMedicalBody"),

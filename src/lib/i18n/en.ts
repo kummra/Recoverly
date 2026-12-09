@@ -385,7 +385,7 @@ export const en: Dictionary = {
     "If you drink heavily or every day, stopping suddenly can be medically dangerous — withdrawal can cause seizures or delirium tremens. Please see a doctor before you quit and only reduce or stop under medical supervision. Recoverly will never push you to quit cold turkey.",
   "faq.q3": "Is my data private?",
   "faq.a3":
-    "Yes. Your records, goals, and chats are tied to your own account and are not visible to anyone else, unless you choose to share a summary, to be counted in an organisation's anonymous total, or to share with a clinic's team (all are optional and off until you turn them on). Data is encrypted in transit and at rest, and we never sell or share your personal information. You can permanently delete everything from Settings → Delete account at any time.",
+    "Yes. Your records, goals, and chats are tied to your own account and are not visible to anyone else, unless you choose to share a summary, to be counted in an organisation's anonymous total, or to share with a clinic's team (all are optional and off until you turn them on). Data is encrypted in transit and at rest, and we never sell your personal information. You can permanently delete everything from Settings → Delete account at any time.",
   "faq.q4": "How does the AI coach work?",
   "faq.a4":
     "When you chat, your message is sent through a secure server to an AI model that replies with non-judgmental support. It is designed to avoid medical advice and to point you to real help when needed. It is a companion for motivation and reflection — not a clinician.",
@@ -446,7 +446,7 @@ export const en: Dictionary = {
     "Your account data is stored in Firebase and scoped to your authenticated identity. Records are encrypted in transit and at rest.",
   "privacy.s3Title": "AI conversations",
   "privacy.s3Body":
-    "AI requests are sent through secure server routes, where your identity is verified before any reply. API keys are never exposed to clients. Your conversation history is stored in Firestore under your account.",
+    "AI requests are sent through secure server routes, where your identity is verified before any reply. API keys are never exposed to clients. Your conversation history is stored in Firestore under your account. To write each reply, the coach sends your message and the recent part of that conversation to Groq, an outside company that runs the AI model. We do not add your name, email address or drink records, but anything you type in the chat is included.",
   "privacy.s4Title": "Data deletion",
   "privacy.s4Body":
     "You can permanently delete your account and all associated data at any time from Settings → Delete account. This removes your drink records, goals, and AI chat history, and cannot be undone.",
@@ -489,7 +489,7 @@ export const en: Dictionary = {
   "privacy.s17Title": "The monthly question",
   "privacy.s17Body":
     "Some organisations that receive the monthly total also ask one fixed question once a month: whether you feel you could ask for help with drinking without being judged, answered from 1 to 5. We write the question, and an organisation cannot change it or add its own. This happens only if the programme offers it, you are counted, and you tick that box, and you can untick it at any time in Settings. You can also skip any month, and then nothing is sent. When you answer, your device sends only the number and the programme's code, in a signed-in request, and we add one to a count for that answer and that month. We keep no name, no account, no time and no list of who answered. The organisation sees the results only when at least 20 people answered that month, as the number of answers rounded to the nearest 5, the share who answered 4 or 5 rounded to the nearest 5 per cent, and the average to one decimal place, and never who answered or what any one person said. Answers already added cannot be taken back, but they identify nobody.",
-  "privacy.lastUpdated": "Last updated: November 2026",
+  "privacy.lastUpdated": "Last updated: December 2026",
   "privacy.s8Title": "Enquiries from organisations",
   "privacy.s8Body":
     "If an organisation contacts us through the form on the For organisations page, we keep the name, work email, organisation, role and message they type, to reply to them and to keep a record of our conversation. We do not sell these details or use them for advertising. We keep them for as long as we need them for that, and we delete them whenever the person asks.",
@@ -498,7 +498,7 @@ export const en: Dictionary = {
     "For a privacy question, to ask us to delete or correct something you sent us, or for a business enquiry, write to {email}. This address is for questions, not emergencies. If you need help right now, please see the Support & helplines page.",
   "privacy.s5Title": "Third parties",
   "privacy.s5Body":
-    "We do not sell or share your personal data with third parties. Analytics, if any, are anonymized and aggregated. The only ways information about you reaches anyone else are ones you start yourself: sending a summary link to someone you trust, choosing to be counted in an organisation's anonymous total, or, where a clinic or community service offers it, sharing with its team. All are described below.",
+    "We do not sell your personal data. Companies that run parts of Recoverly for us handle it to do that job, including Groq for the AI coach. Analytics, if any, are anonymized and aggregated. The only ways information about you reaches anyone else are ones you start yourself: sending a summary link to someone you trust, choosing to be counted in an organisation's anonymous total, or, where a clinic or community service offers it, sharing with its team. All are described below.",
   "terms.title": "Terms of Use",
   "terms.s1Title": "Purpose",
   "terms.s1Body":
@@ -525,6 +525,9 @@ export const en: Dictionary = {
   "support.teleManasDetail": "24/7 national mental-health support",
   "support.emergencyName": "Emergency services",
   "support.emergencyDetail": "If you or someone else is in immediate danger",
+  "support.deaddictionName": "National de-addiction helpline",
+  "support.deaddictionDetail": "Government of India. Toll-free counselling and referral, for the person who drinks and for the family.",
+  "insight.noBaseline": "You have logged {ml} ml this month and nothing last month, so there is no percentage to compare yet. Noticing it is a useful first step.",
   "support.outsideIndia": "Outside India",
   "support.outsideIndiaBefore": "You can find a free, confidential helpline in your country at",
   "support.outsideIndiaAfter":

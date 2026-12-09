@@ -41,6 +41,9 @@ export const HELPLINES = {
     teleManas: "14416",
     teleManasAlt: "1-800-891-4416",
     emergency: "112",
+    // Ministry of Social Justice & Empowerment: counselling and referral, not an
+    // emergency line, so it stays out of the crisis message and the lock screen.
+    deaddiction: "14446",
   },
   internationalDirectoryUrl: "https://findahelpline.com",
 } as const;

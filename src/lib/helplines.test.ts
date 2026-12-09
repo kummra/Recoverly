@@ -11,7 +11,8 @@ describe("buildHelplineCard", () => {
     const card = buildHelplineCard("en");
     expect(card.helplines.map((h) => [h.id, h.number, h.alternateNumber])).toEqual([
       ["tele-manas", HELPLINES.india.teleManas, HELPLINES.india.teleManasAlt],
-      ["emergency", HELPLINES.india.emergency, undefined]
+      ["emergency", HELPLINES.india.emergency, undefined],
+      ["de-addiction", "14446", undefined]
     ]);
   });
 

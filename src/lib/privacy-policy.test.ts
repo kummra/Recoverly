@@ -211,3 +211,10 @@ describe("the choices on screen say what the policy says", () => {
     expect(en["programme.private"]).toMatch(/cannot see that you joined, what you log, or anything else about you/);
   });
 });
+
+describe("the policy names who the coach's messages go to", () => {
+  it.each(LOCALES)("names Groq in %s", (locale) => {
+    expect(DICTIONARIES[locale]["privacy.s3Body"]).toContain("Groq");
+    expect(DICTIONARIES[locale]["privacy.s5Body"]).toContain("Groq");
+  });
+});

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const LINK =
   "rounded underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-const EMBED_SNIPPET = `<iframe src="https://recoverly.co.in/embed/help?lang=en" title="Helplines for alcohol and mental health" width="100%" height="440" style="border:0;max-width:30rem" loading="lazy"></iframe>`;
+const EMBED_SNIPPET = `<iframe src="https://recoverly.co.in/embed/help?lang=en" title="Helplines for alcohol and mental health" width="100%" height="560" style="border:0;max-width:30rem" loading="lazy"></iframe>`;
 
 const PROMISES = [
   "Your organisation cannot see who joins your programme, or anything anyone logs. People use a support tool that their employer or college cannot watch.",

@@ -17,7 +17,7 @@ describe("GET /api/helplines", () => {
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     const body = await res.json();
     expect(body.country).toBe("IN");
-    expect(body.helplines.map((h: { number: string }) => h.number)).toEqual([HELPLINES.india.teleManas, HELPLINES.india.emergency]);
+    expect(body.helplines.map((h: { number: string }) => h.number)).toEqual([HELPLINES.india.teleManas, HELPLINES.india.emergency, HELPLINES.india.deaddiction]);
   });
 
   it("follows ?lang= and falls back to English", async () => {

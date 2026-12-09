@@ -332,15 +332,15 @@ the printable `/partners/toolkit/poster`, the 45-minute session outline and the 
 
 **The help card and feed** (`/embed/help`, `/api/helplines`, `lib/helplines.ts`, `lib/helplines-embed.ts`):
 the national lines as a small iframe card and as JSON, for the "licensing and the safety layer" line of the
-model. Only what the app itself treats as national lines (Tele-MANAS and 112), built from `lib/safety.ts`
+model. Only what the app itself treats as national lines (Tele-MANAS, 112 and the 14446 de-addiction line, which stays out of the crisis message and lock screen), built from `lib/safety.ts`
 and the reviewed dictionary text, so a change made there reaches every site that embeds it.
 - Update `HELPLINES_CHECKED` whenever the numbers are re-checked against official pages.
 - **Framing**: the blanket `X-Frame-Options: DENY` in `vercel.json` stays. `/embed/help` alone sends
   `Content-Security-Policy: … frame-ancestors *`, which modern browsers obey in preference to the old
   header, so only that page can be framed. After any change near headers, run the two `curl` checks in
   `docs/deploy-checklist.md` section 5. The card has no script, no form, no cookie and makes no request.
-- Never add a number that has not been checked against an official source. (The national de-addiction
-  helpline 14446 is the candidate; see the roadmap.)
+- Never add a number that has not been checked against an official source. (14446 was added on 10 Dec 2026;
+  its hours are not confirmed, so do not call it 24-hour.)
 
 **Enquiry alert** (`lib/notify.ts`): with `ENQUIRY_WEBHOOK_URL` set (a Slack or Discord webhook, https), a
 saved enquiry sends one line to the team's channel. The line says only the kind of organisation and where to

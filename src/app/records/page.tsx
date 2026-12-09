@@ -89,7 +89,7 @@ function RecordsContent() {
     );
   }
 
-  const improvementPositive = summary.improvementPercent > 0;
+  const improvementPositive = (summary.improvementPercent ?? 0) > 0;
 
   return (
     <div className="stagger-children space-y-6">
@@ -202,7 +202,7 @@ function StatCard({
   color
 }: {
   title: string;
-  value: number;
+  value: number | null;
   unit: string;
   icon: React.ComponentType<{ className?: string }>;
   color: StatColor;
@@ -217,7 +217,7 @@ function StatCard({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-xl font-bold">{value} <span className="text-sm font-normal text-muted-foreground">{unit}</span></p>
+        <p className="text-xl font-bold">{value ?? "—"} {value !== null && <span className="text-sm font-normal text-muted-foreground">{unit}</span>}</p>
       </CardContent>
     </Card>
   );

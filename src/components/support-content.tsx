@@ -17,6 +17,11 @@ const indiaHelplines = [
     nameKey: "support.emergencyName",
     detailKey: "support.emergencyDetail",
     numbers: [HELPLINES.india.emergency]
+  },
+  {
+    nameKey: "support.deaddictionName",
+    detailKey: "support.deaddictionDetail",
+    numbers: [HELPLINES.india.deaddiction]
   }
 ];
 

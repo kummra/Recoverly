@@ -32,7 +32,7 @@ describe("buildAnalytics", () => {
     const a = buildAnalytics([]);
     expect(a.currentMonthTotal).toBe(0);
     expect(a.previousMonthTotal).toBe(0);
-    expect(a.improvementPercent).toBe(0);
+    expect(a.improvementPercent).toBeNull();
     expect(a.dailyLineData).toEqual([]);
     expect(a.monthlyBarData).toHaveLength(6);
   });
@@ -54,9 +54,8 @@ describe("buildAnalytics", () => {
     expect(a.improvementPercent).toBeLessThan(0);
   });
 
-  it("projects six months from the daily average", () => {
-    const a = buildAnalytics([rec(300, thisMonth)]);
-    expect(a.projectionSixMonths).toBeGreaterThan(0);
+  it("gives no six-month projection from a single log", () => {
+    expect(buildAnalytics([rec(300, thisMonth)]).projectionSixMonths).toBeNull();
   });
 });
 
@@ -418,5 +417,21 @@ describe("buildSlipMoment", () => {
     const records = drank(3);
     expect(buildSlipMoment(records, "quit", now)?.runDays).toBe(2);
     expect(buildSlipMoment(records, "quit", addDays(now, 1))?.runDays).toBe(3);
+  });
+});
+
+describe("a month with nothing before it, and a projection from too little", () => {
+  const ago = (days: number) => ({ id: String(days), quantity: 200, type: "beer" as const, createdAt: new Date(Date.now() - days * 86400000) });
+
+  it("does not call a rise from zero stable", () => {
+    const summary = buildAnalytics([ago(0)]);
+    expect(summary.improvementPercent).toBeNull();
+    expect(suggestInsight(summary).key).toBe("insight.noBaseline");
+  });
+
+  it("projects only with two weeks of history and three logs", () => {
+    expect(buildAnalytics([ago(0)]).projectionSixMonths).toBeNull();
+    expect(buildAnalytics([ago(0), ago(1), ago(2)]).projectionSixMonths).toBeNull();
+    expect(buildAnalytics([ago(0), ago(7), ago(19)]).projectionSixMonths).toBe(5400);
   });
 });

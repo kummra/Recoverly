@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HeartHandshake, Sparkles, ArrowRight, BookOpen, Building2, TrendingDown, Calendar, Quote } from "lucide-react";
 
@@ -45,8 +45,14 @@ export default function HomePage() {
   const [monthlyTotal, setMonthlyTotal] = useState<number | null>(null);
   const [recordCount, setRecordCount] = useState(0);
 
-  const greetingKey = useMemo(getGreetingKey, []);
-  const dailyQuoteKey = useMemo(getDailyQuoteKey, []);
+  // Both depend on the reader's clock, which the server does not have, so they
+  // are filled in after the page loads (a mismatch is React error #418).
+  const [greetingKey, setGreetingKey] = useState<ReturnType<typeof getGreetingKey> | null>(null);
+  const [dailyQuoteKey, setDailyQuoteKey] = useState<ReturnType<typeof getDailyQuoteKey> | null>(null);
+  useEffect(() => {
+    setGreetingKey(getGreetingKey());
+    setDailyQuoteKey(getDailyQuoteKey());
+  }, []);
 
   useEffect(() => {
     if (!user) {
@@ -79,7 +85,7 @@ export default function HomePage() {
         <div className="relative">
           <div className="mb-2 flex items-center gap-2">
             <HeartHandshake className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-            <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{t(greetingKey)}</span>
+            <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{greetingKey ? t(greetingKey) : "\u00a0"}</span>
           </div>
           <h1 className="mb-3 text-2xl font-bold leading-tight sm:text-3xl">
             {(() => {
@@ -170,7 +176,7 @@ export default function HomePage() {
         </CardHeader>
         <CardContent>
           <p className="relative text-lg font-medium leading-relaxed text-foreground">
-            &ldquo;{t(dailyQuoteKey)}&rdquo;
+            {dailyQuoteKey ? <>&ldquo;{t(dailyQuoteKey)}&rdquo;</> : "\u00a0"}
           </p>
           <p className="mt-3 text-xs text-subtle">{t("home.quoteFooter")}</p>
         </CardContent>

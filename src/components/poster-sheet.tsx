@@ -25,6 +25,7 @@ export function PosterSheet({ settings }: { settings: PosterSettings }) {
   const address = shortUrl(url);
   const tele = HELPLINES.india.teleManas;
   const emergency = HELPLINES.india.emergency;
+  const deaddiction = HELPLINES.india.deaddiction;
 
   if (format === "cards") {
     return (
@@ -43,6 +44,9 @@ export function PosterSheet({ settings }: { settings: PosterSettings }) {
               {code && <p className="text-xs font-bold tracking-wider">{code}</p>}
               <p className="mt-1 text-xs">
                 {t("support.teleManasName")} {tele} · {t("support.emergencyName")} {emergency}
+              </p>
+              <p className="text-xs">
+                {t("support.deaddictionName")} {deaddiction}
               </p>
               {org && <p className="mt-1 text-[11px] text-neutral-600">{t("poster.orgLine", { org })}</p>}
               <p className="mt-1 text-[10px] text-neutral-500">{t("footer.disclaimer")}</p>
@@ -89,6 +93,12 @@ export function PosterSheet({ settings }: { settings: PosterSettings }) {
               {t("support.emergencyName")} {emergency}
             </strong>{" "}
             · {t("support.emergencyDetail")}
+          </p>
+          <p className="mt-1 text-sm">
+            <strong>
+              {t("support.deaddictionName")} {deaddiction}
+            </strong>{" "}
+            · {t("support.deaddictionDetail")}
           </p>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-neutral-600">{t("safety.notMedicalBody")}</p>

@@ -14,8 +14,10 @@ export type AnalyticsSummary = {
   currentMonthTotal: number;
   previousMonthTotal: number;
   dailyAverage: number;
-  improvementPercent: number;
-  projectionSixMonths: number;
+  /** null when last month has nothing logged: there is no percentage of zero. */
+  improvementPercent: number | null;
+  /** null until there is enough history for a projection to mean anything. */
+  projectionSixMonths: number | null;
   dailyLineData: Array<{ day: string; quantity: number }>;
   monthlyBarData: Array<{ month: string; total: number }>;
 };
@@ -39,12 +41,19 @@ export function buildAnalytics(records: DrinkRecord[]): AnalyticsSummary {
 
   const daysElapsed = Math.max(differenceInCalendarDays(now, currentStart) + 1, 1);
   const dailyAverage = currentMonthTotal / daysElapsed;
-  const projectionSixMonths = Math.round(dailyAverage * 30 * 6);
+  // From the last 30 days, not the month so far (one drink on the 1st would be
+  // multiplied by 180), and only with two weeks of history and three logs.
+  const historyDays = records.length
+    ? differenceInCalendarDays(now, new Date(Math.min(...records.map((item) => item.createdAt.getTime())))) + 1
+    : 0;
+  const recent = records.filter((item) => differenceInCalendarDays(now, item.createdAt) < 30);
+  const projectionSixMonths =
+    historyDays >= 14 && recent.length >= 3 ? Math.round((sumQuantities(recent) / Math.min(historyDays, 30)) * 30 * 6) : null;
 
   const improvementPercent =
     previousMonthTotal > 0
       ? Number((((previousMonthTotal - currentMonthTotal) / previousMonthTotal) * 100).toFixed(1))
-      : 0;
+      : null;
 
   const dayMap = new Map<string, number>();
   for (const record of currentMonthRecords) {
@@ -407,6 +416,8 @@ export function suggestInsight(summary: AnalyticsSummary): {
   params?: Record<string, string | number>;
 } {
   if (summary.currentMonthTotal === 0) return { key: "insight.none" };
+  if (summary.improvementPercent === null)
+    return { key: "insight.noBaseline", params: { ml: summary.currentMonthTotal } };
   if (summary.improvementPercent > 0)
     return { key: "insight.down", params: { percent: summary.improvementPercent } };
   if (summary.improvementPercent < 0) return { key: "insight.up" };
