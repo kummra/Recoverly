@@ -1,3 +1,4 @@
+import { bandGu } from "@/lib/i18n/band/gu";
 import { circleGu } from "@/lib/i18n/circle/gu";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -900,5 +901,6 @@ export const gu: Dictionary = {
   "common.tryAgain": "કૃપા કરીને ફરી પ્રયાસ કરો.",
   "common.optional": "(વૈકલ્પિક)",
   "common.language": "ભાષા",
-  ...circleGu
+  ...circleGu,
+  ...bandGu
 };

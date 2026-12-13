@@ -1,3 +1,4 @@
+import { bandTe } from "@/lib/i18n/band/te";
 import { circleTe } from "@/lib/i18n/circle/te";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -898,5 +899,6 @@ export const te: Dictionary = {
   "common.tryAgain": "దయచేసి మళ్లీ ప్రయత్నించండి.",
   "common.optional": "(ఐచ్ఛికం)",
   "common.language": "భాష",
-  ...circleTe
+  ...circleTe,
+  ...bandTe
 };

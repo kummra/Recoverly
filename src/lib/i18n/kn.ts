@@ -1,3 +1,4 @@
+import { bandKn } from "@/lib/i18n/band/kn";
 import { circleKn } from "@/lib/i18n/circle/kn";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -901,5 +902,6 @@ export const kn: Dictionary = {
   "common.tryAgain": "ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "common.optional": "(ಐಚ್ಛಿಕ)",
   "common.language": "ಭಾಷೆ",
-  ...circleKn
+  ...circleKn,
+  ...bandKn
 };

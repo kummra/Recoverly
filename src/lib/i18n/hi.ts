@@ -1,3 +1,4 @@
+import { bandHi } from "@/lib/i18n/band/hi";
 import { circleHi } from "@/lib/i18n/circle/hi";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -916,5 +917,6 @@ export const hi: Dictionary = {
   "common.tryAgain": "कृपया फिर से प्रयास करें।",
   "common.optional": "(वैकल्पिक)",
   "common.language": "भाषा",
-  ...circleHi
+  ...circleHi,
+  ...bandHi
 };
