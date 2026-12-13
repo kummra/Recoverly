@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { KIND_LABELS, ORG_KINDS, PLANS, planAllows } from "@/lib/billing/catalogue";
 import { useAuth } from "@/hooks/use-auth";
+import { loadAccountChoice, saveAccountType } from "@/lib/account-type";
 import { type Prices, confirmCheckout, createOrg, createProgramme, getOverview, getPrices, makeRollupKey, openBillingPortal, privateLink, setEmailReports } from "@/lib/org/client";
 import type { PortalOverview } from "@/lib/org/model";
 
@@ -45,6 +46,8 @@ export function PortalContent() {
 
   const reload = useCallback(async () => {
     const result = await getOverview(await getIdToken());
+    // Someone who runs an organisation opens on the portal next time, with the organisation's menu.
+    if (result.ok && result.data.overview && loadAccountChoice() !== "organisation") saveAccountType("organisation");
     setLoad(result.ok ? { status: "ready", overview: result.data.overview } : { status: "error", message: result.message });
   }, [getIdToken]);
 
