@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { firestoreCircleStore } from "@/lib/circle-firestore";
-import { EXTRAS_MAX_CHARS, SNAPSHOT_MAX_CHARS, listOwnLinks, lookupCode, startSharing, stopSharing, updateSharing } from "@/lib/circle-service";
+import { EXTRAS_MAX_CHARS, SNAPSHOT_MAX_CHARS, askForSupport, clearAsk, listOwnLinks, lookupCode, startSharing, stopSharing, updateSharing } from "@/lib/circle-service";
 import { adminDb, isAdminConfigured } from "@/lib/firebase-admin";
 import { LIMITS, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import { getUserIdFromRequest } from "@/lib/server-auth";
@@ -38,7 +38,11 @@ export async function GET(request: NextRequest) {
   }
 }
 
-/** `{ action: "lookup", code }`, `{ action: "start", code, label, sections, snapshot, extras, autoUpdate, understood }` or `{ action: "update", id, label, sections, snapshot, extras, autoUpdate? }`. */
+/**
+ * `{ action: "lookup", code }`, `{ action: "start", code, label, sections, snapshot, extras, autoUpdate, understood }`,
+ * `{ action: "update", id, label, sections, snapshot, extras, autoUpdate? }`, `{ action: "ask", ask }` (ask everyone the
+ * person shares with for support, one of the fixed `ASKS`) or `{ action: "ask-clear" }` (take it back).
+ */
 export async function POST(request: NextRequest) {
   try {
     if (!isAdminConfigured || !adminDb) return unavailable();
@@ -68,6 +72,13 @@ export async function POST(request: NextRequest) {
       const sends = rateLimit(`circle-send:${uid}`, LIMITS.circleSend.limit, LIMITS.circleSend.windowMs);
       if (!sends.allowed) return tooManyRequests(sends.retryAfter);
     }
+
+    if (body.action === "ask") {
+      const asks = rateLimit(`circle-ask:${uid}`, LIMITS.circleAsk.limit, LIMITS.circleAsk.windowMs);
+      if (!asks.allowed) return tooManyRequests(asks.retryAfter);
+      return answer(await askForSupport(store, uid, body, now), (value) => ({ ok: true, ...value }));
+    }
+    if (body.action === "ask-clear") return answer(await clearAsk(store, uid, now), () => ({ ok: true }));
 
     if (body.action === "lookup") return answer(await lookupCode(store, uid, body.code, now), (supporter) => ({ supporter }));
     if (body.action === "start") return answer(await startSharing(store, uid, body, now), (value) => ({ ok: true, ...value }));
