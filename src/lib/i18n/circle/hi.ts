@@ -195,5 +195,17 @@ export const circleHi: Record<string, string> = {
   "circle.tooMuch.step3": "उन्हें गर्म रखें।",
   "circle.tooMuch.step4": "उन्हें और शराब या कॉफ़ी न दें, ठंडे पानी से न नहलाएँ, और उन्हें चलने को मजबूर न करें।",
   "circle.tooMuch.step5": "अगर वे होश में हैं और निगल सकते हैं, तो घूँट-घूँट पानी दें।",
-  "circle.tooMuch.callButton": "{emergency} पर कॉल करें"
+  "circle.tooMuch.callButton": "{emergency} पर कॉल करें",
+
+  "circle.newBadge": "पिछली बार देखने के बाद नया",
+  "circle.milestone": "{name} ने लगातार {days} दिन बिना शराब के पूरे कर लिए हैं।",
+  "circle.milestoneYear": "{name} लगातार एक साल या उससे ज़्यादा समय से बिना शराब के हैं।",
+  "circle.milestoneHint": "आज एक प्यारा शब्द बहुत मायने रख सकता है। आप नीचे से एक भेज सकते हैं।",
+  "circle.slipTitle": "अगर वे फिर से पी लें",
+  "circle.slipBody": "एक ड्रिंक से उनकी प्रगति खत्म नहीं होती। शांत रहें, उन्हें दोष न दें, और अगले दिन फिर से शुरू करने में उनकी मदद करें। फिसलने पर गाइड में और जानकारी है।",
+  "circle.slipLink": "फिसलने पर गाइड पढ़ें",
+  "circle.notesTitle": "अगली बार के लिए नोट्स",
+  "circle.notesHint": "सिर्फ़ इसी डिवाइस पर रखे जाते हैं, कभी उन्हें या हमें नहीं भेजे जाते, और आपके खाते के साथ मिट जाते हैं। उनके सारांश के साथ प्रिंट होते हैं।",
+  "circle.notesLabel": "{name} के बारे में आपके नोट्स",
+  "circle.notesSaved": "इस डिवाइस पर सेव हो गया"
 };

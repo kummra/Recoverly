@@ -195,5 +195,17 @@ export const circleGu: Record<string, string> = {
   "circle.tooMuch.step3": "તેમને ગરમ રાખો.",
   "circle.tooMuch.step4": "તેમને વધુ દારૂ કે કૉફી ન આપો, ઠંડા પાણીથી ન નવડાવો, અને ચાલવા માટે મજબૂર ન કરો.",
   "circle.tooMuch.step5": "જો તેઓ ભાનમાં હોય અને ગળી શકે, તો ઘૂંટડે-ઘૂંટડે પાણી આપો.",
-  "circle.tooMuch.callButton": "{emergency} પર કૉલ કરો"
+  "circle.tooMuch.callButton": "{emergency} પર કૉલ કરો",
+
+  "circle.newBadge": "છેલ્લે જોયા પછી નવું",
+  "circle.milestone": "{name} એ સતત {days} દિવસ દારૂ વગર પૂરા કર્યા છે.",
+  "circle.milestoneYear": "{name} સતત એક વર્ષ કે તેથી વધુ સમયથી દારૂ વગર છે.",
+  "circle.milestoneHint": "આજે એક પ્રેમાળ શબ્દ ઘણો મહત્ત્વનો બની શકે. તમે નીચેથી એક મોકલી શકો છો.",
+  "circle.slipTitle": "જો તેઓ ફરી પી લે",
+  "circle.slipBody": "એક ડ્રિંકથી તેમની પ્રગતિ ભૂંસાઈ જતી નથી. શાંત રહો, તેમને દોષ ન આપો, અને બીજા દિવસે ફરી શરૂ કરવામાં તેમની મદદ કરો. લપસવા વિશેની માર્ગદર્શિકામાં વધુ માહિતી છે.",
+  "circle.slipLink": "લપસવા વિશેની માર્ગદર્શિકા વાંચો",
+  "circle.notesTitle": "આગલી વખત માટેની નોંધો",
+  "circle.notesHint": "ફક્ત આ જ ઉપકરણ પર રાખવામાં આવે છે, ક્યારેય તેમને કે અમને મોકલાતી નથી, અને તમારા ખાતા સાથે ભૂંસાઈ જાય છે. તેમના સારાંશ સાથે પ્રિન્ટ થાય છે.",
+  "circle.notesLabel": "{name} વિશે તમારી નોંધો",
+  "circle.notesSaved": "આ ઉપકરણ પર સેવ થયું"
 };

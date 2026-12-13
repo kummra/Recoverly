@@ -202,5 +202,17 @@ export const circleEn: Record<string, string> = {
   "circle.tooMuch.step3": "Keep them warm.",
   "circle.tooMuch.step4": "Do not give them more alcohol, coffee or a cold shower, and do not make them walk.",
   "circle.tooMuch.step5": "If they are awake and can swallow, give them sips of water.",
-  "circle.tooMuch.callButton": "Call {emergency}"
+  "circle.tooMuch.callButton": "Call {emergency}",
+
+  "circle.newBadge": "New since you last looked",
+  "circle.milestone": "{name} has reached {days} alcohol-free days in a row.",
+  "circle.milestoneYear": "{name} has been alcohol-free for a year or more in a row.",
+  "circle.milestoneHint": "A kind word today could mean a lot. You can send one below.",
+  "circle.slipTitle": "If they have a slip",
+  "circle.slipBody": "One drink does not undo their progress. Stay calm, do not blame them, and help them start again the next day. The guide on slips explains more.",
+  "circle.slipLink": "Read the guide on slips",
+  "circle.notesTitle": "Notes for next time",
+  "circle.notesHint": "Kept only on this device, never sent to them or to us, and deleted with your account. Printed with their summary.",
+  "circle.notesLabel": "Your notes about {name}",
+  "circle.notesSaved": "Saved on this device"
 };
