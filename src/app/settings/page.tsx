@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, AlertCircle, User, Shield, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
+import { useAccountKind } from "@/components/account-kind-provider";
+import { AccountSettings, OtherPagesCard } from "@/components/account-settings";
 import { DataManagement } from "@/components/data-management";
 import { FeedbackCard } from "@/components/feedback-card";
 import { useT } from "@/components/i18n-provider";
@@ -31,9 +33,16 @@ import { MAX_WEEKLY_GOAL_ML, goalSchema } from "@/lib/schemas";
 export default function SettingsPage() {
   return (
     <ProtectedRoute>
-      <SettingsContent />
+      <SettingsForAccount />
     </ProtectedRoute>
   );
+}
+
+/** Each kind of account has its own settings (`lib/account-kind.ts`): a supporter or an organisation has no goals or reminders. */
+function SettingsForAccount() {
+  const kind = useAccountKind();
+  if (!kind.ready) return <p className="text-sm text-muted-foreground">&nbsp;</p>;
+  return kind.type === "member" ? <SettingsContent /> : <AccountSettings />;
 }
 
 function SettingsContent() {
@@ -225,6 +234,8 @@ function SettingsContent() {
           {user && <ProgrammeEditor userId={user.uid} />}
 
           {user && <SaiyamBand />}
+
+          <OtherPagesCard />
 
           <LanguageSettings />
 
