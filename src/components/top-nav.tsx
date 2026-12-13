@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Home, LayoutDashboard, BarChart3, Bot, Settings, Menu, X, LogOut, LogIn, LifeBuoy, ClipboardCheck, Lock } from "lucide-react";
+import { Home, LayoutDashboard, BarChart3, Bot, Settings, Menu, X, LogOut, LogIn, LifeBuoy, ClipboardCheck, Lock, Users, BookOpen } from "lucide-react";
 
 import { useAppLock } from "@/components/app-lock-context";
 import { Logo } from "@/components/logo";
+import { useAccountType } from "@/hooks/use-account-type";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -22,12 +23,26 @@ const navItems = [
   { href: "/settings", labelKey: "nav.settings", icon: Settings }
 ];
 
+/**
+ * For someone who supports a person (`lib/account-type.ts`): their own page, the guides and the
+ * helplines. The tracking pages are for the person in recovery, so they are not offered here,
+ * though nothing stops a supporter who is also cutting down from opening them.
+ */
+const circleNavItems = [
+  { href: "/", labelKey: "nav.home", icon: Home },
+  { href: "/circle", labelKey: "nav.circle", icon: Users },
+  { href: "/learn", labelKey: "nav.learn", icon: BookOpen },
+  { href: "/support", labelKey: "nav.support", icon: LifeBuoy }
+];
+
 export function TopNav() {
   const t = useT();
   const pathname = usePathname();
   const { user, signOutUser } = useAuth();
   const lock = useAppLock();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const accountType = useAccountType();
+  const items = user && accountType === "circle" ? circleNavItems : navItems;
 
   return (
     <header className="mb-6 rounded-2xl border border-border bg-surface-muted px-4 py-3 backdrop-blur-md">
@@ -39,13 +54,13 @@ export function TopNav() {
 
         {/* Desktop nav */}
         <nav aria-label={t("nav.primary")} className="hidden gap-1 text-sm text-body md:flex">
-          {navItems.map((item) => {
+          {items.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={pathname === item.href || (item.href === "/circle" && pathname.startsWith("/circle/")) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-1.5 rounded-xl px-3 py-2 transition-all hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   pathname === item.href && "bg-surface text-foreground shadow-sm"
@@ -102,7 +117,7 @@ export function TopNav() {
       {/* Mobile nav drawer */}
       {mobileOpen && (
         <nav className="mt-3 flex flex-col gap-1 border-t border-border pt-3 md:hidden" aria-label={t("nav.mobile")}>
-          {navItems.map((item) => {
+          {items.filter((item) => item.href !== "/support").map((item) => {
             const Icon = item.icon;
             return (
               <Link
