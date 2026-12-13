@@ -26,7 +26,7 @@ import { buildWeeklyReview } from "@/lib/weekly-review";
 
 export default function DashboardPage() {
   return (
-    <ProtectedRoute>
+    <ProtectedRoute memberOnly="redirect">
       <DashboardContent />
     </ProtectedRoute>
   );

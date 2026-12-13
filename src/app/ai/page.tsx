@@ -21,7 +21,7 @@ import { AI_CONTEXT_WINDOW } from "@/lib/schemas";
 
 export default function AIPage() {
   return (
-    <ProtectedRoute>
+    <ProtectedRoute memberOnly>
       <AIContent />
     </ProtectedRoute>
   );

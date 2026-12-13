@@ -617,6 +617,17 @@ doctor or organisation owner; currently we only have features for alcohol users"
   and which menu shows (`lib/account-type.ts`, `recoverly:account-type` in localStorage, nothing kept for the default). It is never
   a permission. Organisations go to the existing portal; supporters go to `/circle`, where they choose a role
   (`family`, `supporter`, `doctor`) and a name, kept server-side in `circleProfiles/{uid}`.
+- **Each kind of account has its own pages** (13 Dec 2026, the owner: "separate pages and separate dashboards and separate
+  everything for each user"). `lib/account-kind.ts` works out the kind: the browser's choice wins; with none, an account with an
+  organisation or a supporter page, and **nothing logged of its own** (`hasOwnTrackingData`: one drink, a goal or a reason), opens
+  as that kind. Logged data always keeps the tracking pages, because hiding someone's own tracking is the worse mistake. The
+  facts are read once per visit in memory only (`AccountKindProvider`), never written to the browser. Each kind gets its own menu
+  (`top-nav.tsx`: a supporter gets the page for their role, Guides, Support, Settings; an organisation the portal, Toolkit,
+  Guides, Support, Settings), home card, footer links and settings (`AccountSettings`: account, language, lock, sign-in,
+  delete; no goals, reminders, plans or band). The tracking pages (`MEMBER_ONLY_PATHS`) use `<ProtectedRoute memberOnly>`,
+  which shows a supporter or an organisation the way to their own page and a "Use this account to track my own drinking"
+  button (`chooseOwnTracking`, the one time "member" is kept in the browser); `/dashboard` sends them straight there. Visiting
+  a supporter page or the portal sets the choice back. It is still never a permission: every route checks the account.
 - **Only the person starts sharing** (`lib/circle-service.ts`, `startSharing`). A supporter makes a code (8 characters from an
   alphabet with no look-alikes, `circleCodes`, 48 hours, one at a time); the code opens nothing. The person types it on `/report`
   (`CircleShare`), sees the supporter's name and **self-declared** role (the screen says we do not check it), ticks what to share

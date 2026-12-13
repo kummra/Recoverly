@@ -55,7 +55,7 @@ const MAX_NOTES = 1000;
  */
 export default function ReportPage() {
   return (
-    <ProtectedRoute>
+    <ProtectedRoute memberOnly>
       <ReportContent />
     </ProtectedRoute>
   );

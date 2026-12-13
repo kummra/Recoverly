@@ -1,5 +1,6 @@
 import { bandMl } from "@/lib/i18n/band/ml";
 import { circleMl } from "@/lib/i18n/circle/ml";
+import { rolesMl } from "@/lib/i18n/roles/ml";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /** Malayalam (മലയാളം). Respectful "നിങ്ങൾ" register. Helpline digits stay Latin. */
@@ -910,5 +911,6 @@ export const ml: Dictionary = {
   "common.optional": "(ഐച്ഛികം)",
   "common.language": "ഭാഷ",
   ...circleMl,
-  ...bandMl
+  ...bandMl,
+  ...rolesMl
 };

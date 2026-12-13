@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HeartHandshake, Sparkles, ArrowRight, BookOpen, Building2, TrendingDown, Calendar, Quote } from "lucide-react";
 
+import { useAccountKind } from "@/components/account-kind-provider";
 import { HomeAbout } from "@/components/home-about";
 import { useI18n } from "@/components/i18n-provider";
 import { useAuth } from "@/hooks/use-auth";
+import { homeForKind } from "@/lib/account-kind";
 import { getDrinkRecords } from "@/lib/firestore";
 import { learnPath } from "@/lib/seo/alternates";
 import { Badge } from "@/components/ui/badge";
@@ -42,6 +44,10 @@ function getDailyQuoteKey() {
 export default function HomePage() {
   const { t, locale } = useI18n();
   const { user } = useAuth();
+  const kind = useAccountKind();
+  // Someone's own figures, only for an account that tracks its own drinking; a supporter or an organisation gets their own page instead.
+  const tracking = Boolean(user) && kind.ready && kind.type === "member";
+  const elsewhere = Boolean(user) && kind.ready && kind.type !== "member";
   const [monthlyTotal, setMonthlyTotal] = useState<number | null>(null);
   const [recordCount, setRecordCount] = useState(0);
 
@@ -55,7 +61,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (!user) {
+    if (!user || !tracking) {
       setMonthlyTotal(null);
       setRecordCount(0);
       return;
@@ -73,7 +79,7 @@ export default function HomePage() {
       setRecordCount(0);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.uid]);
+  }, [user?.uid, tracking]);
 
   return (
     <div className="stagger-children space-y-6">
@@ -110,7 +116,7 @@ export default function HomePage() {
               {t("home.badgeProgress")}
             </Badge>
             <Badge variant="outline">{t("home.badgeCalm")}</Badge>
-            {user && (
+            {tracking && (
               <Button asChild size="sm" className="gap-1.5">
                 <Link href="/dashboard">
                   {t("home.logCheckIn")}
@@ -118,12 +124,31 @@ export default function HomePage() {
                 </Link>
               </Button>
             )}
+
           </div>
         </div>
       </section>
 
-      {/* Stats row for logged-in users */}
-      {user && (
+      {/* A supporter or an organisation: the way to their own page, in place of someone's own figures. */}
+      {elsewhere && (
+        <Card className="border-emerald-500/20">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base">{t(kind.type === "organisation" ? "roles.homeOrganisationTitle" : "roles.homeCircleTitle")}</CardTitle>
+            <CardDescription className="leading-relaxed">{t(kind.type === "organisation" ? "roles.homeOrganisation" : "roles.homeCircle")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild size="sm" className="gap-1.5">
+              <Link href={homeForKind(kind)}>
+                {t(kind.type === "organisation" ? "roles.goPortal" : "roles.goHome")}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Someone's own figures: only for an account that tracks its own drinking. */}
+      {tracking && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="border-emerald-500/20 bg-emerald-50 dark:bg-emerald-950/20">
             <CardHeader className="pb-2">

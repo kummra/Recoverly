@@ -1,5 +1,6 @@
 import { bandMr } from "@/lib/i18n/band/mr";
 import { circleMr } from "@/lib/i18n/circle/mr";
+import { rolesMr } from "@/lib/i18n/roles/mr";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /** Marathi (मराठी). Respectful "तुम्ही" register. Helpline digits stay Latin. */
@@ -900,5 +901,6 @@ export const mr: Dictionary = {
   "common.optional": "(पर्यायी)",
   "common.language": "भाषा",
   ...circleMr,
-  ...bandMr
+  ...bandMr,
+  ...rolesMr
 };

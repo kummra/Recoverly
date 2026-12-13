@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { useAccountKind } from "@/components/account-kind-provider";
 import { useI18n } from "@/components/i18n-provider";
 import { LanguageLinks } from "@/components/language-links";
+import { useAuth } from "@/hooks/use-auth";
+import { homeForKind } from "@/lib/account-kind";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
 import { isTranslatedRoute, learnPath, localisedPath } from "@/lib/seo/alternates";
 
@@ -33,6 +36,10 @@ export function SiteFooter() {
   const { t, locale: preferred } = useI18n();
   const locale = useLinkLocale(preferred);
   const href = (route: string) => localisedPath(locale, route);
+  const { user } = useAuth();
+  const kind = useAccountKind();
+  // A supporter or an organisation is not offered the pages for tracking one's own drinking (`lib/account-kind.ts`).
+  const tracking = !user || (kind.ready && kind.type === "member");
 
   return (
     <footer className="mt-12 border-t border-border py-6 text-center text-xs text-subtle">
@@ -83,21 +90,31 @@ export function SiteFooter() {
           <Link href="/login" className={LINK}>
             {t("nav.login")}
           </Link>
-          <Link href="/dashboard" className={LINK}>
-            {t("nav.dashboard")}
-          </Link>
-          <Link href="/records" className={LINK}>
-            {t("nav.records")}
-          </Link>
-          <Link href="/assessment" className={LINK}>
-            {t("nav.assessment")}
-          </Link>
-          <Link href="/ai" className={LINK}>
-            {t("nav.ai")}
-          </Link>
-          <Link href="/report" className={LINK}>
-            {t("report.title")}
-          </Link>
+          {tracking ? (
+            <>
+              <Link href="/dashboard" className={LINK}>
+                {t("nav.dashboard")}
+              </Link>
+              <Link href="/records" className={LINK}>
+                {t("nav.records")}
+              </Link>
+              <Link href="/assessment" className={LINK}>
+                {t("nav.assessment")}
+              </Link>
+              <Link href="/ai" className={LINK}>
+                {t("nav.ai")}
+              </Link>
+              <Link href="/report" className={LINK}>
+                {t("report.title")}
+              </Link>
+            </>
+          ) : (
+            user && kind.ready && (
+              <Link href={homeForKind(kind)} className={LINK}>
+                {t(kind.type === "organisation" ? "nav.portal" : "nav.supporterPage")}
+              </Link>
+            )
+          )}
           <Link href="/settings" className={LINK}>
             {t("nav.settings")}
           </Link>

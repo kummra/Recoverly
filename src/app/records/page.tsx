@@ -16,7 +16,7 @@ import { type CravingEvent, type DrinkRecord, getCravingEvents, getDrinkRecords 
 
 export default function RecordsPage() {
   return (
-    <ProtectedRoute>
+    <ProtectedRoute memberOnly>
       <RecordsContent />
     </ProtectedRoute>
   );

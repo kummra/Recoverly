@@ -1,5 +1,6 @@
 import { bandGu } from "@/lib/i18n/band/gu";
 import { circleGu } from "@/lib/i18n/circle/gu";
+import { rolesGu } from "@/lib/i18n/roles/gu";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /** Gujarati (ગુજરાતી). Respectful "તમે" register. Helpline digits stay Latin. */
@@ -902,5 +903,6 @@ export const gu: Dictionary = {
   "common.optional": "(વૈકલ્પિક)",
   "common.language": "ભાષા",
   ...circleGu,
-  ...bandGu
+  ...bandGu,
+  ...rolesGu
 };

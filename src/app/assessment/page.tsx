@@ -22,7 +22,7 @@ import { learnPath } from "@/lib/seo/alternates";
 
 export default function AssessmentPage() {
   return (
-    <ProtectedRoute>
+    <ProtectedRoute memberOnly>
       <AssessmentContent />
     </ProtectedRoute>
   );
