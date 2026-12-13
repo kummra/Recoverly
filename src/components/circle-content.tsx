@@ -7,7 +7,7 @@ import { format } from "date-fns";
 import { AlertCircle, BookOpen, Check, Copy, HeartHandshake, KeyRound, Stethoscope, UserMinus, Users } from "lucide-react";
 
 import { CHEER_KEYS, ROLE_KEYS } from "@/components/circle-share";
-import { DoctorBoard, FamilyTools, FriendTools, MonthChangeLine } from "@/components/circle-tools";
+import { DoctorBoard, FamilyTools, FriendTools, MilestoneLine, MonthChangeLine, NewBadge, useNewSinceLastVisit } from "@/components/circle-tools";
 import { DeleteAccount } from "@/components/delete-account";
 import { useI18n } from "@/components/i18n-provider";
 import { CrisisHelpline, WithdrawalWarning } from "@/components/safety-notice";
@@ -237,15 +237,17 @@ export function CircleHub() {
 }
 
 /** The person's summary with what a family member or friend can do about it: a gentle line, kind messages, and stop. */
-export function PersonCard({ person, busy, onCheer, onRemove, extra }: { person: SupportedPerson; busy: boolean; onCheer: (cheer: Cheer) => void; onRemove: () => void; extra?: ReactNode }) {
+export function PersonCard({ person, busy, onCheer, onRemove, extra, isNew }: { person: SupportedPerson; busy: boolean; onCheer: (cheer: Cheer) => void; onRemove: () => void; extra?: ReactNode; isNew?: boolean }) {
   const { t } = useI18n();
   return (
     <div className="space-y-3">
+      {isNew && <NewBadge />}
       <CircleAlerts person={person} />
       <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })} />
       <CircleExtrasView person={person} />
       <div className="space-y-3 rounded-xl border border-border p-3 print:hidden">
         <MonthChangeLine snapshot={person.snapshot} />
+        <MilestoneLine person={person} withHint />
         {extra}
         <div className="space-y-2">
           <p className="text-sm font-medium">{t("circle.cheerTitle")}</p>
@@ -283,6 +285,8 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { state, load, run, busy, errorKey, setErrorKey, notice } = useSupporter();
+  // Who sent something new since this supporter last looked, worked out once per visit.
+  const fresh = useNewSinceLastVisit(state.status === "ready" ? state.view.people : null);
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -390,7 +394,7 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
       </Card>
 
       {page === "doctor" ? (
-        <DoctorBoard people={people} busy={busy} onRemove={remove} />
+        <DoctorBoard people={people} busy={busy} onRemove={remove} fresh={fresh} />
       ) : (
         <section className="space-y-4" aria-labelledby="circle-people-title">
           <h2 id="circle-people-title" className="text-base font-semibold">
@@ -399,7 +403,7 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
           {people.length === 0 ? (
             <p className="text-sm leading-relaxed text-muted-foreground">{t("circle.noPeople")}</p>
           ) : (
-            people.map((person) => <PersonCard key={person.id} person={person} busy={busy} onCheer={(key) => cheer(person.id, key)} onRemove={() => remove(person.id)} />)
+            people.map((person) => <PersonCard key={person.id} person={person} busy={busy} isNew={fresh.has(person.id)} onCheer={(key) => cheer(person.id, key)} onRemove={() => remove(person.id)} />)
           )}
         </section>
       )}
