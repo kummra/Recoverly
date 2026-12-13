@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, checkInPlan, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
+import { careKeys } from "@/lib/care";
 import { buildAppointmentIcs } from "@/lib/ics";
 import { HELPLINES } from "@/lib/safety";
 import { learnPath } from "@/lib/seo/alternates";
@@ -86,12 +87,13 @@ const stepsKey = (uid: string) => `recoverly:circle-steps:${uid}`;
 const seenKey = (uid: string) => `recoverly:circle-seen:${uid}`;
 const notesKey = (uid: string) => `recoverly:circle-notes:${uid}`;
 
-/** Forget what this device keeps for a supporter: ticked steps, when they last looked, a doctor's notes. Called when the account is deleted. */
+/** Forget what this device keeps for a supporter: ticked steps, when they last looked, a doctor's notes, and "My space" (`lib/care.ts`). Called when the account is deleted. */
 export function clearCircleSteps(uid: string): void {
   try {
     window.localStorage.removeItem(stepsKey(uid));
     window.localStorage.removeItem(seenKey(uid));
     window.localStorage.removeItem(notesKey(uid));
+    for (const key of Object.values(careKeys(uid))) window.localStorage.removeItem(key);
   } catch {
     /* nothing to clear */
   }
