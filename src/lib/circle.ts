@@ -173,6 +173,31 @@ export function monthChange(snapshot: ShareSnapshot): "less" | "more" | "same" |
   return "same";
 }
 
+/** Alcohol-free runs worth celebrating on a supporter's page. */
+export const MILESTONE_DAYS = [7, 14, 30, 60, 90, 180, 365] as const;
+
+/**
+ * The biggest milestone the person's current alcohol-free run has reached, from what they shared,
+ * or `null`. Only when they shared their progress and have logged at all, so an empty account is
+ * never celebrated. It uses the same day count their summary shows, so the two always agree.
+ */
+export function milestoneFor(snapshot: ShareSnapshot): number | null {
+  const progress = snapshot.progress;
+  if (!progress || !progress.since || progress.checkIns === 0) return null;
+  const reached = MILESTONE_DAYS.filter((days) => progress.currentStreakDays >= days);
+  return reached.length > 0 ? reached[reached.length - 1] : null;
+}
+
+/**
+ * Who has sent something new since the supporter last looked: a copy updated after the time
+ * kept for it, or a person not seen before. On a first visit (nothing kept) nobody is "new",
+ * so a new supporter is not shown a page full of badges.
+ */
+export function newSinceLastVisit(people: { id: string; updatedAt: number }[], seen: Record<string, number> | null): Set<string> {
+  if (!seen) return new Set();
+  return new Set(people.filter((person) => !(person.id in seen) || person.updatedAt > seen[person.id]).map((person) => person.id));
+}
+
 /** Small things a family member or friend can tick off this week. Kept on their own device only. */
 export const HELP_STEPS = ["calm", "praise", "plan", "ask", "self"] as const;
 export type HelpStep = (typeof HELP_STEPS)[number];
