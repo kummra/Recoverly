@@ -1,5 +1,6 @@
 import { bandPa } from "@/lib/i18n/band/pa";
 import { circlePa } from "@/lib/i18n/circle/pa";
+import { rolesPa } from "@/lib/i18n/roles/pa";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /** Punjabi (ਪੰਜਾਬੀ), Gurmukhi script. Respectful "ਤੁਸੀਂ" register. */
@@ -904,5 +905,6 @@ export const pa: Dictionary = {
   "common.optional": "(ਵਿਕਲਪਿਕ)",
   "common.language": "ਭਾਸ਼ਾ",
   ...circlePa,
-  ...bandPa
+  ...bandPa,
+  ...rolesPa
 };

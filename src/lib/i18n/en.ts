@@ -1,5 +1,6 @@
 import { bandEn } from "@/lib/i18n/band/en";
 import { circleEn } from "@/lib/i18n/circle/en";
+import { rolesEn } from "@/lib/i18n/roles/en";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /**
@@ -1046,5 +1047,6 @@ export const en: Dictionary = {
   "common.optional": "(optional)",
   "common.language": "Language",
   ...circleEn,
-  ...bandEn
+  ...bandEn,
+  ...rolesEn
 };

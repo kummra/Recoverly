@@ -1,5 +1,6 @@
 import { bandKn } from "@/lib/i18n/band/kn";
 import { circleKn } from "@/lib/i18n/circle/kn";
+import { rolesKn } from "@/lib/i18n/roles/kn";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /** Kannada (ಕನ್ನಡ). Respectful "ನೀವು" register. Helpline digits stay Latin. */
@@ -903,5 +904,6 @@ export const kn: Dictionary = {
   "common.optional": "(ಐಚ್ಛಿಕ)",
   "common.language": "ಭಾಷೆ",
   ...circleKn,
-  ...bandKn
+  ...bandKn,
+  ...rolesKn
 };

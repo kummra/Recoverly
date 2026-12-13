@@ -1,5 +1,6 @@
 import { bandTa } from "@/lib/i18n/band/ta";
 import { circleTa } from "@/lib/i18n/circle/ta";
+import { rolesTa } from "@/lib/i18n/roles/ta";
 import type { Dictionary } from "@/lib/i18n/types";
 
 /** Tamil (தமிழ்). Respectful "நீங்கள்" register. Helpline digits stay Latin. */
@@ -911,5 +912,6 @@ export const ta: Dictionary = {
   "common.optional": "(விருப்பத்தேர்வு)",
   "common.language": "மொழி",
   ...circleTa,
-  ...bandTa
+  ...bandTa,
+  ...rolesTa
 };
