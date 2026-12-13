@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { firestoreCircleStore } from "@/lib/circle-firestore";
-import { SNAPSHOT_MAX_CHARS, listOwnLinks, lookupCode, startSharing, stopSharing, updateSharing } from "@/lib/circle-service";
+import { EXTRAS_MAX_CHARS, SNAPSHOT_MAX_CHARS, listOwnLinks, lookupCode, startSharing, stopSharing, updateSharing } from "@/lib/circle-service";
 import { adminDb, isAdminConfigured } from "@/lib/firebase-admin";
 import { LIMITS, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import { getUserIdFromRequest } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
-/** A summary plus a little JSON around it. */
-const MAX_BODY_BYTES = SNAPSHOT_MAX_CHARS + 2_000;
+/** A summary and its extras, plus a little JSON around them. */
+const MAX_BODY_BYTES = SNAPSHOT_MAX_CHARS + EXTRAS_MAX_CHARS + 4_000;
 
 const unavailable = () => NextResponse.json({ error: "unavailable" }, { status: 503 });
 
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-/** `{ action: "lookup", code }`, `{ action: "start", code, label, sections, snapshot, understood }` or `{ action: "update", id, label, sections, snapshot }`. */
+/** `{ action: "lookup", code }`, `{ action: "start", code, label, sections, snapshot, extras, autoUpdate, understood }` or `{ action: "update", id, label, sections, snapshot, extras, autoUpdate? }`. */
 export async function POST(request: NextRequest) {
   try {
     if (!isAdminConfigured || !adminDb) return unavailable();
