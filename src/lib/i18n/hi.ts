@@ -1,4 +1,5 @@
 import { careHi } from "@/lib/i18n/care/hi";
+import { toolsHi } from "@/lib/i18n/tools/hi";
 import { bandHi } from "@/lib/i18n/band/hi";
 import { circleHi } from "@/lib/i18n/circle/hi";
 import { rolesHi } from "@/lib/i18n/roles/hi";
@@ -921,6 +922,7 @@ export const hi: Dictionary = {
   "common.language": "भाषा",
   ...circleHi,
   ...careHi,
+  ...toolsHi,
   ...bandHi,
   ...rolesHi
 };
