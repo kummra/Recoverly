@@ -1,3 +1,4 @@
+import { bandPa } from "@/lib/i18n/band/pa";
 import { circlePa } from "@/lib/i18n/circle/pa";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -902,5 +903,6 @@ export const pa: Dictionary = {
   "common.tryAgain": "ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "common.optional": "(ਵਿਕਲਪਿਕ)",
   "common.language": "ਭਾਸ਼ਾ",
-  ...circlePa
+  ...circlePa,
+  ...bandPa
 };

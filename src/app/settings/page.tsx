@@ -11,6 +11,7 @@ import { LanguageSettings } from "@/components/language-settings";
 import { NotificationOptIn } from "@/components/notification-optin";
 import { PlanEditor } from "@/components/plan-editor";
 import { PrivacyLock } from "@/components/privacy-lock";
+import { SaiyamBand } from "@/components/saiyam-band";
 import { QuietHoursEditor } from "@/components/quiet-hours-editor";
 import { ProgrammeEditor } from "@/components/programme-editor";
 import { SupportPersonEditor } from "@/components/support-person-editor";
@@ -222,6 +223,8 @@ function SettingsContent() {
           {user && <SupportPersonEditor userId={user.uid} />}
 
           {user && <ProgrammeEditor userId={user.uid} />}
+
+          {user && <SaiyamBand />}
 
           <LanguageSettings />
 

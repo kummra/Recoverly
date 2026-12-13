@@ -277,3 +277,65 @@ describe("cleanCircleSnapshot", () => {
     expect(cleanCircleSnapshot(snapshot({ note: "x".repeat(1000), why: "y" }))).not.toBeNull();
   });
 });
+
+describe("sharing everything", () => {
+  const extras = {
+    records: [{ at: "2026-12-12T20:00:00Z", ml: 330, type: "beer", mood: "low" }],
+    aiUse: { conversations: 2, messages: 5, lastUsed: "2026-12-12T21:00:00Z" },
+    aiChats: [{ at: "2026-12-12T21:00:00Z", role: "user", text: "I had a hard day" }],
+    band: [{ at: "2026-12-12T22:00:00Z", event: "help", location: "28.4,77.0" }]
+  };
+
+  it("keeps the ticked extras, cleaned, and the supporter sees them", async () => {
+    const store = memoryStore();
+    const code = await supporterWithCode(store);
+    const started = await startSharing(
+      store,
+      "ravi",
+      { code, label: "Ravi", sections: ["progress", "records", "aiUse", "aiChats", "band", "nonsense"], snapshot: snapshot(), extras, autoUpdate: true, understood: true },
+      NOW
+    );
+    expect(started.ok).toBe(true);
+    const view = await getSupporterView(store, "mum", NOW);
+    if (!view.ok) throw new Error("no view");
+    const person = view.value.people[0];
+    expect(person.extras?.records?.[0]).toMatchObject({ ml: 330, type: "beer", mood: "low" });
+    expect(person.extras?.aiChats?.[0].text).toBe("I had a hard day");
+    expect(person.extras?.band).toEqual([{ at: "2026-12-12T22:00:00.000Z", event: "help" }]);
+    expect(JSON.stringify(person.extras)).not.toContain("28.4");
+
+    const mine = await listOwnLinks(store, "ravi", NOW);
+    if (!mine.ok) throw new Error("no list");
+    expect(mine.value[0].sections).toEqual(["progress", "records", "aiUse", "aiChats", "band"]);
+    expect(mine.value[0].autoUpdate).toBe(true);
+  });
+
+  it("can share only extras, but never nothing at all", async () => {
+    const store = memoryStore();
+    const code = await supporterWithCode(store);
+    const empty = { v: 1, createdAt: new Date(NOW).toISOString() };
+    expect((await startSharing(store, "ravi", { code, sections: ["records"], snapshot: empty, extras: { records: extras.records }, understood: true }, NOW)).ok).toBe(true);
+    const code2 = await supporterWithCode(store, "dad");
+    const nothing = await startSharing(store, "ravi", { code: code2, sections: [], snapshot: empty, extras: null, understood: true }, NOW);
+    expect(nothing).toEqual({ ok: false, status: 400, error: "invalid" });
+  });
+
+  it("an update without the automatic choice keeps it, and a press can turn it off", async () => {
+    const store = memoryStore();
+    const code = await supporterWithCode(store);
+    const started = await startSharing(store, "ravi", { code, sections: ["progress"], snapshot: snapshot(), autoUpdate: true, understood: true }, NOW);
+    if (!started.ok) throw new Error("not started");
+    await updateSharing(store, "ravi", { id: started.value.id, sections: ["progress"], snapshot: snapshot() }, NOW + 1000);
+    expect([...store.links.values()][0].autoUpdate).toBe(true);
+    await updateSharing(store, "ravi", { id: started.value.id, sections: ["progress"], snapshot: snapshot(), autoUpdate: false }, NOW + 2000);
+    expect([...store.links.values()][0].autoUpdate).toBe(false);
+  });
+
+  it("keeps even the largest extras the cleaner lets through", async () => {
+    const store = memoryStore();
+    const code = await supporterWithCode(store);
+    const huge = { records: Array.from({ length: 300 }, (_, i) => ({ at: new Date(NOW - i * 60_000).toISOString(), ml: 100, type: "other", other: "x".repeat(40), mood: "y".repeat(40) })), aiChats: Array.from({ length: 40 }, (_, i) => ({ at: new Date(NOW - i * 60_000).toISOString(), role: "user", text: "z".repeat(600) })) };
+    const result = await startSharing(store, "ravi", { code, sections: ["records", "aiChats"], snapshot: snapshot(), extras: huge, understood: true }, NOW);
+    expect(result.ok).toBe(true);
+  });
+});

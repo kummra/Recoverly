@@ -1,3 +1,4 @@
+import { bandMr } from "@/lib/i18n/band/mr";
 import { circleMr } from "@/lib/i18n/circle/mr";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -898,5 +899,6 @@ export const mr: Dictionary = {
   "common.tryAgain": "कृपया पुन्हा प्रयत्न करा.",
   "common.optional": "(पर्यायी)",
   "common.language": "भाषा",
-  ...circleMr
+  ...circleMr,
+  ...bandMr
 };

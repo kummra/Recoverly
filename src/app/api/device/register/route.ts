@@ -5,6 +5,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { adminAuth, adminDb, isAdminConfigured } from "@/lib/firebase-admin";
 import { deviceRegisterSchema } from "@/lib/schemas";
 import { LIMITS, rateLimit, tooManyRequests } from "@/lib/rate-limit";
+import { BAND_MAX_PER_ACCOUNT } from "@/lib/band";
 
 export const runtime = "nodejs";
 
@@ -44,6 +45,17 @@ export async function POST(request: NextRequest) {
     const parsed = deviceRegisterSchema.safeParse(await request.json().catch(() => ({})));
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
+    }
+
+    if (parsed.data.kind === "saiyam_band") {
+      const existing = await adminDb
+        .collection("devices")
+        .where("ownerUid", "==", uid)
+        .where("kind", "==", "saiyam_band")
+        .get();
+      if (existing.size >= BAND_MAX_PER_ACCOUNT) {
+        return NextResponse.json({ error: "Too many bands linked." }, { status: 409 });
+      }
     }
 
     const deviceId = randomUUID();

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { deleteDevicesOf } from "@/lib/band-firestore";
 import { firestoreCircleStore } from "@/lib/circle-firestore";
 import { deleteAllCircleData } from "@/lib/circle-service";
 import { adminAuth, adminDb, isAdminConfigured } from "@/lib/firebase-admin";
@@ -41,7 +42,8 @@ async function getUserIdFromRequest(request: NextRequest): Promise<string | null
  * that "delete everything" ends every link too (`privacy.s13*` promises this).
  * The same goes for people who support someone (`lib/circle.ts`, `privacy.s18*`): every copy
  * this account shared with a supporter, every copy shared with it, its link codes and its
- * supporter profile.
+ * supporter profile. Devices such as a Saiyam band are registered in the top-level
+ * `devices` collection, so they are unlinked here too and their tokens stop working.
  */
 export async function DELETE(request: NextRequest) {
   try {
@@ -66,6 +68,7 @@ export async function DELETE(request: NextRequest) {
     await stopAllShares(firestoreShareStore(adminDb), uid);
     await stopAllCopies(firestoreWorkspaceStore(adminDb), uid);
     await deleteAllCircleData(firestoreCircleStore(adminDb), uid);
+    await deleteDevicesOf(adminDb, uid);
     await deleteAllUserData(uid);
     await adminAuth.deleteUser(uid);
 

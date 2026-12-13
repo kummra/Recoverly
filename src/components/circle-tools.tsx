@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { CalendarPlus, ChevronDown, ChevronUp, HeartPulse, Lightbulb, MessageCircle, Printer, Sparkles, UserMinus } from "lucide-react";
 
 import { useI18n } from "@/components/i18n-provider";
+import { CircleAlerts, CircleExtrasView } from "@/components/circle-extras-view";
 import { SnapshotArticle } from "@/components/snapshot-article";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -319,6 +320,7 @@ export function DoctorBoard({ people, busy, onRemove }: { people: SupportedPerso
                     </div>
                   </div>
                   <MonthChangeLine snapshot={person.snapshot} />
+                  <CircleAlerts person={person} />
                   {isOpen && (
                     <div className="flex flex-wrap items-center gap-2">
                       <input
@@ -340,6 +342,7 @@ export function DoctorBoard({ people, busy, onRemove }: { people: SupportedPerso
                   )}
                 </div>
                 {isOpen && <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })} />}
+                {isOpen && <CircleExtrasView person={person} />}
               </li>
             );
           })}

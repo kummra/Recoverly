@@ -110,6 +110,12 @@ service cloud.firestore {
         allow write: if false;
       }
 
+      // Saiyam band events (lib/band.ts) — written only by /api/device/event.
+      match /bandEvents/{eventId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
       // Live device-status tile — server-written only.
       match /deviceStatus/{deviceId} {
         allow read: if isOwner(userId);

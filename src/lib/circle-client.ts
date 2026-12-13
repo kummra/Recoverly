@@ -5,6 +5,7 @@
 import { type CircleProfile, type CircleRole, type OwnCircleLink, type Cheer } from "@/lib/circle";
 import type { SupporterView } from "@/lib/circle-service";
 import type { ShareSnapshot } from "@/lib/share";
+import type { CircleExtras } from "@/lib/circle-extras";
 
 type Fetch = typeof fetch;
 
@@ -87,7 +88,7 @@ export function lookupSupporter(token: string | null, code: string, fetchImpl: F
 
 export function startSharingWith(
   token: string | null,
-  input: { code: string; label: string; sections: string[]; snapshot: ShareSnapshot },
+  input: { code: string; label: string; sections: string[]; snapshot: ShareSnapshot; extras: CircleExtras | null; autoUpdate: boolean },
   fetchImpl: Fetch = fetch
 ) {
   return call(
@@ -101,7 +102,7 @@ export function startSharingWith(
 
 export function sendUpdateTo(
   token: string | null,
-  input: { id: string; label: string; sections: string[]; snapshot: ShareSnapshot },
+  input: { id: string; label: string; sections: string[]; snapshot: ShareSnapshot; extras: CircleExtras | null; autoUpdate?: boolean },
   fetchImpl: Fetch = fetch
 ) {
   return call(

@@ -1,3 +1,4 @@
+import { bandTa } from "@/lib/i18n/band/ta";
 import { circleTa } from "@/lib/i18n/circle/ta";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -909,5 +910,6 @@ export const ta: Dictionary = {
   "common.tryAgain": "தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
   "common.optional": "(விருப்பத்தேர்வு)",
   "common.language": "மொழி",
-  ...circleTa
+  ...circleTa,
+  ...bandTa
 };

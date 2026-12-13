@@ -11,6 +11,7 @@ import { DoctorBoard, FamilyTools, FriendTools, MonthChangeLine } from "@/compon
 import { DeleteAccount } from "@/components/delete-account";
 import { useI18n } from "@/components/i18n-provider";
 import { CrisisHelpline, WithdrawalWarning } from "@/components/safety-notice";
+import { CircleAlerts, CircleExtrasView, TooMuchCard } from "@/components/circle-extras-view";
 import { SnapshotArticle } from "@/components/snapshot-article";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -240,7 +241,9 @@ export function PersonCard({ person, busy, onCheer, onRemove, extra }: { person:
   const { t } = useI18n();
   return (
     <div className="space-y-3">
+      <CircleAlerts person={person} />
       <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })} />
+      <CircleExtrasView person={person} />
       <div className="space-y-3 rounded-xl border border-border p-3 print:hidden">
         <MonthChangeLine snapshot={person.snapshot} />
         {extra}
@@ -400,6 +403,7 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
 
       {page === "family" && <FamilyTools people={people} />}
       {page === "friend" && <FriendTools people={people} />}
+      {page !== "doctor" && <TooMuchCard />}
 
       <Card aria-labelledby="circle-guide-title" className="print:hidden">
         <CardHeader>

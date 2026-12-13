@@ -622,13 +622,26 @@ doctor or organisation owner; currently we only have features for alcohol users"
   (`CircleShare`), sees the supporter's name and **self-declared** role (the screen says we do not check it), ticks what to share
   (nothing of their own words pre-ticked), ticks "I understand" and presses Start sharing. Typing codes is limited to 10 an hour.
 - **What is kept:** one copy per person and supporter in `circleLinks` (`personUid, supporterUid, label, sections, snapshot,
-  cheer, createdAt, updatedAt, expiresAt`), built with the same `buildSnapshot` and cleaned with the same `sanitiseSnapshot` as a
+  extras, autoUpdate, cheer, createdAt, updatedAt, expiresAt`), built with the same `buildSnapshot` and cleaned with the same `sanitiseSnapshot` as a
   summary link, minus the workspace-only `contact` and `checkin`. **It is not end-to-end encrypted**, unlike a summary link or the
   workspace: it sits on the server like the rest of the account so a supporter can read it on any device. The policy says so.
-- **Limits that must stay true:** readable 30 days after the last send, nothing sent in the background ("Send an update" is a
-  press), at most 5 supporters per person and 30 people per supporter, either side can end it (the copy is deleted), account
+- **Sharing everything** (`lib/circle-extras.ts`, added 13 Dec 2026 at the owner's request). Beyond the summary, the person
+  can tick four extras: `records` (each drink in the last 30 days: time, ml, type, mood), `aiUse` (counts only), `aiChats` (the
+  last 40 coach messages, both sides, 600 characters each) and `band` (Saiyam band events in the last 30 days, kind and time only).
+  "Share everything" ticks all of them; each stays a separate tick the person can undo. They are built on the person's device
+  (`lib/circle-gather.ts` reads their own chats and `/api/device`) and kept beside the snapshot as `extras`, rebuilt by
+  `sanitiseCircleExtras` on the way in and out (fixed shapes only, so no location, sensor number or account can ride along).
+  The coach page shows who can read the person's chats (`CircleChatsNotice`), so nobody confides in the coach without knowing.
+  Supporter pages show band alerts from the last 3 days first (`CircleAlerts`, with 112 and Tele-MANAS and a line that it is not
+  an emergency service), a 30-day chart, the record list, coach use, the chats (with a note not to use them to make the person
+  feel watched) and band events. Family and friend pages also have a general first-aid card for alcohol poisoning (112 first).
+- **Updating by itself** is a per-supporter choice the person makes (`autoUpdate`, off by default, also switchable on the
+  card). `CircleAutoUpdate` on the dashboard sends the same sections from the person's own device when they open the app, if
+  the copy is over 6 hours old; the report page's notes are never part of it. A supporter cannot turn it on.
+- **Limits that must stay true:** readable 30 days after the last send, nothing sent from the server or while the app is
+  closed (a copy goes on a press, or by the person's own device when they open the app if they turned on updating by itself), at most 5 supporters per person and 30 people per supporter, either side can end it (the copy is deleted), account
   deletion removes both sides, codes and the profile (`deleteAllCircleData` in `/api/account`).
-- **Nothing a supporter types reaches the person.** They can send one of four fixed messages (`CHEERS`, translated by us), shown
+- **Nothing a supporter types reaches the person.** They can send one of six fixed messages (`CHEERS`, translated by us), shown
   on the dashboard (`CircleCheerNotice`) until closed. Do not add free text: it would make the feature a channel for pressure.
 - **Coercion is the remaining risk.** The card says not to share because an employer, college or insurer asks, and that someone
   being pressured does not have to (with Tele-MANAS). A self-declared "doctor" could be anyone; the person sees that.
@@ -758,7 +771,12 @@ The app builds and renders without these, but auth and the AI coach are inert un
    (a family member, guardian, friend, doctor or counsellor with a supporter account): only after the person types that
    supporter's code, ticks what to share and "I understand" and presses Start sharing, only what they tick, never their
    email or account, readable 30 days after they last sent it, at most 5 supporters, stoppable by either side, deleted
-   with either account (see "People who support someone"). The optional **dry-month
+   with either account (see "People who support someone"). Since 13 Dec 2026 (owner's decision: "the supporter gets to know
+   everything") the person may also tick, one by one or with "Share everything", the drinks they logged in the last 30 days,
+   how they use the AI coach, their last 40 coach messages and replies word for word, and their Saiyam band's events (never a
+   location), and may turn on "update by itself", which sends a fresh copy **from their own device when they open the app**, at most
+   every 6 hours; nothing is ever sent from the server or while the app is closed. None of this can be on by default or
+   switched on by the supporter. The optional **dry-month
    challenge** (`privacy.s16*`) is a variant of (b): a second anonymous count under the same rules (ticked,
    20 or more, rounded to 5, no list), kept beside the headcount as `{CODE}:DRY`. The **monthly question**
    (`privacy.s17*`, built 19 Nov 2026 at the owner's request) is a variant of (b) and (c) too: one fixed question written by us (an
@@ -776,6 +794,29 @@ The app builds and renders without these, but auth and the AI coach are inert un
    figures and the team workspace" above.
    Enforce via Firebase Auth + Firestore `isOwner` rules; keep the OpenAI key server-side;
    apply the same per-user isolation to any ported breathalyser / Realtime-DB data.
+
+## The Saiyam band (`lib/band.ts`, Settings → Saiyam band)
+
+The wrist band that is Recoverly's hardware part (the Codeavour 8.0 Track 1 entry). Its main ESP32
+runs PictoBlox and has no internet; it pulses one wire 1 to 6 times, and a second ESP32 (the link
+board, `firmware/saiyam_link`) turns the count into an event and sends it to `/api/device/event`
+with the band's device token. Rules that must stay true:
+
+- **Only a fixed event kind is stored** (`sos`, `help`, `breath_clear`, `breath_high`, `tamper`, `safe`),
+  under `users/{uid}/bandEvents`. The schema is `.strict()`, so a band cannot send a location, a
+  sensor number or free text. The breath check is an MQ-3 estimate and is shown as "clear" or
+  "high (an estimate)", never as a BAC.
+- **Location never reaches Recoverly.** The link board can message a trusted person on Telegram,
+  with a map link only if `SHARE_LOCATION` is set on the board; that goes straight to Telegram.
+  `privacy.s19*` says so; change both together.
+- **SOS is not an emergency service.** The card says to call 112, and so does the Telegram text.
+- Pulse codes live in `BAND_PULSE_CODES` and in the firmware's `eventForPulses`; `band.test.ts`
+  fails if they differ. A band is linked with `/api/device/register` (`kind: "saiyam_band"`, at most
+  `BAND_MAX_PER_ACCOUNT`), listed and unlinked with `/api/device`. Unlinking deletes the registry
+  entry so the token stops at once; past events stay until the account is deleted, and account
+  deletion now also removes every `devices` entry the account owns.
+- The band's strings are in `src/lib/i18n/band/<locale>.ts`. The translations were written for this
+  app and have not had a native speaker's review.
 
 ## Behavioural design (from the original product brief)
 

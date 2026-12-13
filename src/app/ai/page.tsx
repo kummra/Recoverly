@@ -5,6 +5,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Bot, LifeBuoy, MessageSquarePlus, Send, User, Waves } from "lucide-react";
 import Link from "next/link";
 
+import { CircleChatsNotice } from "@/components/circle-chats-notice";
 import { ListenButton } from "@/components/listen-button";
 import { ProtectedRoute } from "@/components/protected-route";
 import { CrisisHelpline } from "@/components/safety-notice";
@@ -230,6 +231,7 @@ function AIContent() {
       </div>
 
       <CrisisHelpline />
+      <CircleChatsNotice />
 
       <div className="grid gap-6 lg:grid-cols-[280px,1fr]">
         {/* Sidebar */}

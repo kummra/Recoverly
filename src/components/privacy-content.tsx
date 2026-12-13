@@ -21,6 +21,7 @@ const SECTIONS: Array<{ titleKey: string; bodyKey: string; id?: string }> = [
   { titleKey: "privacy.s16Title", bodyKey: "privacy.s16Body" },
   { titleKey: "privacy.s17Title", bodyKey: "privacy.s17Body" },
   { titleKey: "privacy.s18Title", bodyKey: "privacy.s18Body" },
+  { titleKey: "privacy.s19Title", bodyKey: "privacy.s19Body" },
   { titleKey: "privacy.s8Title", bodyKey: "privacy.s8Body" },
   // The footer's Contact link lands here.
   { titleKey: "privacy.s9Title", bodyKey: "privacy.s9Body", id: "contact" }

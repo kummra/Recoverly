@@ -1,3 +1,4 @@
+import { bandMl } from "@/lib/i18n/band/ml";
 import { circleMl } from "@/lib/i18n/circle/ml";
 import type { Dictionary } from "@/lib/i18n/types";
 
@@ -908,5 +909,6 @@ export const ml: Dictionary = {
   "common.tryAgain": "ദയവായി വീണ്ടും ശ്രമിക്കുക.",
   "common.optional": "(ഐച്ഛികം)",
   "common.language": "ഭാഷ",
-  ...circleMl
+  ...circleMl,
+  ...bandMl
 };
