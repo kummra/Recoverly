@@ -1,4 +1,5 @@
 import { careGu } from "@/lib/i18n/care/gu";
+import { toolsGu } from "@/lib/i18n/tools/gu";
 import { bandGu } from "@/lib/i18n/band/gu";
 import { circleGu } from "@/lib/i18n/circle/gu";
 import { rolesGu } from "@/lib/i18n/roles/gu";
@@ -905,6 +906,7 @@ export const gu: Dictionary = {
   "common.language": "ભાષા",
   ...circleGu,
   ...careGu,
+  ...toolsGu,
   ...bandGu,
   ...rolesGu
 };
