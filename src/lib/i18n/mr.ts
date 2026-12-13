@@ -1,3 +1,4 @@
+import { careMr } from "@/lib/i18n/care/mr";
 import { bandMr } from "@/lib/i18n/band/mr";
 import { circleMr } from "@/lib/i18n/circle/mr";
 import { rolesMr } from "@/lib/i18n/roles/mr";
@@ -901,6 +902,7 @@ export const mr: Dictionary = {
   "common.optional": "(पर्यायी)",
   "common.language": "भाषा",
   ...circleMr,
+  ...careMr,
   ...bandMr,
   ...rolesMr
 };

@@ -1,3 +1,4 @@
+import { careKn } from "@/lib/i18n/care/kn";
 import { bandKn } from "@/lib/i18n/band/kn";
 import { circleKn } from "@/lib/i18n/circle/kn";
 import { rolesKn } from "@/lib/i18n/roles/kn";
@@ -904,6 +905,7 @@ export const kn: Dictionary = {
   "common.optional": "(ಐಚ್ಛಿಕ)",
   "common.language": "ಭಾಷೆ",
   ...circleKn,
+  ...careKn,
   ...bandKn,
   ...rolesKn
 };

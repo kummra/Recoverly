@@ -1,3 +1,4 @@
+import { careTe } from "@/lib/i18n/care/te";
 import { bandTe } from "@/lib/i18n/band/te";
 import { circleTe } from "@/lib/i18n/circle/te";
 import { rolesTe } from "@/lib/i18n/roles/te";
@@ -901,6 +902,7 @@ export const te: Dictionary = {
   "common.optional": "(ఐచ్ఛికం)",
   "common.language": "భాష",
   ...circleTe,
+  ...careTe,
   ...bandTe,
   ...rolesTe
 };

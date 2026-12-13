@@ -1,3 +1,4 @@
+import { carePa } from "@/lib/i18n/care/pa";
 import { bandPa } from "@/lib/i18n/band/pa";
 import { circlePa } from "@/lib/i18n/circle/pa";
 import { rolesPa } from "@/lib/i18n/roles/pa";
@@ -905,6 +906,7 @@ export const pa: Dictionary = {
   "common.optional": "(ਵਿਕਲਪਿਕ)",
   "common.language": "ਭਾਸ਼ਾ",
   ...circlePa,
+  ...carePa,
   ...bandPa,
   ...rolesPa
 };
