@@ -9,6 +9,7 @@ import { AskForSupport } from "@/components/ask-for-support";
 import { CircleCheerNotice } from "@/components/circle-cheer-notice";
 import { CravingSos } from "@/components/craving-sos";
 import { DailyNudge } from "@/components/daily-nudge";
+import { AlcoholWeekCard, DrinkFreeDaysCard, SayingNoCard } from "@/components/drink-tools";
 import { LookingAhead } from "@/components/looking-ahead";
 import { useT } from "@/components/i18n-provider";
 import { LogDrinkModal } from "@/components/log-drink-modal";
@@ -277,6 +278,10 @@ function DashboardContent() {
       </Card>
 
       {weeklyReview && !loadFailed && <WeeklyReviewCard review={weeklyReview} />}
+
+      {user && goalType !== "quit" && <DrinkFreeDaysCard userId={user.uid} records={records} />}
+      {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
+      {user && <SayingNoCard userId={user.uid} />}
 
       {user && <RiskDatesCard userId={user.uid} />}
       {user && progress.hasHistory && <SavingsCard userId={user.uid} monthMl={analytics.currentMonthTotal} previousMonthMl={analytics.previousMonthTotal} />}
