@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { CIRCLE_EXPIRY_MS, CIRCLE_LIMITS, formatCircleCode } from "@/lib/circle";
+import { ASK_HOURS, CIRCLE_EXPIRY_MS, CIRCLE_LIMITS, checkInPlan, formatCircleCode, liveAsk } from "@/lib/circle";
 import {
   type CircleCodeRecord,
   type CircleLinkRecord,
   type CircleProfileRecord,
   type CircleStore,
+  askForSupport,
+  clearAsk,
   cleanCircleSnapshot,
   deleteAllCircleData,
   getSupporterView,
@@ -337,5 +339,76 @@ describe("sharing everything", () => {
     const huge = { records: Array.from({ length: 300 }, (_, i) => ({ at: new Date(NOW - i * 60_000).toISOString(), ml: 100, type: "other", other: "x".repeat(40), mood: "y".repeat(40) })), aiChats: Array.from({ length: 40 }, (_, i) => ({ at: new Date(NOW - i * 60_000).toISOString(), role: "user", text: "z".repeat(600) })) };
     const result = await startSharing(store, "ravi", { code, sections: ["records", "aiChats"], snapshot: snapshot(), extras: huge, understood: true }, NOW);
     expect(result.ok).toBe(true);
+  });
+});
+
+describe("asking supporters for support", () => {
+  it("tells everyone the person shares with, and only them, with a fixed ask", async () => {
+    const store = memoryStore();
+    await share(store, "ravi", await supporterWithCode(store, "mum"));
+    await share(store, "ravi", await supporterWithCode(store, "friend", "supporter"));
+    await share(store, "someone-else", await supporterWithCode(store, "stranger"));
+
+    expect((await askForSupport(store, "ravi", { ask: "please send money" }, NOW)).ok).toBe(false);
+    const sent = await askForSupport(store, "ravi", { ask: "call" }, NOW);
+    expect(sent).toEqual({ ok: true, value: { sent: 2, at: NOW } });
+
+    const mum = await getSupporterView(store, "mum", NOW + 60_000);
+    expect(mum.ok && mum.value.people[0].ask).toEqual({ key: "call", at: NOW });
+    const stranger = await getSupporterView(store, "stranger", NOW + 60_000);
+    expect(stranger.ok && stranger.value.people[0].ask).toBeNull();
+
+    const own = await listOwnLinks(store, "ravi", NOW + 60_000);
+    expect(own.ok && own.value.every((link) => link.ask?.key === "call")).toBe(true);
+  });
+
+  it("answers none for someone who shares with nobody", async () => {
+    const store = memoryStore();
+    expect(await askForSupport(store, "alone", { ask: "checkIn" }, NOW)).toEqual({ ok: false, status: 404, error: "none" });
+  });
+
+  it("stops showing after the set hours, and can be taken back", async () => {
+    const store = memoryStore();
+    await share(store, "ravi", await supporterWithCode(store, "mum"));
+    await askForSupport(store, "ravi", { ask: "company" }, NOW);
+    const later = await getSupporterView(store, "mum", NOW + ASK_HOURS * 60 * 60 * 1000);
+    expect(later.ok && later.value.people[0].ask).toBeNull();
+
+    await askForSupport(store, "ravi", { ask: "company" }, NOW);
+    await clearAsk(store, "ravi", NOW + 1000);
+    const view = await getSupporterView(store, "mum", NOW + 2000);
+    expect(view.ok && view.value.people[0].ask).toBeNull();
+  });
+
+  it("is not shown when its time is in the future", () => {
+    expect(liveAsk({ key: "call", at: NOW + 10 * 60_000 }, NOW)).toBeNull();
+    expect(liveAsk({ key: "call", at: NOW }, NOW + 1000)).toEqual({ key: "call", at: NOW });
+  });
+});
+
+describe("checkInPlan", () => {
+  // Sunday 13 December 2026, 10:00 local time.
+  const sunday = new Date(2026, 11, 13, 10, 0, 0);
+  const pattern = (key: string, percent: number) => ({ key, percent });
+
+  it("suggests an hour before a harder evening on the harder day", () => {
+    const plan = checkInPlan([pattern("trigger.fridays", 40), pattern("trigger.evenings", 60)], sunday);
+    expect(plan?.at).toEqual(new Date(2026, 11, 18, 17, 0, 0));
+    expect(plan?.dayKey).toBe("trigger.fridays");
+  });
+
+  it("puts a late-night check-in on the evening before the harder day", () => {
+    const plan = checkInPlan([pattern("trigger.mondays", 50), pattern("trigger.lateNights", 50)], sunday);
+    expect(plan?.at).toEqual(new Date(2026, 11, 13, 21, 0, 0));
+  });
+
+  it("uses the next time of day when no day stands out, and skips one that has passed", () => {
+    expect(checkInPlan([pattern("trigger.evenings", 70)], sunday)?.at).toEqual(new Date(2026, 11, 13, 17, 0, 0));
+    expect(checkInPlan([pattern("trigger.mornings", 70)], sunday)?.at).toEqual(new Date(2026, 11, 14, 8, 0, 0));
+  });
+
+  it("says nothing without a day or a time", () => {
+    expect(checkInPlan(undefined, sunday)).toBeNull();
+    expect(checkInPlan([pattern("trigger.mood", 80)], sunday)).toBeNull();
   });
 });

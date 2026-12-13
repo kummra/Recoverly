@@ -26,7 +26,7 @@
  *
  * This file is plain and safe for the browser and the server.
  */
-import type { ShareSnapshot } from "@/lib/share";
+import type { SharePattern, ShareSnapshot } from "@/lib/share";
 import type { CircleExtras } from "@/lib/circle-extras";
 
 /** The kinds of supporter account. An organisation owner uses the organisation portal instead. */
@@ -61,6 +61,25 @@ export type Cheer = (typeof CHEERS)[number];
 
 export function isCheer(value: unknown): value is Cheer {
   return typeof value === "string" && (CHEERS as readonly string[]).includes(value);
+}
+
+/**
+ * The only things a person can ask of everyone they share with in a hard moment. Fixed and
+ * translated by us, like the kind messages back, so no words of their own are ever sent. An ask
+ * is shown to supporters for `ASK_HOURS` and the person can take it back at any time.
+ */
+export const ASKS = ["call", "company", "checkIn"] as const;
+export type Ask = (typeof ASKS)[number];
+export const ASK_HOURS = 24;
+const ASK_MS = ASK_HOURS * 60 * 60 * 1000;
+
+export function isAsk(value: unknown): value is Ask {
+  return typeof value === "string" && (ASKS as readonly string[]).includes(value);
+}
+
+/** An ask that is still showing, or `null` once it is older than `ASK_HOURS`. */
+export function liveAsk(ask: { key: Ask; at: number } | null | undefined, now: number): { key: Ask; at: number } | null {
+  return ask && now - ask.at < ASK_MS && ask.at <= now + 60_000 ? ask : null;
 }
 
 /** What the person ticks by default for each kind of supporter. Their own words, notes and plans are never pre-ticked. */
@@ -135,6 +154,8 @@ export type OwnCircleLink = {
   cheer: { key: Cheer; at: number } | null;
   /** The person chose to send a fresh copy by themselves each time they open Recoverly. */
   autoUpdate: boolean;
+  /** The person's ask for support, while it is still showing (`liveAsk`). */
+  ask: { key: Ask; at: number } | null;
 };
 
 /** What a supporter sees of each person who shares with them. The snapshot has been through `sanitiseSnapshot`. */
@@ -146,6 +167,8 @@ export type SupportedPerson = {
   updatedAt: number;
   expiresAt: number;
   cheer: { key: Cheer; at: number } | null;
+  /** The person's ask for support, while it is still showing (`liveAsk`). */
+  ask: { key: Ask; at: number } | null;
 };
 
 // ─── Pages for each kind of supporter ─────────────────────────────────────
@@ -196,6 +219,47 @@ export function milestoneFor(snapshot: ShareSnapshot): number | null {
 export function newSinceLastVisit(people: { id: string; updatedAt: number }[], seen: Record<string, number> | null): Set<string> {
   if (!seen) return new Set();
   return new Set(people.filter((person) => !(person.id in seen) || person.updatedAt > seen[person.id]).map((person) => person.id));
+}
+
+// ─── When to check in ─────────────────────────────────────────────────────
+
+/** The weekday patterns, in `Date.getDay()` order. */
+const DAY_PATTERNS = ["trigger.sundays", "trigger.mondays", "trigger.tuesdays", "trigger.wednesdays", "trigger.thursdays", "trigger.fridays", "trigger.saturdays"] as const;
+
+/**
+ * For each harder time of day, when a supporter could reach out first: an hour or so before it
+ * starts. Late nights (midnight to 6am) belong to the evening before.
+ */
+const TIME_PATTERNS: Record<string, { hour: number; dayBefore: boolean }> = {
+  "trigger.mornings": { hour: 8, dayBefore: false },
+  "trigger.afternoons": { hour: 11, dayBefore: false },
+  "trigger.evenings": { hour: 17, dayBefore: false },
+  "trigger.lateNights": { hour: 21, dayBefore: true }
+};
+
+export type CheckInPlan = { dayKey: string | null; timeKey: string | null; at: Date };
+
+/**
+ * From the harder times a person shared (their own patterns), the next good moment for a
+ * supporter to reach out: before their hardest day and time of day, in the supporter's own clock.
+ * `null` when they shared no day or time pattern. A feeling on its own says nothing about when.
+ */
+export function checkInPlan(patterns: SharePattern[] | undefined, now: Date): CheckInPlan | null {
+  if (!patterns || patterns.length === 0) return null;
+  const top = (keys: readonly string[]) => patterns.filter((p) => keys.includes(p.key)).sort((a, b) => b.percent - a.percent)[0]?.key ?? null;
+  const dayKey = top(DAY_PATTERNS);
+  const timeKey = top(Object.keys(TIME_PATTERNS));
+  if (!dayKey && !timeKey) return null;
+  const rule = timeKey ? TIME_PATTERNS[timeKey] : { hour: 17, dayBefore: false };
+  for (let offset = 0; offset < 9; offset++) {
+    const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, rule.hour, 0, 0, 0);
+    // A late-night check-in falls on the evening before the harder day.
+    const harderDay = new Date(at.getFullYear(), at.getMonth(), at.getDate() + (rule.dayBefore ? 1 : 0));
+    if (dayKey && DAY_PATTERNS[harderDay.getDay()] !== dayKey) continue;
+    if (at.getTime() - now.getTime() < 15 * 60_000) continue;
+    return { dayKey, timeKey, at };
+  }
+  return null;
 }
 
 /** Small things a family member or friend can tick off this week. Kept on their own device only. */

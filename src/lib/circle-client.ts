@@ -2,7 +2,7 @@
  * The browser's side of "people who support someone" (`lib/circle.ts`): small wrappers over
  * the two routes, each answering a plain value or a reason it could not, never throwing.
  */
-import { type CircleProfile, type CircleRole, type OwnCircleLink, type Cheer } from "@/lib/circle";
+import { type Ask, type CircleProfile, type CircleRole, type OwnCircleLink, type Cheer } from "@/lib/circle";
 import type { SupporterView } from "@/lib/circle-service";
 import type { ShareSnapshot } from "@/lib/share";
 import type { CircleExtras } from "@/lib/circle-extras";
@@ -116,4 +116,20 @@ export function sendUpdateTo(
 
 export function stopSharingWith(token: string | null, id: string, fetchImpl: Fetch = fetch) {
   return call(`/api/circle/share?id=${encodeURIComponent(id)}`, { method: "DELETE" }, token, () => true, fetchImpl);
+}
+
+/** Ask everyone the person shares with for support, with one of the fixed asks. "not-found" if they share with nobody. */
+export function askSupporters(token: string | null, ask: Ask, fetchImpl: Fetch = fetch) {
+  return call(
+    "/api/circle/share",
+    { method: "POST", body: JSON.stringify({ action: "ask", ask }) },
+    token,
+    (data) => (typeof data.sent === "number" && typeof data.at === "number" ? { sent: data.sent, at: data.at } : null),
+    fetchImpl
+  );
+}
+
+/** Take the ask back, from everyone at once. */
+export function clearSupportAsk(token: string | null, fetchImpl: Fetch = fetch) {
+  return call("/api/circle/share", { method: "POST", body: JSON.stringify({ action: "ask-clear" }) }, token, () => true, fetchImpl);
 }
