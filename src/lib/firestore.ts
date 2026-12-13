@@ -149,6 +149,19 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
   };
 }
 
+/**
+ * Whether this account has logged anything of its own: one drink, a goal or a reason. Reads at
+ * most one record. Used only to decide which pages the app shows first (`lib/account-kind.ts`).
+ */
+export async function hasOwnTrackingData(userId: string): Promise<boolean> {
+  const db = getClientDb();
+  const [records, profile] = await Promise.all([getDocs(query(collection(db, "users", userId, "drinkRecords"), limit(1))), getDoc(doc(db, "users", userId))]);
+  if (!records.empty) return true;
+  if (!profile.exists()) return false;
+  const data = profile.data();
+  return data.goalType === "quit" || data.goalType === "reduce" || (typeof data.motivation === "string" && data.motivation.trim() !== "") || Number(data.goalWeeklyMl ?? 0) > 0;
+}
+
 export async function addDrinkRecord(userId: string, record: DrinkRecordInput) {
   const db = getClientDb();
   const ref = collection(db, "users", userId, "drinkRecords");
