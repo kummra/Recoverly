@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 import { LOCALES } from "@/lib/i18n/types";
+import { CIRCLE_LIMITS } from "@/lib/circle";
 import { MIN_GROUP, ROUND_TO } from "@/lib/programme-count";
 import { SHARE_EXPIRY_HOURS, SHARE_LIMITS } from "@/lib/share";
 import { WORKSPACE_KINDS, WORKSPACE_LIMITS } from "@/lib/workspace";
@@ -120,7 +121,25 @@ describe("the English policy states what the code does", () => {
     expect(body).toContain("14416");
   });
 
+  it("states sharing with supporters: only the person starts it, only what they tick, not scrambled, ends, stoppable by either side, limited, and no free text back", () => {
+    const body = en["privacy.s18Body"];
+    expect(body).toMatch(/cannot see anything about you unless you choose to share it/);
+    expect(body).toMatch(/Only you can start/);
+    expect(body).toMatch(/we do not check it/);
+    expect(body).toMatch(/only what you tick, never your email or account details/);
+    expect(body).toMatch(/not scrambled on your device/);
+    expect(body).toContain(`${CIRCLE_LIMITS.expiryDays} days after you last sent it`);
+    expect(body).toMatch(/nothing is sent in the background/);
+    expect(body).toContain(`up to ${CIRCLE_LIMITS.supportersMax} people`);
+    expect(body).toMatch(/deletes our copy straight away/);
+    expect(body).toMatch(/Deleting your account, or theirs, does the same/);
+    expect(body).toMatch(/never their own words/);
+    expect(body).toMatch(/cannot be taken back/);
+    expect(body).toMatch(/never because an employer, college or insurer asks you to/);
+  });
+
   it("points the general sections at every exception, so no section says 'never' without them", () => {
+    expect(en["privacy.s5Body"]).toMatch(/people who support you/);
     expect(en["privacy.s1Body"]).toMatch(/share a summary/);
     expect(en["privacy.s1Body"]).toMatch(/anonymous total/);
     expect(en["privacy.s1Body"]).toMatch(/clinic's team/);
@@ -134,7 +153,7 @@ describe("the English policy states what the code does", () => {
 
   it("the policy page lists the sharing sections", () => {
     const source = readFileSync(join(process.cwd(), "src/components/privacy-content.tsx"), "utf8");
-    for (const key of ["s13", "s14", "s15"]) {
+    for (const key of ["s13", "s14", "s15", "s18"]) {
       expect(source).toContain(`"privacy.${key}Title"`);
       expect(source).toContain(`"privacy.${key}Body"`);
     }
@@ -177,6 +196,10 @@ describe("every translation of the policy states the same numbers", () => {
       }
       // The team workspace: how long a copy stays readable after it was last sent.
       expect(dict["privacy.s15Body"], `${locale} s15`).toMatch(new RegExp(`(^|[^0-9])${WORKSPACE_LIMITS.expiryDays}([^0-9]|$)`));
+      // People who support you: how long a copy stays readable, and how many people at a time.
+      expect(dict["privacy.s18Body"], `${locale} s18`).toMatch(new RegExp(`(^|[^0-9])${CIRCLE_LIMITS.expiryDays}([^0-9]|$)`));
+      expect(dict["privacy.s18Body"], `${locale} s18`).toMatch(new RegExp(`(^|[^0-9])${CIRCLE_LIMITS.supportersMax}([^0-9]|$)`));
+      expect(dict["privacy.s5Body"], `${locale} s5`).toContain("Recoverly");
       expect(dict["programme.countHelp"], `${locale} countHelp`).toContain(String(MIN_GROUP));
       expect(dict["programme.countHelp"], `${locale} countHelp`).toMatch(new RegExp(`(^|[^0-9])${ROUND_TO}([^0-9]|$)`));
     });

@@ -110,5 +110,10 @@ export const LIMITS = {
   orgManage: { limit: 300, windowMs: 60 * 60_000 },
   orgSession: { limit: 120, windowMs: 60 * 60_000 },
   billing: { limit: 30, windowMs: 60 * 60_000 },
-  ownerManage: { limit: 600, windowMs: 60 * 60_000 }
+  ownerManage: { limit: 600, windowMs: 60 * 60_000 },
+  // People who support someone (lib/circle.ts). Reading a page and sending an update are ordinary; typing a
+  // code is kept small per person, because a code is short (8 characters from 31) and guessing must stay pointless.
+  circleManage: { limit: 300, windowMs: 60 * 60_000 },
+  circleSend: { limit: 30, windowMs: 60 * 60_000 },
+  circleCodeTry: { limit: 10, windowMs: 60 * 60_000 }
 } as const;
