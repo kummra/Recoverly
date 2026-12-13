@@ -617,6 +617,13 @@ doctor or organisation owner; currently we only have features for alcohol users"
   and which menu shows (`lib/account-type.ts`, `recoverly:account-type` in localStorage, nothing kept for the default). It is never
   a permission. Organisations go to the existing portal; supporters go to `/circle`, where they choose a role
   (`family`, `supporter`, `doctor`) and a name, kept server-side in `circleProfiles/{uid}`.
+- **Moments, new marks, slip help and a doctor's notes** (13 Dec 2026, "add more features"). A supporter's page celebrates
+  an alcohol-free run of 7, 14, 30, 60, 90, 180 or 365 days (`milestoneFor`, the same day count the summary shows, only when
+  progress was shared and something was logged) and points to the kind messages; marks who sent something new since the
+  supporter last looked (`newSinceLastVisit`, only each copy's update time is kept on the device, nobody is marked on a first
+  visit); family and friend pages link the slip guide; a doctor or counsellor can keep notes for the next appointment, on
+  their own device only and printed with the summary. All three device keys (`recoverly:circle-steps|seen|notes:<uid>`) are
+  cleared with the account (`clearCircleSteps`) and by the shared-phone page. Nothing new reaches the person or our servers.
 - **Each kind of account has its own pages** (13 Dec 2026, the owner: "separate pages and separate dashboards and separate
   everything for each user"). `lib/account-kind.ts` works out the kind: the browser's choice wins; with none, an account with an
   organisation or a supporter page, and **nothing logged of its own** (`hasOwnTrackingData`: one drink, a goal or a reason), opens
