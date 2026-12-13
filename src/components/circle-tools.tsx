@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
-import { BookOpen, CalendarPlus, ChevronDown, ChevronUp, HeartPulse, Lightbulb, MessageCircle, NotebookPen, PartyPopper, Printer, Sparkles, UserMinus } from "lucide-react";
+import { BookOpen, CalendarClock, CalendarPlus, ChevronDown, ChevronUp, HandHeart, HeartPulse, Lightbulb, MessageCircle, NotebookPen, PartyPopper, Printer, Sparkles, UserMinus } from "lucide-react";
 
+import { ASK_KEYS } from "@/components/ask-for-support";
 import { useI18n } from "@/components/i18n-provider";
 import { CircleAlerts, CircleExtrasView } from "@/components/circle-extras-view";
 import { SnapshotArticle } from "@/components/snapshot-article";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
-import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
+import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, checkInPlan, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
 import { buildAppointmentIcs } from "@/lib/ics";
 import { HELPLINES } from "@/lib/safety";
 import { learnPath } from "@/lib/seo/alternates";
@@ -158,6 +159,71 @@ export function MilestoneLine({ person, withHint }: { person: SupportedPerson; w
         {days >= 365 ? t("circle.milestoneYear", { name }) : t("circle.milestone", { name, days })}
       </p>
       {withHint && <p className="text-xs text-subtle">{t("circle.milestoneHint")}</p>}
+    </div>
+  );
+}
+
+const askTime = (ms: number) => format(new Date(ms), "d MMM, h:mm a");
+
+/**
+ * A person's ask for support (`ASKS`), on the supporter's page while it is showing. The words are
+ * one of our fixed messages. The hint says how to answer and that it is not an emergency service.
+ */
+export function AskLine({ person }: { person: SupportedPerson }) {
+  const { t } = useI18n();
+  if (!person.ask) return null;
+  const name = person.snapshot.label || t("circle.anon");
+  return (
+    <div className="space-y-1 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3" role="status">
+      <p className="flex items-start gap-2 text-sm font-semibold text-body">
+        <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden />
+        {t("circle.askLine", { name, time: askTime(person.ask.at) })}
+      </p>
+      <p className="pl-6 text-sm text-body">&ldquo;{t(ASK_KEYS[person.ask.key])}&rdquo;</p>
+      <p className="pl-6 text-xs leading-relaxed text-subtle">{t("circle.askHint", { emergency: HELPLINES.india.emergency })}</p>
+    </div>
+  );
+}
+
+/** At the top of a supporter's page: everyone who has asked for support in the last day, newest first. */
+export function AskBanner({ people }: { people: SupportedPerson[] }) {
+  const asking = people.filter((person) => person.ask).sort((a, b) => (b.ask?.at ?? 0) - (a.ask?.at ?? 0));
+  if (asking.length === 0) return null;
+  return (
+    <section className="space-y-2 print:hidden" aria-live="polite">
+      {asking.map((person) => (
+        <AskLine key={person.id} person={person} />
+      ))}
+    </section>
+  );
+}
+
+/**
+ * When to reach out, from the harder times the person shared (`checkInPlan`), with a reminder for
+ * the supporter's own calendar. Only a file on their device; nothing is sent.
+ */
+export function CheckInSuggestion({ person }: { person: SupportedPerson }) {
+  const { t } = useI18n();
+  // Read once per visit, so the suggestion does not move while they read.
+  const [now] = useState(() => new Date());
+  const plan = checkInPlan(person.snapshot.patterns, now);
+  if (!plan) return null;
+  const name = person.snapshot.label || t("circle.anon");
+  const times = [plan.dayKey, plan.timeKey].filter((key): key is string => key !== null).map((key) => t(key)).join(", ");
+  const save = () => downloadIcs(buildAppointmentIcs({ start: plan.at, title: t("circle.reminderEvent", { name }), minutes: 15 }), "check-in.ics");
+  return (
+    <div className="space-y-2 rounded-xl border border-sky-500/20 bg-sky-500/5 p-3">
+      <p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-body">
+        <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
+        {t("circle.harderTimes", { name, times })}
+      </p>
+      <p className="pl-6 text-sm text-body">{t("circle.checkInAt", { when: format(plan.at, "EEE d MMM, h:mm a") })}</p>
+      <div className="pl-6">
+        <Button type="button" size="sm" variant="outline" className="gap-1.5" onClick={save}>
+          <CalendarPlus className="h-4 w-4" aria-hidden />
+          {t("circle.reminderSave")}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -472,6 +538,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
                       )}
                     </div>
                   </div>
+                  <AskLine person={person} />
                   <MonthChangeLine snapshot={person.snapshot} />
                   <MilestoneLine person={person} />
                   <CircleAlerts person={person} />
