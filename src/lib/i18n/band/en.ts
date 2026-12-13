@@ -2,7 +2,7 @@
 export const bandEn: Record<string, string> = {
   "band.title": "Saiyam band",
   "band.desc": "Link the Saiyam wrist band so its button presses and breath checks show up here.",
-  "band.whatSent": "What the band sends: only which button was pressed, whether a breath check came back clear or high, and whether the strap was opened. Never your location, and never a number from the breath sensor.",
+  "band.whatSent": "What the band sends: only which button was pressed, whether a breath check came back clear or high, and whether the strap was opened. Never your location, and never a number from the breath sensor. If you use the Recoverly app on the band, it also sends the drinks, cravings and self-checks you log on it and what you send to the coach, and it shows your goal, recent records and the names and messages of the people who support you.",
   "band.estimate": "A breath check is an estimate from a simple sensor, not a blood-alcohol test. Do not use it to decide whether it is safe to drive.",
   "band.sosNote": "The SOS button does not call emergency services. If anyone is in danger, call 112.",
   "band.consent": "I understand what the band sends to my account.",
@@ -34,5 +34,5 @@ export const bandEn: Record<string, string> = {
   "band.event.tamper": "Strap opened",
   "band.event.safe": "Said they're OK now",
   "privacy.s19Title": "The Saiyam band",
-  "privacy.s19Body": "If you link a Saiyam band in Settings, it can add events to your account: which button was pressed, whether a breath check came back clear or high, and whether the strap was opened. They are stored with your other records, no one else sees them unless you choose to share them with someone who supports you, and deleting your account deletes them and unlinks the band. Recoverly never receives your location or a breath-sensor number from the band. If the band is set up to message a trusted person on Telegram, those messages go straight from the band to Telegram, not through Recoverly."
+  "privacy.s19Body": "If you link a Saiyam band in Settings, it can add events to your account: which button was pressed, whether a breath check came back clear or high, and whether the strap was opened. They are stored with your other records, no one else sees them unless you choose to share them with someone who supports you, and deleting your account deletes them and unlinks the band. Recoverly never receives your location or a breath-sensor number from the band. If the band is set up to message a trusted person on Telegram, those messages go straight from the band to Telegram, not through Recoverly. If you use the Recoverly app on the band, it also sends the drinks, cravings and self-checks you log on it and any message you send to the coach (which goes to Groq like any other coach message), and it receives your goal, your recent records, the names and fixed messages of the people who support you and your programme card, so that they show on the band. Anyone holding the band can read what it shows unless you use the band's lock."
 };

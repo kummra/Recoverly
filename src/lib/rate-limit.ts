@@ -71,6 +71,9 @@ export const LIMITS = {
   // A Saiyam band's events. A person presses a button or blows into the sensor, so a few
   // a minute is plenty; more is a loop in the firmware.
   deviceEvent: { limit: 20, windowMs: 60_000 },
+  // The Saiyam watch: a sync when the person opens Recoverly on the band, after a log, and the
+  // coach and ask for support. A loop in the firmware would be far more than this.
+  watch: { limit: 30, windowMs: 60_000 },
   // Listing and unlinking devices from Settings.
   deviceManage: { limit: 120, windowMs: 60 * 60_000 },
   accountDelete: { limit: 5, windowMs: 60 * 60_000 },
