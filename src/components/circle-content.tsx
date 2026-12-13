@@ -18,7 +18,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
-import { saveAccountType } from "@/lib/account-type";
+import { loadAccountChoice, notifyAccountChanged, saveAccountType } from "@/lib/account-type";
 import {
   CHEERS,
   CIRCLE_LIMITS,
@@ -81,7 +81,7 @@ function useSupporter() {
       return;
     }
     // Someone with a supporter page opens on it next time, with the supporter's menu.
-    if (result.value.profile) saveAccountType("circle");
+    if (result.value.profile && loadAccountChoice() !== "circle") saveAccountType("circle");
     setState({ status: "ready", view: result.value });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -211,7 +211,7 @@ export function CircleHub() {
       setErrorKey("circle.errName");
       return;
     }
-    await run((token) => saveSupporterProfile(token, { role, name }));
+    if (await run((token) => saveSupporterProfile(token, { role, name }))) notifyAccountChanged();
   };
 
   return (
@@ -305,7 +305,10 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
       setErrorKey("circle.errName");
       return;
     }
-    if (await run((token) => saveSupporterProfile(token, { role, name }))) setEditing(false);
+    if (await run((token) => saveSupporterProfile(token, { role, name }))) {
+      setEditing(false);
+      notifyAccountChanged();
+    }
   };
 
   const copyCode = async (value: string) => {

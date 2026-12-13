@@ -3,18 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Home, LayoutDashboard, BarChart3, Bot, Settings, Menu, X, LogOut, LogIn, LifeBuoy, ClipboardCheck, Lock, Users, BookOpen } from "lucide-react";
+import { Home, LayoutDashboard, BarChart3, Bot, Settings, Menu, X, LogOut, LogIn, LifeBuoy, ClipboardCheck, Lock, Users, BookOpen, Stethoscope, Building2, Wrench, type LucideIcon } from "lucide-react";
 
 import { useAppLock } from "@/components/app-lock-context";
 import { Logo } from "@/components/logo";
-import { useAccountType } from "@/hooks/use-account-type";
+import { useAccountKind } from "@/components/account-kind-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useT } from "@/components/i18n-provider";
+import { type AccountKind, homeForKind } from "@/lib/account-kind";
+import type { CircleRole } from "@/lib/circle";
 import { cn } from "@/lib/utils";
 
-const navItems = [
+type NavItem = { href: string; labelKey: string; icon: LucideIcon; /** Also current on the pages under it. */ section?: boolean };
+
+/** For someone cutting down or stopping: their own tracking. */
+const navItems: NavItem[] = [
   { href: "/", labelKey: "nav.home", icon: Home },
   { href: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
   { href: "/records", labelKey: "nav.records", icon: BarChart3 },
@@ -23,17 +28,48 @@ const navItems = [
   { href: "/settings", labelKey: "nav.settings", icon: Settings }
 ];
 
+const ROLE_PAGE: Record<CircleRole, { labelKey: string; icon: LucideIcon }> = {
+  family: { labelKey: "nav.familyPage", icon: Users },
+  supporter: { labelKey: "nav.friendPage", icon: Users },
+  doctor: { labelKey: "nav.doctorPage", icon: Stethoscope }
+};
+
 /**
- * For someone who supports a person (`lib/account-type.ts`): their own page, the guides and the
- * helplines. The tracking pages are for the person in recovery, so they are not offered here,
- * though nothing stops a supporter who is also cutting down from opening them.
+ * Each kind of account gets its own menu (`lib/account-kind.ts`). A supporter (family or a
+ * guardian, a friend, a doctor or counsellor) gets the page for their role, the guides, the
+ * helplines and their settings; an organisation (an employer, a college, a clinic) gets the
+ * portal, the toolkit, the guides and their settings. The tracking pages are for the person in
+ * recovery, so they are not offered to either.
  */
-const circleNavItems = [
-  { href: "/", labelKey: "nav.home", icon: Home },
-  { href: "/circle", labelKey: "nav.circle", icon: Users },
-  { href: "/learn", labelKey: "nav.learn", icon: BookOpen },
-  { href: "/support", labelKey: "nav.support", icon: LifeBuoy }
-];
+function itemsFor(kind: AccountKind): NavItem[] {
+  if (kind.type === "circle") {
+    const page = kind.circleRole ? ROLE_PAGE[kind.circleRole] : { labelKey: "nav.circle", icon: Users };
+    return [
+      { href: homeForKind(kind), labelKey: page.labelKey, icon: page.icon, section: true },
+      { href: "/learn", labelKey: "nav.learn", icon: BookOpen, section: true },
+      { href: "/support", labelKey: "nav.support", icon: LifeBuoy },
+      { href: "/settings", labelKey: "nav.settings", icon: Settings }
+    ];
+  }
+  if (kind.type === "organisation") {
+    return [
+      { href: "/portal", labelKey: "nav.portal", icon: Building2 },
+      { href: "/partners/toolkit", labelKey: "nav.toolkit", icon: Wrench, section: true },
+      { href: "/learn", labelKey: "nav.learn", icon: BookOpen, section: true },
+      { href: "/support", labelKey: "nav.support", icon: LifeBuoy },
+      { href: "/settings", labelKey: "nav.settings", icon: Settings }
+    ];
+  }
+  return navItems;
+}
+
+function isCurrent(item: NavItem, pathname: string): boolean {
+  if (pathname === item.href) return true;
+  if (!item.section) return false;
+  // A supporter's role page lives under /circle, so the whole of /circle is theirs.
+  const base = item.href.startsWith("/circle") ? "/circle" : item.href;
+  return pathname === base || pathname.startsWith(`${base}/`);
+}
 
 export function TopNav() {
   const t = useT();
@@ -41,8 +77,9 @@ export function TopNav() {
   const { user, signOutUser } = useAuth();
   const lock = useAppLock();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const accountType = useAccountType();
-  const items = user && accountType === "circle" ? circleNavItems : navItems;
+  const kind = useAccountKind();
+  // Until the account is known, the plain menu without the tracking pages, so a supporter is never shown them first.
+  const items = !user ? navItems : kind.ready ? itemsFor(kind) : navItems.filter((item) => item.href === "/" || item.href === "/settings");
 
   return (
     <header className="mb-6 rounded-2xl border border-border bg-surface-muted px-4 py-3 backdrop-blur-md">
@@ -60,10 +97,10 @@ export function TopNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={pathname === item.href || (item.href === "/circle" && pathname.startsWith("/circle/")) ? "page" : undefined}
+                aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-1.5 rounded-xl px-3 py-2 transition-all hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  pathname === item.href && "bg-surface text-foreground shadow-sm"
+                  isCurrent(item, pathname) && "bg-surface text-foreground shadow-sm"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -124,9 +161,10 @@ export function TopNav() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
+                aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-all hover:bg-surface",
-                  pathname === item.href && "bg-surface text-foreground"
+                  isCurrent(item, pathname) && "bg-surface text-foreground"
                 )}
               >
                 <Icon className="h-4 w-4" />
