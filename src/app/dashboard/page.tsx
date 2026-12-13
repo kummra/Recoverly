@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, Clock, Droplets, Flame, Heart, Sparkles, Target } from "lucide-react";
 import { format } from "date-fns";
 
+import { CircleCheerNotice } from "@/components/circle-cheer-notice";
 import { CravingSos } from "@/components/craving-sos";
 import { DailyNudge } from "@/components/daily-nudge";
 import { LookingAhead } from "@/components/looking-ahead";
@@ -153,6 +154,8 @@ function DashboardContent() {
 
       {/* Only for someone who scanned a programme's poster before signing up: asks once. */}
       {user && <ProgrammePrompt userId={user.uid} />}
+
+      <CircleCheerNotice />
 
       <DailyNudge reminderTime={reminderTime} />
 
