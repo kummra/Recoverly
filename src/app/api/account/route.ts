@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { firestoreCircleStore } from "@/lib/circle-firestore";
+import { deleteAllCircleData } from "@/lib/circle-service";
 import { adminAuth, adminDb, isAdminConfigured } from "@/lib/firebase-admin";
 import { deleteAllUserData } from "@/lib/oracle-storage";
 import { LIMITS, rateLimit, tooManyRequests } from "@/lib/rate-limit";
@@ -37,6 +39,9 @@ async function getUserIdFromRequest(request: NextRequest): Promise<string | null
  * made (`shares`, see `lib/share.ts`): it is stored by itself so that anyone with
  * the link can open it without an account. It is removed here, explicitly, so
  * that "delete everything" ends every link too (`privacy.s13*` promises this).
+ * The same goes for people who support someone (`lib/circle.ts`, `privacy.s18*`): every copy
+ * this account shared with a supporter, every copy shared with it, its link codes and its
+ * supporter profile.
  */
 export async function DELETE(request: NextRequest) {
   try {
@@ -60,6 +65,7 @@ export async function DELETE(request: NextRequest) {
     await adminDb.recursiveDelete(adminDb.collection("users").doc(uid));
     await stopAllShares(firestoreShareStore(adminDb), uid);
     await stopAllCopies(firestoreWorkspaceStore(adminDb), uid);
+    await deleteAllCircleData(firestoreCircleStore(adminDb), uid);
     await deleteAllUserData(uid);
     await adminAuth.deleteUser(uid);
 
