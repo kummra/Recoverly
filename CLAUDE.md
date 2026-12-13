@@ -32,6 +32,11 @@ Live deployment: https://recoverly.co.in
   Groq withdraws and renames models without notice and the default is a "preview" model: see
   "The AI coach: limits and failures" below before touching it.
 - **Validation:** shared between Zod (`src/lib/schemas.ts`) and `firestore.rules`.
+- **The person's own writes go through the server.** Goal and profile, drinks, self-check results, cravings, new coach
+  conversations and "delete my conversations" are sent to `POST /api/me` (`lib/own-writes.ts`), which checks them like
+  `firestore.rules` does and writes with the Admin SDK under the caller's own uid. Vercel does not deploy
+  `firestore.rules`, and when the live rules were older than this file a new account could not save its goal
+  ("Could not save right now"). Reads still use the rules, so deploy them too (`firebase deploy --only firestore:rules`).
 - **Deploy:** Vercel (primary); Docker + k8s manifests exist for Oracle Cloud.
 - **Oracle copy of app data: off since 2026-11-26.** Oracle terminated the production database (notice
   dated 2026-10-26) and the `ORACLE_*` settings were removed from Vercel, so every mirror call in

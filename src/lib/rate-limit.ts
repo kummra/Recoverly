@@ -81,6 +81,8 @@ export const LIMITS = {
   partnersAll: { limit: 200, windowMs: 60 * 60_000 },
   // Signed in, so per person: more than a few a day is not feedback.
   feedback: { limit: 5, windowMs: 60 * 60_000 },
+  /** Saving your own goal, drinks, self-checks and cravings (`/api/me`). Generous: one tap is one write. */
+  ownWrite: { limit: 120, windowMs: 60 * 60_000 },
   // Looking up a programme code. Generous per address on purpose: a whole office
   // scans the same poster in the same hour from one shared connection, and a limit
   // that turned colleagues away would fail exactly the workshop it was made for.

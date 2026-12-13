@@ -1,6 +1,5 @@
 import {
   Timestamp,
-  addDoc,
   collection,
   doc,
   getDoc,
@@ -8,10 +7,7 @@ import {
   limit,
   onSnapshot,
   orderBy,
-  query,
-  serverTimestamp,
-  setDoc,
-  writeBatch
+  query
 } from "firebase/firestore";
 
 import { auth, firestore } from "@/lib/firebase";
@@ -103,23 +99,34 @@ function getClientDb() {
   return firestore;
 }
 
+/**
+ * Save one of the person's own records through `POST /api/me` (`lib/own-writes.ts`), which writes it with the Admin
+ * SDK after the same checks as `firestore.rules`. Writing from the browser failed whenever the rules deployed to the
+ * live project were older than `firestore.rules` (a new goal could not be saved), so saving no longer depends on them.
+ */
+async function saveOwn(kind: "profile" | "drink" | "audit" | "craving" | "chat" | "clear-chats", data: Record<string, unknown>): Promise<string | null> {
+  const token = await auth?.currentUser?.getIdToken();
+  if (!token) throw new Error("Not signed in.");
+  const response = await fetch("/api/me", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+    body: JSON.stringify({ kind, data })
+  });
+  if (!response.ok) throw new Error(`Could not save (${response.status}).`);
+  const body = (await response.json().catch(() => ({}))) as { id?: unknown; count?: unknown };
+  if (typeof body.count === "number") return String(body.count);
+  return typeof body.id === "string" ? body.id : null;
+}
+
 export async function saveUserPreferences(userId: string, input: GoalInput) {
-  const db = getClientDb();
-  const ref = doc(db, "users", userId);
-  await setDoc(
-    ref,
-    {
-      goalWeeklyMl: input.goalWeeklyMl,
-      goalType: input.goalType ?? null,
-      // Explicitly write null when a field is absent so merge:true actually
-      // clears it instead of silently preserving the old value.
-      reminderTime: input.reminderTime ?? null,
-      motivation: input.motivation ?? null,
-      displayName: input.displayName ?? null,
-      updatedAt: serverTimestamp()
-    },
-    { merge: true }
-  );
+  void userId; // the server saves under the signed-in account, whatever the caller passes
+  await saveOwn("profile", {
+    goalWeeklyMl: input.goalWeeklyMl,
+    goalType: input.goalType,
+    reminderTime: input.reminderTime,
+    motivation: input.motivation,
+    displayName: input.displayName
+  });
 
   void syncToOracle({
     type: "user_profile",
@@ -163,15 +170,9 @@ export async function hasOwnTrackingData(userId: string): Promise<boolean> {
 }
 
 export async function addDrinkRecord(userId: string, record: DrinkRecordInput) {
-  const db = getClientDb();
-  const ref = collection(db, "users", userId, "drinkRecords");
-  const created = await addDoc(ref, {
-    quantity: record.quantity,
-    type: record.type,
-    otherType: record.otherType ?? null,
-    mood: record.mood ?? null,
-    createdAt: serverTimestamp()
-  });
+  void userId;
+  const id = await saveOwn("drink", { quantity: record.quantity, type: record.type, otherType: record.otherType, mood: record.mood });
+  const created = { id };
 
   void syncToOracle({
     type: "drink_record",
@@ -226,13 +227,8 @@ export function subscribeDrinkRecords(userId: string, callback: (records: DrinkR
 // ─── AUDIT results ──────────────────────────────────────────────────────────
 
 export async function addAuditResult(userId: string, result: AuditResultInput) {
-  const db = getClientDb();
-  const created = await addDoc(collection(db, "users", userId, "auditResults"), {
-    score: result.score,
-    zone: result.zone,
-    answers: result.answers,
-    createdAt: serverTimestamp()
-  });
+  void userId;
+  const created = { id: await saveOwn("audit", { score: result.score, zone: result.zone, answers: result.answers }) };
 
   void syncToOracle({
     type: "audit_result",
@@ -259,14 +255,10 @@ export async function getAuditResults(userId: string): Promise<AuditRecord[]> {
 // ─── Craving events ─────────────────────────────────────────────────────────
 
 export async function addCravingEvent(userId: string, event: CravingEventInput) {
-  const db = getClientDb();
-  const created = await addDoc(collection(db, "users", userId, "cravingEvents"), {
-    intensity: event.intensity,
-    outcome: event.outcome,
-    trigger: event.trigger ?? null,
-    secondsElapsed: event.secondsElapsed ?? null,
-    createdAt: serverTimestamp()
-  });
+  void userId;
+  const created = {
+    id: await saveOwn("craving", { intensity: event.intensity, outcome: event.outcome, trigger: event.trigger, secondsElapsed: event.secondsElapsed })
+  };
 
   void syncToOracle({
     type: "craving_event",
@@ -301,45 +293,20 @@ export async function getCravingEvents(userId: string): Promise<CravingEvent[]> 
 /** Firestore caps a batch at 500 writes; stay under it. */
 const BATCH_LIMIT = 400;
 
-async function deleteDocsInBatches(
-  db: ReturnType<typeof getClientDb>,
-  docs: Array<{ ref: Parameters<ReturnType<typeof writeBatch>["delete"]>[0] }>
-) {
-  for (let i = 0; i < docs.length; i += BATCH_LIMIT) {
-    const batch = writeBatch(db);
-    for (const d of docs.slice(i, i + BATCH_LIMIT)) batch.delete(d.ref);
-    await batch.commit();
-  }
-}
-
 /** Delete every AI chat session (and its messages). Returns sessions removed. */
 export async function deleteAllChatSessions(userId: string): Promise<number> {
-  const db = getClientDb();
-  const sessionsSnap = await getDocs(collection(db, "users", userId, "aiChats"));
-  if (sessionsSnap.empty) return 0;
-
-  // Messages are a subcollection — deleting the parent doc would orphan them.
-  for (const session of sessionsSnap.docs) {
-    const messagesSnap = await getDocs(
-      collection(db, "users", userId, "aiChats", session.id, "messages")
-    );
-    if (!messagesSnap.empty) await deleteDocsInBatches(db, messagesSnap.docs);
-  }
-
-  await deleteDocsInBatches(db, sessionsSnap.docs);
+  void userId;
+  // Deleted on the server, messages included (`POST /api/me`, kind "clear-chats").
+  const count = Number(await saveOwn("clear-chats", {}));
   void syncToOracle({ type: "delete_chat_sessions" });
-  return sessionsSnap.size;
+  return Number.isFinite(count) ? count : 0;
 }
 
 export async function createChatSession(userId: string, title: string) {
-  const db = getClientDb();
-  const sessionRef = collection(db, "users", userId, "aiChats");
-  const result = await addDoc(sessionRef, {
-    title,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp()
-  });
-  return result.id;
+  void userId;
+  const id = await saveOwn("chat", { title: title.trim().slice(0, 120) || "Recovery guidance chat" });
+  if (!id) throw new Error("Could not start a conversation.");
+  return id;
 }
 
 export async function listChatSessions(userId: string): Promise<ChatSession[]> {
