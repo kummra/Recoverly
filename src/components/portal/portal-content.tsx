@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { KIND_LABELS, ORG_KINDS, PLANS, planAllows } from "@/lib/billing/catalogue";
 import { useAuth } from "@/hooks/use-auth";
+import { OrgNextSteps } from "@/components/portal/next-steps";
 import { loadAccountChoice, saveAccountType } from "@/lib/account-type";
 import { type Prices, confirmCheckout, createOrg, createProgramme, getOverview, getPrices, makeRollupKey, openBillingPortal, privateLink, setEmailReports } from "@/lib/org/client";
 import type { PortalOverview } from "@/lib/org/model";
@@ -34,7 +35,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * English only, like the rest of the pages for organisations.
  */
 export function PortalContent() {
-  const { getIdToken } = useAuth();
+  const { getIdToken, user } = useAuth();
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [prices, setPrices] = useState<Prices>({});
   const [banner, setBanner] = useState<Banner | null>(null);
@@ -190,6 +191,8 @@ export function PortalContent() {
           </div>
         )}
       </section>
+
+      {user && <OrgNextSteps overview={overview} uid={user.uid} />}
 
       <section aria-labelledby="programmes-heading" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
