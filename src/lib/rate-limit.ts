@@ -120,5 +120,7 @@ export const LIMITS = {
   // code is kept small per person, because a code is short (8 characters from 31) and guessing must stay pointless.
   circleManage: { limit: 300, windowMs: 60 * 60_000 },
   circleSend: { limit: 30, windowMs: 60 * 60_000 },
-  circleCodeTry: { limit: 10, windowMs: 60 * 60_000 }
+  circleCodeTry: { limit: 10, windowMs: 60 * 60_000 },
+  // Asking one's supporters for support: enough for a hard evening, not enough to flood anyone.
+  circleAsk: { limit: 6, windowMs: 60 * 60_000 }
 } as const;

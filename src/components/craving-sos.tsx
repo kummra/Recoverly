@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Bot, Heart, LifeBuoy, LifeBuoy as Ring, Waves, X, MessageCircle, Phone } from "lucide-react";
 
 import { useT } from "@/components/i18n-provider";
+import { AskForSupport } from "@/components/ask-for-support";
 import { PlanList } from "@/components/plan-list";
 import { Button } from "@/components/ui/button";
 import {
@@ -254,6 +255,9 @@ export function CravingSos({ userId, motivation }: { userId: string; motivation?
                     </a>
                   </Button>
                 )}
+
+                {/* Only for someone who shares with at least one supporter. */}
+                <AskForSupport compact />
 
                 <div className="grid gap-2 sm:grid-cols-2">
                   <Button asChild variant="outline" className="gap-1.5">

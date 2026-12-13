@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 import { LOCALES } from "@/lib/i18n/types";
-import { CIRCLE_LIMITS } from "@/lib/circle";
+import { ASK_HOURS, CIRCLE_LIMITS } from "@/lib/circle";
 import { MIN_GROUP, ROUND_TO } from "@/lib/programme-count";
 import { SHARE_EXPIRY_HOURS, SHARE_LIMITS } from "@/lib/share";
 import { WORKSPACE_KINDS, WORKSPACE_LIMITS } from "@/lib/workspace";
@@ -204,6 +204,8 @@ describe("every translation of the policy states the same numbers", () => {
       // People who support you: how long a copy stays readable, and how many people at a time.
       expect(dict["privacy.s18Body"], `${locale} s18`).toMatch(new RegExp(`(^|[^0-9])${CIRCLE_LIMITS.expiryDays}([^0-9]|$)`));
       expect(dict["privacy.s18Body"], `${locale} s18`).toMatch(new RegExp(`(^|[^0-9])${CIRCLE_LIMITS.supportersMax}([^0-9]|$)`));
+      // Asking for support: how long an ask is shown.
+      expect(dict["privacy.s18Body"], `${locale} s18`).toMatch(new RegExp(`(^|[^0-9])${ASK_HOURS}([^0-9]|$)`));
       expect(dict["privacy.s5Body"], `${locale} s5`).toContain("Recoverly");
       expect(dict["programme.countHelp"], `${locale} countHelp`).toContain(String(MIN_GROUP));
       expect(dict["programme.countHelp"], `${locale} countHelp`).toMatch(new RegExp(`(^|[^0-9])${ROUND_TO}([^0-9]|$)`));

@@ -16,15 +16,18 @@ import {
   CIRCLE_CODE_MS,
   CIRCLE_EXPIRY_MS,
   CIRCLE_LIMITS,
+  type Ask,
   type Cheer,
   type CircleProfile,
   type CircleRole,
   type OwnCircleLink,
   type SupportedPerson,
   cleanCircleName,
+  isAsk,
   isCheer,
   isCircleLinkId,
   isCircleRole,
+  liveAsk,
   newCircleCode,
   normaliseCircleCode
 } from "@/lib/circle";
@@ -49,6 +52,8 @@ export type CircleLinkRecord = {
   /** The person chose to have their own device send a fresh copy each time they open Recoverly. */
   autoUpdate: boolean;
   cheer: { key: Cheer; at: number } | null;
+  /** The person's ask for support (`ASKS`), one of a few fixed messages, shown for `ASK_HOURS`. */
+  ask: { key: Ask; at: number } | null;
   createdAt: number;
   updatedAt: number;
   expiresAt: number;
@@ -157,7 +162,7 @@ export async function getSupporterView(store: CircleStore, uid: string, now: num
     if (!snapshot) continue;
     if (link.label) snapshot.label = link.label;
     const extras = sanitiseCircleExtras(link.extras);
-    people.push({ id: link.id, snapshot, extras, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer });
+    people.push({ id: link.id, snapshot, extras, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer, ask: liveAsk(link.ask, now) });
   }
   people.sort((a, b) => b.updatedAt - a.updatedAt);
 
@@ -257,7 +262,7 @@ export async function startSharing(store: CircleStore, personUid: string, input:
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const id = newLinkId();
-    const created = await store.createLink({ id, personUid, supporterUid: supporter.uid, label, sections, snapshot, extras, autoUpdate, cheer: null, createdAt: now, updatedAt: now, expiresAt });
+    const created = await store.createLink({ id, personUid, supporterUid: supporter.uid, label, sections, snapshot, extras, autoUpdate, cheer: null, ask: null, createdAt: now, updatedAt: now, expiresAt });
     if (created) return { ok: true, value: { id, expiresAt } };
   }
   return fail(500, "unavailable");
@@ -295,10 +300,35 @@ export async function listOwnLinks(store: CircleStore, personUid: string, now: n
       await store.deleteLink(link.id).catch(() => undefined);
       continue;
     }
-    out.push({ id: link.id, name: profile.name, role: profile.role, sections: link.sections, label: link.label, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer, autoUpdate: link.autoUpdate });
+    out.push({ id: link.id, name: profile.name, role: profile.role, sections: link.sections, label: link.label, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer, autoUpdate: link.autoUpdate, ask: liveAsk(link.ask, now) });
   }
   out.sort((a, b) => b.updatedAt - a.updatedAt);
   return { ok: true, value: out };
+}
+
+/**
+ * The person asks everyone they share with for support, with one of the fixed asks (`ASKS`). It is
+ * kept with each copy and shown to the supporter for `ASK_HOURS`. Nothing else is sent: no words of
+ * their own, no location. "none" if they share with nobody, so the screen can say so.
+ */
+export async function askForSupport(store: CircleStore, personUid: string, input: { ask?: unknown }, now: number): Promise<ServiceResult<{ sent: number; at: number }>> {
+  if (!isAsk(input.ask)) return fail(400, "invalid");
+  const live = await dropEnded(store, await store.listByPerson(personUid), now);
+  let sent = 0;
+  for (const link of live) {
+    if (!(await store.getProfile(link.supporterUid))) continue;
+    await store.putLink({ ...link, ask: { key: input.ask, at: now } });
+    sent++;
+  }
+  if (sent === 0) return fail(404, "none");
+  return { ok: true, value: { sent, at: now } };
+}
+
+/** The person takes their ask back, from everyone at once. */
+export async function clearAsk(store: CircleStore, personUid: string, now: number): Promise<ServiceResult<true>> {
+  const live = await dropEnded(store, await store.listByPerson(personUid), now);
+  for (const link of live) if (link.ask) await store.putLink({ ...link, ask: null });
+  return { ok: true, value: true };
 }
 
 /** The person stops sharing with one supporter. The copy is deleted straight away. */

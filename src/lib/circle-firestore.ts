@@ -8,7 +8,7 @@
  *    calls itself.
  *  - `circleCodes/{CODE}`: `{ uid, expiresAt }`, a supporter's short-lived link code.
  *  - `circleLinks/{id}`: `{ personUid, supporterUid, label, sections, snapshot, extras, autoUpdate,
- *    cheer, createdAt, updatedAt, expiresAt }`, the copy a person chose to share, and nothing else.
+ *    cheer, ask, createdAt, updatedAt, expiresAt }`, the copy a person chose to share, and nothing else.
  *
  * Times are real timestamps, so a TTL policy on `circleLinks.expiresAt` and `circleCodes.expiresAt`
  * can be switched on later; until then ended copies are removed whenever either side lists them.
@@ -16,7 +16,7 @@
  */
 import type { Firestore } from "firebase-admin/firestore";
 
-import { isCheer, isCircleRole } from "@/lib/circle";
+import { isAsk, isCheer, isCircleRole } from "@/lib/circle";
 import type { CircleCodeRecord, CircleLinkRecord, CircleProfileRecord, CircleStore } from "@/lib/circle-service";
 import { sanitiseCircleExtras } from "@/lib/circle-extras";
 import { sanitiseSnapshot } from "@/lib/share";
@@ -55,6 +55,8 @@ function toLink(id: string, data: Record<string, unknown> | undefined): CircleLi
   if (!snapshot) return null;
   const rawCheer = data.cheer as { key?: unknown; at?: unknown } | null | undefined;
   const cheer = rawCheer && isCheer(rawCheer.key) ? { key: rawCheer.key, at: millis(rawCheer.at) } : null;
+  const rawAsk = data.ask as { key?: unknown; at?: unknown } | null | undefined;
+  const ask = rawAsk && isAsk(rawAsk.key) ? { key: rawAsk.key, at: millis(rawAsk.at) } : null;
   return {
     id,
     personUid: data.personUid,
@@ -65,6 +67,7 @@ function toLink(id: string, data: Record<string, unknown> | undefined): CircleLi
     extras: sanitiseCircleExtras(data.extras),
     autoUpdate: data.autoUpdate === true,
     cheer,
+    ask,
     createdAt: millis(data.createdAt),
     updatedAt: millis(data.updatedAt),
     expiresAt: millis(data.expiresAt)
@@ -81,6 +84,7 @@ function linkData(record: CircleLinkRecord) {
     extras: record.extras ?? null,
     autoUpdate: record.autoUpdate,
     cheer: record.cheer ? { key: record.cheer.key, at: new Date(record.cheer.at) } : null,
+    ask: record.ask ? { key: record.ask.key, at: new Date(record.ask.at) } : null,
     createdAt: new Date(record.createdAt),
     updatedAt: new Date(record.updatedAt),
     expiresAt: new Date(record.expiresAt)

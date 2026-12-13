@@ -624,6 +624,11 @@ doctor or organisation owner; currently we only have features for alcohol users"
   visit); family and friend pages link the slip guide; a doctor or counsellor can keep notes for the next appointment, on
   their own device only and printed with the summary. All three device keys (`recoverly:circle-steps|seen|notes:<uid>`) are
   cleared with the account (`clearCircleSteps`) and by the shared-phone page. Nothing new reaches the person or our servers.
+- **Ask for support and when to check in** (13 Dec 2026, "add more features that are actually good"). The person's
+  dashboard and craving screen offer "Ask for support" to anyone who shares with at least one supporter (`AskForSupport`,
+  `askForSupport`/`clearAsk` in `circle-service.ts`, `{ action: "ask" | "ask-clear" }` on `/api/circle/share`). Supporters
+  see it at the top of their page (the doctor's board, on each row) for 24 hours. A supporter's page also suggests a good time
+  to check in, an hour or so before the harder day and time of day the person shared (`checkInPlan`), with a calendar file.
 - **Each kind of account has its own pages** (13 Dec 2026, the owner: "separate pages and separate dashboards and separate
   everything for each user"). `lib/account-kind.ts` works out the kind: the browser's choice wins; with none, an account with an
   organisation or a supporter page, and **nothing logged of its own** (`hasOwnTrackingData`: one drink, a goal or a reason), opens
@@ -794,7 +799,9 @@ The app builds and renders without these, but auth and the AI coach are inert un
    how they use the AI coach, their last 40 coach messages and replies word for word, and their Saiyam band's events (never a
    location), and may turn on "update by itself", which sends a fresh copy **from their own device when they open the app**, at most
    every 6 hours; nothing is ever sent from the server or while the app is closed. None of this can be on by default or
-   switched on by the supporter. The optional **dry-month
+   switched on by the supporter. The person may also **ask for support** (`ASKS`: call me, company, check in), one tap that
+   marks each copy with one of our fixed messages for 24 hours (`ASK_HOURS`), never their own words, at most 6 an hour,
+   takeable back at any time. It is not a phone alert and the card says so, with 112 and Tele-MANAS. The optional **dry-month
    challenge** (`privacy.s16*`) is a variant of (b): a second anonymous count under the same rules (ticked,
    20 or more, rounded to 5, no list), kept beside the headcount as `{CODE}:DRY`. The **monthly question**
    (`privacy.s17*`, built 19 Nov 2026 at the owner's request) is a variant of (b) and (c) too: one fixed question written by us (an

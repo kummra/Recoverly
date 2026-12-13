@@ -7,7 +7,7 @@ import { format } from "date-fns";
 import { AlertCircle, BookOpen, Check, Copy, HeartHandshake, KeyRound, Stethoscope, UserMinus, Users } from "lucide-react";
 
 import { CHEER_KEYS, ROLE_KEYS } from "@/components/circle-share";
-import { DoctorBoard, FamilyTools, FriendTools, MilestoneLine, MonthChangeLine, NewBadge, useNewSinceLastVisit } from "@/components/circle-tools";
+import { AskBanner, CheckInSuggestion, DoctorBoard, FamilyTools, FriendTools, MilestoneLine, MonthChangeLine, NewBadge, useNewSinceLastVisit } from "@/components/circle-tools";
 import { DeleteAccount } from "@/components/delete-account";
 import { useI18n } from "@/components/i18n-provider";
 import { CrisisHelpline, WithdrawalWarning } from "@/components/safety-notice";
@@ -248,6 +248,7 @@ export function PersonCard({ person, busy, onCheer, onRemove, extra, isNew }: { 
       <div className="space-y-3 rounded-xl border border-border p-3 print:hidden">
         <MonthChangeLine snapshot={person.snapshot} />
         <MilestoneLine person={person} withHint />
+        <CheckInSuggestion person={person} />
         {extra}
         <div className="space-y-2">
           <p className="text-sm font-medium">{t("circle.cheerTitle")}</p>
@@ -356,6 +357,9 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
       )}
 
       <Messages errorKey={errorKey} notice={notice} />
+
+      {/* Anyone who asked for support in the last day, first. The doctor's board shows it on each row instead. */}
+      {page !== "doctor" && <AskBanner people={state.view.people} />}
 
       <Card aria-labelledby="circle-code-title" className="print:hidden">
         <CardHeader>

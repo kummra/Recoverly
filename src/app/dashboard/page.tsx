@@ -5,6 +5,7 @@ import { Activity, Clock, Droplets, Flame, Heart, Sparkles, Target } from "lucid
 import { format } from "date-fns";
 
 import { CircleAutoUpdate } from "@/components/circle-auto-update";
+import { AskForSupport } from "@/components/ask-for-support";
 import { CircleCheerNotice } from "@/components/circle-cheer-notice";
 import { CravingSos } from "@/components/craving-sos";
 import { DailyNudge } from "@/components/daily-nudge";
@@ -166,6 +167,9 @@ function DashboardContent() {
       {/* Uses the patterns already computed from their own logs to offer help
           before a historically harder stretch, not just describe it after. */}
       <LookingAhead records={records} motivation={motivation || undefined} userId={user?.uid} />
+
+      {/* Only for someone who shares with at least one supporter: one tap to ask them for support. */}
+      <AskForSupport />
 
       {/* Identity + streak hero — the motivational anchor (never shaming) */}
       <Card className="relative overflow-hidden border-emerald-500/30 bg-gradient-to-br from-emerald-50 dark:from-emerald-950/30 via-card to-card">

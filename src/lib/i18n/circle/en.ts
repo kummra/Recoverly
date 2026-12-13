@@ -97,7 +97,7 @@ export const circleEn: Record<string, string> = {
 
   "privacy.s18Title": "People who support you",
   "privacy.s18Body":
-    "A family member, guardian, friend, doctor or counsellor can make their own Recoverly account as a supporter. A supporter cannot see anything about you unless you choose to share it. Only you can start: you type the code from their page on your clinician summary page, see the name and role their account gives itself (we do not check it), tick what to share and that you understand, and press Start sharing. You choose each thing separately: the same kind of summary as a link, and, if you tick them, the drinks you logged in the last 30 days, how you use the AI coach, your last 40 messages with the coach and its replies word for word, and your Saiyam band's alerts and breath checks (never a location). Share everything ticks them all, and you can untick any of them. It is only what you tick, never your email or account details, under a name you choose. Unlike a summary link, this copy is not scrambled on your device: it is kept on our servers with your account, so that the person you chose can read it on any device after signing in. They can read it for 30 days after you last sent it. A copy is sent only when you press a button, or, if you turn on updating by itself, by your own device when you open the app, at most every 6 hours; nothing is ever sent while the app is closed or from our servers. If you share your coach conversations, the coach page tells you who can read them. You can share with up to 5 people at a time. You can stop at any time on that card, which deletes our copy straight away, and the supporter can also stop receiving it. Deleting your account, or theirs, does the same. A supporter can send you only one of a few fixed kind messages that we wrote, never their own words. Whatever they have already read cannot be taken back, so share only with people you trust, and never because an employer, college or insurer asks you to.",
+    "A family member, guardian, friend, doctor or counsellor can make their own Recoverly account as a supporter. A supporter cannot see anything about you unless you choose to share it. Only you can start: you type the code from their page on your clinician summary page, see the name and role their account gives itself (we do not check it), tick what to share and that you understand, and press Start sharing. You choose each thing separately: the same kind of summary as a link, and, if you tick them, the drinks you logged in the last 30 days, how you use the AI coach, your last 40 messages with the coach and its replies word for word, and your Saiyam band's alerts and breath checks (never a location). Share everything ticks them all, and you can untick any of them. It is only what you tick, never your email or account details, under a name you choose. Unlike a summary link, this copy is not scrambled on your device: it is kept on our servers with your account, so that the person you chose can read it on any device after signing in. They can read it for 30 days after you last sent it. A copy is sent only when you press a button, or, if you turn on updating by itself, by your own device when you open the app, at most every 6 hours; nothing is ever sent while the app is closed or from our servers. If you share your coach conversations, the coach page tells you who can read them. You can share with up to 5 people at a time. You can stop at any time on that card, which deletes our copy straight away, and the supporter can also stop receiving it. Deleting your account, or theirs, does the same. A supporter can send you only one of a few fixed kind messages that we wrote, never their own words. Whatever they have already read cannot be taken back, so share only with people you trust, and never because an employer, college or insurer asks you to. You can also ask everyone you share with for support, with one of a few fixed messages that we wrote. It is kept with each copy, shown to them for 24 hours, and you can take it back at any time.",
 
   "circle.page.family": "Family and guardian page",
   "circle.page.friend": "Friend and supporter page",
@@ -214,5 +214,21 @@ export const circleEn: Record<string, string> = {
   "circle.notesTitle": "Notes for next time",
   "circle.notesHint": "Kept only on this device, never sent to them or to us, and deleted with your account. Printed with their summary.",
   "circle.notesLabel": "Your notes about {name}",
-  "circle.notesSaved": "Saved on this device"
+  "circle.notesSaved": "Saved on this device",
+
+  "ask.title": "Ask for support",
+  "ask.intro": "Let everyone you share your progress with know you would like support. They see it on their Recoverly page for {hours} hours. It is not a phone alert, so if you need someone right now, call or text them too.",
+  "ask.introShort": "Your supporters see it on their Recoverly page. It is not a phone alert.",
+  "ask.call": "Please call me when you can",
+  "ask.company": "I would like some company",
+  "ask.checkIn": "Please check in on me today",
+  "ask.sent": "Your supporters were told at {time} ({count} in all).",
+  "ask.takeBack": "Take it back",
+  "ask.danger": "If you are in danger or might hurt yourself, call {emergency} now. Tele-MANAS is free and open all day and night on {teleManas}.",
+  "ask.failed": "That did not send. Please try again, or call or text someone directly.",
+  "ask.busy": "You have asked several times in the last hour. Please call or text someone directly.",
+  "circle.askLine": "{name} asked for support, {time}:",
+  "circle.askHint": "Reach them the way you usually do, so they know you saw it. If they may be in danger, call {emergency}.",
+  "circle.harderTimes": "Harder times for {name}: {times}. Reaching out before then can help.",
+  "circle.checkInAt": "A good time to check in: {when}"
 };
