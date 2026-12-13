@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { format } from "date-fns";
-import { AlertCircle, Check, HeartHandshake } from "lucide-react";
+import { AlertCircle, Check, HeartHandshake, RefreshCw } from "lucide-react";
 
 import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
@@ -12,18 +12,35 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { CIRCLE_LIMITS, CIRCLE_PRESETS, type Cheer, type CircleProfile, type CircleRole, type OwnCircleLink, normaliseCircleCode } from "@/lib/circle";
 import { type Failure, listMySupporters, lookupSupporter, sendUpdateTo, startSharingWith, stopSharingWith } from "@/lib/circle-client";
+import { CIRCLE_SECTIONS, type CircleSection, buildCircleExtras } from "@/lib/circle-extras";
+import { gatherExtrasInput, whatCanBeShared } from "@/lib/circle-gather";
+import type { DrinkRecord } from "@/lib/firestore";
 import { SHARE_SECTIONS, type ShareFacts, type ShareSection, buildSnapshot } from "@/lib/share";
 
 /** The words for each thing that can go in: the headings on the report itself, as for a summary link. */
-const SECTION_LABEL_KEYS: Record<ShareSection, string> = {
+const SECTION_LABEL_KEYS: Record<CircleSection, string> = {
   progress: "report.consumption",
   audit: "report.auditHeading",
   cravings: "report.cravingsHeading",
   patterns: "report.patternsHeading",
   why: "report.motivationHeading",
   notes: "report.notesLabel",
-  plans: "report.plansHeading"
+  plans: "report.plansHeading",
+  records: "circle.section.records",
+  aiUse: "circle.section.aiUse",
+  aiChats: "circle.section.aiChats",
+  band: "circle.section.band"
 };
+
+/** A line under the box, for the things that say most about the person. */
+const SECTION_HINT_KEYS: Partial<Record<CircleSection, string>> = {
+  records: "circle.sectionHint.records",
+  aiUse: "circle.sectionHint.aiUse",
+  aiChats: "circle.sectionHint.aiChats",
+  band: "circle.sectionHint.band"
+};
+
+const isShareSection = (section: CircleSection): section is ShareSection => (SHARE_SECTIONS as readonly string[]).includes(section);
 
 export const ROLE_KEYS: Record<CircleRole, string> = {
   family: "circle.role.family",
@@ -35,7 +52,9 @@ export const CHEER_KEYS: Record<Cheer, string> = {
   proud: "circle.cheer.proud",
   thinking: "circle.cheer.thinking",
   here: "circle.cheer.here",
-  dayAtATime: "circle.cheer.dayAtATime"
+  dayAtATime: "circle.cheer.dayAtATime",
+  talk: "circle.cheer.talk",
+  together: "circle.cheer.together"
 };
 
 const FAILURE_KEYS: Record<Failure, string> = {
@@ -61,7 +80,7 @@ const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
  * the copy ends, a button that sends a fresh copy, and a button that stops and deletes it.
  * Nothing is ever sent without a press here.
  */
-export function CircleShare({ facts }: { facts: ShareFacts }) {
+export function CircleShare({ facts, records }: { facts: ShareFacts; records: DrinkRecord[] }) {
   const { t } = useI18n();
   const { user, getIdToken } = useAuth();
   const tokenRef = useRef(getIdToken);
@@ -69,7 +88,9 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
     tokenRef.current = getIdToken;
   }, [getIdToken]);
 
-  const available = useMemo<Record<ShareSection, boolean>>(
+  const [has, setHas] = useState<{ chats: boolean; band: boolean }>({ chats: false, band: false });
+
+  const available = useMemo<Record<CircleSection, boolean>>(
     () => ({
       progress: true,
       audit: facts.audit !== null,
@@ -77,15 +98,20 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
       patterns: facts.patterns.length > 0,
       why: Boolean(facts.motivation),
       notes: facts.note.trim() !== "",
-      plans: facts.plans.length > 0
+      plans: facts.plans.length > 0,
+      records: records.length > 0,
+      aiUse: has.chats,
+      aiChats: has.chats,
+      band: has.band
     }),
-    [facts]
+    [facts, records.length, has]
   );
 
   const [links, setLinks] = useState<OwnCircleLink[]>([]);
   const [code, setCode] = useState("");
   const [found, setFound] = useState<(CircleProfile & { code: string }) | null>(null);
-  const [picked, setPicked] = useState<ReadonlySet<ShareSection>>(new Set());
+  const [picked, setPicked] = useState<ReadonlySet<CircleSection>>(new Set());
+  const [autoUpdate, setAutoUpdate] = useState(false);
   const [label, setLabel] = useState("");
   const [understood, setUnderstood] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -99,11 +125,30 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
 
   const uid = user?.uid;
   useEffect(() => {
-    if (uid) void refresh();
+    if (!uid) return;
+    void refresh();
+    let cancelled = false;
+    void (async () => {
+      const found = await whatCanBeShared(uid, await tokenRef.current());
+      if (!cancelled) setHas(found);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [uid, refresh]);
 
+  /** The summary and the extras for these sections, built on this device from what is here now. */
+  const build = async (sections: CircleSection[], label: string | undefined) => {
+    const snapshot = buildSnapshot(facts, sections.filter(isShareSection), { label });
+    const extraSections = sections.filter((section) => !isShareSection(section));
+    const extras = extraSections.length && uid ? buildCircleExtras(await gatherExtrasInput(uid, await getIdToken(), records, extraSections), extraSections) : null;
+    return { snapshot, extras };
+  };
+
   const roleName = (role: CircleRole) => t(ROLE_KEYS[role]);
-  const chosen = SHARE_SECTIONS.filter((section) => picked.has(section) && available[section]);
+  const chosen = CIRCLE_SECTIONS.filter((section) => picked.has(section) && available[section]);
+  const everything = CIRCLE_SECTIONS.filter((section) => available[section]);
+  const allPicked = everything.every((section) => picked.has(section));
 
   const find = async () => {
     setErrorKey(null);
@@ -122,10 +167,11 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
     }
     setFound({ ...result.value, code: normalised });
     setPicked(new Set(CIRCLE_PRESETS[result.value.role]));
+    setAutoUpdate(false);
     setUnderstood(false);
   };
 
-  const toggle = (section: ShareSection) => {
+  const toggle = (section: CircleSection) => {
     setErrorKey(null);
     setPicked((current) => {
       const next = new Set(current);
@@ -152,8 +198,8 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
     if (!understood) return;
     setBusy(true);
     const name = label.trim();
-    const snapshot = buildSnapshot(facts, chosen, { label: name || undefined });
-    const result = await startSharingWith(await getIdToken(), { code: found.code, label: name, sections: chosen, snapshot });
+    const { snapshot, extras } = await build(chosen, name || undefined);
+    const result = await startSharingWith(await getIdToken(), { code: found.code, label: name, sections: chosen, snapshot, extras, autoUpdate });
     setBusy(false);
     if (!result.ok) {
       setErrorKey(FAILURE_KEYS[result.reason]);
@@ -164,17 +210,17 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
     await refresh();
   };
 
-  const update = async (link: OwnCircleLink) => {
+  const update = async (link: OwnCircleLink, nextAuto: boolean = link.autoUpdate) => {
     setErrorKey(null);
     setStatus(null);
-    const sections = SHARE_SECTIONS.filter((section) => link.sections.includes(section) && available[section]);
+    const sections = CIRCLE_SECTIONS.filter((section) => link.sections.includes(section) && available[section]);
     if (sections.length === 0) {
       setErrorKey("share.pick");
       return;
     }
     setBusy(true);
-    const snapshot = buildSnapshot(facts, sections, { label: link.label || undefined });
-    const result = await sendUpdateTo(await getIdToken(), { id: link.id, label: link.label, sections, snapshot });
+    const { snapshot, extras } = await build(sections, link.label || undefined);
+    const result = await sendUpdateTo(await getIdToken(), { id: link.id, label: link.label, sections, snapshot, extras, autoUpdate: nextAuto });
     setBusy(false);
     if (!result.ok) {
       setErrorKey(FAILURE_KEYS[result.reason]);
@@ -242,13 +288,27 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
 
             <fieldset className="space-y-1">
               <legend className="mb-1 text-sm font-medium">{t("share.includeLabel")}</legend>
-              {SHARE_SECTIONS.filter((section) => available[section]).map((section) => (
-                <label key={section} className="flex min-h-11 items-center gap-2 text-sm">
-                  <input type="checkbox" checked={picked.has(section)} onChange={() => toggle(section)} className="h-4 w-4 accent-emerald-600" />
-                  {t(SECTION_LABEL_KEYS[section])}
+              <Button type="button" size="sm" variant="outline" className="mb-1" onClick={() => setPicked(new Set(allPicked ? [] : everything))}>
+                {t(allPicked ? "circle.shareNone" : "circle.shareEverything")}
+              </Button>
+              {everything.map((section) => (
+                <label key={section} className="flex min-h-11 items-start gap-2 py-1 text-sm">
+                  <input type="checkbox" checked={picked.has(section)} onChange={() => toggle(section)} className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-600" />
+                  <span>
+                    {t(SECTION_LABEL_KEYS[section])}
+                    {SECTION_HINT_KEYS[section] && <span className="block text-xs leading-relaxed text-subtle">{t(SECTION_HINT_KEYS[section] as string)}</span>}
+                  </span>
                 </label>
               ))}
             </fieldset>
+
+            <label className="flex items-start gap-2 text-sm leading-relaxed">
+              <input type="checkbox" checked={autoUpdate} onChange={(event) => setAutoUpdate(event.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-emerald-600" />
+              <span>
+                {t("circle.autoLabel")}
+                <span className="block text-xs text-subtle">{t("circle.autoHint", { hours: 6 })}</span>
+              </span>
+            </label>
 
             <div className="space-y-1.5">
               <Label htmlFor="circle-label">{t("circle.nameLabel")}</Label>
@@ -294,6 +354,16 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
                     {link.name} · {roleName(link.role)}
                   </p>
                   <p className="text-xs text-body">{t("circle.lastSent", { updated: dateOnly(link.updatedAt), expires: dateTime(link.expiresAt) })}</p>
+                  <p className="text-xs text-body">
+                    {t("circle.sharingCount", { count: link.sections.length })}
+                    {link.sections.includes("aiChats") ? ` ${t("circle.includesChats")}` : ""}
+                  </p>
+                  {link.autoUpdate && (
+                    <p className="flex items-center gap-1.5 text-xs text-emerald-800 dark:text-emerald-200">
+                      <RefreshCw className="h-3.5 w-3.5" aria-hidden />
+                      {t("circle.autoOn")}
+                    </p>
+                  )}
                   {link.cheer && (
                     <p className="text-xs text-emerald-800 dark:text-emerald-200">
                       {t("circle.cheerFrom", { name: link.name, message: t(CHEER_KEYS[link.cheer.key]), date: dateOnly(link.cheer.at) })}
@@ -302,6 +372,9 @@ export function CircleShare({ facts }: { facts: ShareFacts }) {
                   <div className="flex flex-wrap gap-2">
                     <Button type="button" size="sm" variant="outline" onClick={() => update(link)} disabled={busy}>
                       {t("circle.update")}
+                    </Button>
+                    <Button type="button" size="sm" variant="outline" onClick={() => update(link, !link.autoUpdate)} disabled={busy}>
+                      {t(link.autoUpdate ? "circle.autoTurnOff" : "circle.autoTurnOn")}
                     </Button>
                     <Button type="button" size="sm" variant="outline" onClick={() => stop(link)} disabled={busy}>
                       {t("circle.stop")}
