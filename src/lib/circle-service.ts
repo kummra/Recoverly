@@ -28,7 +28,8 @@ import {
   newCircleCode,
   normaliseCircleCode
 } from "@/lib/circle";
-import { SHARE_SECTIONS, type ShareSnapshot, hasContent, sanitiseSnapshot, toBase64Url } from "@/lib/share";
+import { CIRCLE_SECTIONS, type CircleExtras, sanitiseCircleExtras } from "@/lib/circle-extras";
+import { type ShareSnapshot, hasContent, sanitiseSnapshot, toBase64Url } from "@/lib/share";
 
 export type CircleProfileRecord = { uid: string; role: CircleRole; name: string; createdAt: number; updatedAt: number };
 export type CircleCodeRecord = { code: string; uid: string; expiresAt: number };
@@ -43,6 +44,10 @@ export type CircleLinkRecord = {
   /** What they ticked, so "Send an update" sends the same kinds of thing. */
   sections: string[];
   snapshot: ShareSnapshot;
+  /** Records, coach use and chats, band events, if the person ticked any (`lib/circle-extras.ts`). */
+  extras: CircleExtras | null;
+  /** The person chose to have their own device send a fresh copy each time they open Recoverly. */
+  autoUpdate: boolean;
   cheer: { key: Cheer; at: number } | null;
   createdAt: number;
   updatedAt: number;
@@ -76,6 +81,8 @@ const notFound = () => fail(404, "not-found");
 
 /** The largest summary we keep, as JSON. A real one is a few kilobytes. */
 export const SNAPSHOT_MAX_CHARS = 24_000;
+/** The largest set of extras we keep, as JSON: the most the cleaner lets through (300 records, 40 coach messages, 100 band events) fits inside. */
+export const EXTRAS_MAX_CHARS = 120_000;
 
 function newLinkId(): string {
   return toBase64Url(globalThis.crypto.getRandomValues(new Uint8Array(16)));
@@ -85,19 +92,32 @@ function newLinkId(): string {
  * The summary as it will be kept: rebuilt by the viewer's own cleaner, without the two parts
  * that belong to a clinic's team workspace only, and refused if it is empty or too large.
  */
-export function cleanCircleSnapshot(input: unknown): ShareSnapshot | null {
+export function cleanCircleSnapshot(input: unknown, options: { allowEmpty?: boolean } = {}): ShareSnapshot | null {
   const cleaned = sanitiseSnapshot(input);
   if (!cleaned) return null;
   delete cleaned.contact;
   delete cleaned.checkin;
-  if (!hasContent(cleaned)) return null;
+  if (!options.allowEmpty && !hasContent(cleaned)) return null;
   if (JSON.stringify(cleaned).length > SNAPSHOT_MAX_CHARS) return null;
   return cleaned;
 }
 
+/**
+ * The summary and the extras together, as they will be kept: refused if both are empty or
+ * either is too large. Extras may be the only thing sent (for example, just the records).
+ */
+export function cleanCircleContent(snapshotInput: unknown, extrasInput: unknown): { snapshot: ShareSnapshot; extras: CircleExtras | null } | null {
+  const snapshot = cleanCircleSnapshot(snapshotInput, { allowEmpty: true });
+  if (!snapshot) return null;
+  const extras = sanitiseCircleExtras(extrasInput);
+  if (extras && JSON.stringify(extras).length > EXTRAS_MAX_CHARS) return null;
+  if (!hasContent(snapshot) && !extras) return null;
+  return { snapshot, extras };
+}
+
 function cleanSections(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return SHARE_SECTIONS.filter((section) => value.includes(section));
+  return CIRCLE_SECTIONS.filter((section) => value.includes(section));
 }
 
 /** Remove what has ended. Housekeeping: a failure here must never fail the request. */
@@ -136,7 +156,8 @@ export async function getSupporterView(store: CircleStore, uid: string, now: num
     const snapshot = sanitiseSnapshot(link.snapshot);
     if (!snapshot) continue;
     if (link.label) snapshot.label = link.label;
-    people.push({ id: link.id, snapshot, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer });
+    const extras = sanitiseCircleExtras(link.extras);
+    people.push({ id: link.id, snapshot, extras, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer });
   }
   people.sort((a, b) => b.updatedAt - a.updatedAt);
 
@@ -205,7 +226,7 @@ export async function lookupCode(store: CircleStore, personUid: string, raw: unk
   return { ok: true, value: { role: profile.role, name: profile.name } };
 }
 
-export type StartInput = { code?: unknown; label?: unknown; sections?: unknown; snapshot?: unknown; understood?: unknown };
+export type StartInput = { code?: unknown; label?: unknown; sections?: unknown; snapshot?: unknown; extras?: unknown; autoUpdate?: unknown; understood?: unknown };
 
 /**
  * Start sharing with the supporter whose code this is. If the person already shares with them,
@@ -213,8 +234,10 @@ export type StartInput = { code?: unknown; label?: unknown; sections?: unknown; 
  */
 export async function startSharing(store: CircleStore, personUid: string, input: StartInput, now: number): Promise<ServiceResult<{ id: string; expiresAt: number }>> {
   if (input.understood !== true) return fail(400, "not-confirmed");
-  const snapshot = cleanCircleSnapshot(input.snapshot);
-  if (!snapshot) return fail(400, "invalid");
+  const content = cleanCircleContent(input.snapshot, input.extras);
+  if (!content) return fail(400, "invalid");
+  const { snapshot, extras } = content;
+  const autoUpdate = input.autoUpdate === true;
   const supporter = await resolveCode(store, personUid, input.code, now);
   if (!supporter) return notFound();
 
@@ -225,7 +248,7 @@ export async function startSharing(store: CircleStore, personUid: string, input:
   const expiresAt = now + CIRCLE_EXPIRY_MS;
 
   if (existing) {
-    await store.putLink({ ...existing, label, sections, snapshot, updatedAt: now, expiresAt });
+    await store.putLink({ ...existing, label, sections, snapshot, extras, autoUpdate, updatedAt: now, expiresAt });
     return { ok: true, value: { id: existing.id, expiresAt } };
   }
   if (mine.length >= CIRCLE_LIMITS.supportersMax) return fail(409, "limit");
@@ -234,22 +257,30 @@ export async function startSharing(store: CircleStore, personUid: string, input:
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const id = newLinkId();
-    const created = await store.createLink({ id, personUid, supporterUid: supporter.uid, label, sections, snapshot, cheer: null, createdAt: now, updatedAt: now, expiresAt });
+    const created = await store.createLink({ id, personUid, supporterUid: supporter.uid, label, sections, snapshot, extras, autoUpdate, cheer: null, createdAt: now, updatedAt: now, expiresAt });
     if (created) return { ok: true, value: { id, expiresAt } };
   }
   return fail(500, "unavailable");
 }
 
 /** Send a fresh copy to someone the person already shares with. It replaces the old one. */
-export async function updateSharing(store: CircleStore, personUid: string, input: { id?: unknown; label?: unknown; sections?: unknown; snapshot?: unknown }, now: number): Promise<ServiceResult<{ id: string; expiresAt: number }>> {
+export async function updateSharing(
+  store: CircleStore,
+  personUid: string,
+  input: { id?: unknown; label?: unknown; sections?: unknown; snapshot?: unknown; extras?: unknown; autoUpdate?: unknown },
+  now: number
+): Promise<ServiceResult<{ id: string; expiresAt: number }>> {
   if (!isCircleLinkId(input.id)) return notFound();
-  const snapshot = cleanCircleSnapshot(input.snapshot);
-  if (!snapshot) return fail(400, "invalid");
+  const content = cleanCircleContent(input.snapshot, input.extras);
+  if (!content) return fail(400, "invalid");
+  const { snapshot, extras } = content;
   const link = await store.getLink(input.id);
   if (!link || link.personUid !== personUid || link.expiresAt <= now) return notFound();
   if (!(await store.getProfile(link.supporterUid))) return notFound();
   const expiresAt = now + CIRCLE_EXPIRY_MS;
-  await store.putLink({ ...link, label: cleanCircleName(input.label), sections: cleanSections(input.sections), snapshot, updatedAt: now, expiresAt });
+  // An automatic update keeps the person's earlier choice; only a press can change it.
+  const autoUpdate = typeof input.autoUpdate === "boolean" ? input.autoUpdate : link.autoUpdate;
+  await store.putLink({ ...link, label: cleanCircleName(input.label), sections: cleanSections(input.sections), snapshot, extras, autoUpdate, updatedAt: now, expiresAt });
   return { ok: true, value: { id: link.id, expiresAt } };
 }
 
@@ -264,7 +295,7 @@ export async function listOwnLinks(store: CircleStore, personUid: string, now: n
       await store.deleteLink(link.id).catch(() => undefined);
       continue;
     }
-    out.push({ id: link.id, name: profile.name, role: profile.role, sections: link.sections, label: link.label, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer });
+    out.push({ id: link.id, name: profile.name, role: profile.role, sections: link.sections, label: link.label, updatedAt: link.updatedAt, expiresAt: link.expiresAt, cheer: link.cheer, autoUpdate: link.autoUpdate });
   }
   out.sort((a, b) => b.updatedAt - a.updatedAt);
   return { ok: true, value: out };

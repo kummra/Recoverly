@@ -129,7 +129,12 @@ describe("the English policy states what the code does", () => {
     expect(body).toMatch(/only what you tick, never your email or account details/);
     expect(body).toMatch(/not scrambled on your device/);
     expect(body).toContain(`${CIRCLE_LIMITS.expiryDays} days after you last sent it`);
-    expect(body).toMatch(/nothing is sent in the background/);
+    expect(body).toMatch(/nothing is ever sent while the app is closed or from our servers/);
+    expect(body).toMatch(/at most every 6 hours/);
+    expect(body).toMatch(/You choose each thing separately/);
+    expect(body).toMatch(/last 40 messages with the coach and its replies word for word/);
+    expect(body).toMatch(/never a location/);
+    expect(body).toMatch(/the coach page tells you who can read them/);
     expect(body).toContain(`up to ${CIRCLE_LIMITS.supportersMax} people`);
     expect(body).toMatch(/deletes our copy straight away/);
     expect(body).toMatch(/Deleting your account, or theirs, does the same/);

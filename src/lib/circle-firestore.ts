@@ -7,8 +7,8 @@
  *  - `circleProfiles/{uid}`: `{ role, name, createdAt, updatedAt }`, what a supporter account
  *    calls itself.
  *  - `circleCodes/{CODE}`: `{ uid, expiresAt }`, a supporter's short-lived link code.
- *  - `circleLinks/{id}`: `{ personUid, supporterUid, label, sections, snapshot, cheer, createdAt,
- *    updatedAt, expiresAt }`, the copy a person chose to share, and nothing else.
+ *  - `circleLinks/{id}`: `{ personUid, supporterUid, label, sections, snapshot, extras, autoUpdate,
+ *    cheer, createdAt, updatedAt, expiresAt }`, the copy a person chose to share, and nothing else.
  *
  * Times are real timestamps, so a TTL policy on `circleLinks.expiresAt` and `circleCodes.expiresAt`
  * can be switched on later; until then ended copies are removed whenever either side lists them.
@@ -18,6 +18,7 @@ import type { Firestore } from "firebase-admin/firestore";
 
 import { isCheer, isCircleRole } from "@/lib/circle";
 import type { CircleCodeRecord, CircleLinkRecord, CircleProfileRecord, CircleStore } from "@/lib/circle-service";
+import { sanitiseCircleExtras } from "@/lib/circle-extras";
 import { sanitiseSnapshot } from "@/lib/share";
 
 export const CIRCLE_PROFILES = "circleProfiles";
@@ -61,6 +62,8 @@ function toLink(id: string, data: Record<string, unknown> | undefined): CircleLi
     label: typeof data.label === "string" ? data.label : "",
     sections: Array.isArray(data.sections) ? data.sections.filter((s): s is string => typeof s === "string") : [],
     snapshot,
+    extras: sanitiseCircleExtras(data.extras),
+    autoUpdate: data.autoUpdate === true,
     cheer,
     createdAt: millis(data.createdAt),
     updatedAt: millis(data.updatedAt),
@@ -75,6 +78,8 @@ function linkData(record: CircleLinkRecord) {
     label: record.label,
     sections: record.sections,
     snapshot: record.snapshot,
+    extras: record.extras ?? null,
+    autoUpdate: record.autoUpdate,
     cheer: record.cheer ? { key: record.cheer.key, at: new Date(record.cheer.at) } : null,
     createdAt: new Date(record.createdAt),
     updatedAt: new Date(record.updatedAt),

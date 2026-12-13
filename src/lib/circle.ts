@@ -27,6 +27,7 @@
  * This file is plain and safe for the browser and the server.
  */
 import type { ShareSnapshot } from "@/lib/share";
+import type { CircleExtras } from "@/lib/circle-extras";
 
 /** The kinds of supporter account. An organisation owner uses the organisation portal instead. */
 export const CIRCLE_ROLES = ["family", "supporter", "doctor"] as const;
@@ -55,7 +56,7 @@ export const CIRCLE_CODE_MS = CIRCLE_LIMITS.codeHours * 60 * 60 * 1000;
  * The only messages a supporter can send back. Fixed, kind, and translated by us, so nothing
  * a supporter types ever reaches the person.
  */
-export const CHEERS = ["proud", "thinking", "here", "dayAtATime"] as const;
+export const CHEERS = ["proud", "thinking", "here", "dayAtATime", "talk", "together"] as const;
 export type Cheer = (typeof CHEERS)[number];
 
 export function isCheer(value: unknown): value is Cheer {
@@ -132,12 +133,16 @@ export type OwnCircleLink = {
   updatedAt: number;
   expiresAt: number;
   cheer: { key: Cheer; at: number } | null;
+  /** The person chose to send a fresh copy by themselves each time they open Recoverly. */
+  autoUpdate: boolean;
 };
 
 /** What a supporter sees of each person who shares with them. The snapshot has been through `sanitiseSnapshot`. */
 export type SupportedPerson = {
   id: string;
   snapshot: ShareSnapshot;
+  /** Records, coach use and chats, band events: only what the person ticked (`lib/circle-extras.ts`). */
+  extras: CircleExtras | null;
   updatedAt: number;
   expiresAt: number;
   cheer: { key: Cheer; at: number } | null;

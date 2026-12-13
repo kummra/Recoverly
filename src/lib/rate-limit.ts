@@ -68,6 +68,11 @@ export const LIMITS = {
   deviceIngest: { limit: 120, windowMs: 60_000 },
   sobriety: { limit: 60, windowMs: 60_000 },
   deviceRegister: { limit: 10, windowMs: 60 * 60_000 },
+  // A Saiyam band's events. A person presses a button or blows into the sensor, so a few
+  // a minute is plenty; more is a loop in the firmware.
+  deviceEvent: { limit: 20, windowMs: 60_000 },
+  // Listing and unlinking devices from Settings.
+  deviceManage: { limit: 120, windowMs: 60 * 60_000 },
   accountDelete: { limit: 5, windowMs: 60 * 60_000 },
   ociSync: { limit: 200, windowMs: 60_000 },
   // Public form with no sign-in: the only handle on a caller is their address,

@@ -127,9 +127,10 @@ export const sobrietySignalSchema = z
 //  - sobriety_guardian : personal ambient watch + blow-to-check
 //  - campus_detector   : NGO/facility "alcohol-free zone" ambient monitor
 //  - breathalyser      : blow-to-check with the SEN0376→MQ-3 BAC path
+//  - saiyam_band       : the Saiyam wrist band; sends only fixed event kinds (lib/band.ts)
 export const deviceRegisterSchema = z.object({
   label: z.string().trim().min(1).max(60),
-  kind: z.enum(["sobriety_guardian", "campus_detector", "breathalyser"]).default("sobriety_guardian")
+  kind: z.enum(["sobriety_guardian", "campus_detector", "breathalyser", "saiyam_band"]).default("sobriety_guardian")
 });
 
 export type AuditResultInput = z.infer<typeof auditResultSchema>;
