@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Trash2 } from "lucide-react";
 
+import { clearCheerSeen } from "@/components/circle-cheer-notice";
+import { clearCircleSteps } from "@/components/circle-tools";
 import { useAuth } from "@/hooks/use-auth";
+import { clearAccountType } from "@/lib/account-type";
 import { clearPlans } from "@/lib/plans";
 import { clearPendingCode, clearProgramme } from "@/lib/programme-membership";
 import { clearPerson } from "@/lib/support-person";
@@ -56,8 +59,11 @@ export function DeleteAccount() {
         clearWorkspacePrefs(user.uid);
         clearRiskDates(user.uid);
         clearPrice(user.uid);
+        clearCheerSeen(user.uid);
+        clearCircleSteps(user.uid);
       }
       clearPendingCode();
+      clearAccountType();
       await signOutUser();
       router.replace("/");
     } catch {

@@ -1,0 +1,158 @@
+/**
+ * Words for people who support someone (`lib/circle.ts`): the sign-in choice, the person's
+ * "People who support me" card, the supporter's page, and the privacy section about it.
+ * Kept in their own file per language and spread into each dictionary, so the change is easy
+ * to review in one place. The translations were written for this app and have not yet had a
+ * native-speaker review.
+ */
+export const circleEn: Record<string, string> = {
+  "nav.circle": "People I support",
+  "nav.learn": "Guides",
+
+  "login.whoLabel": "This account is for",
+  "login.whoMember": "Me: I want to drink less or stop",
+  "login.whoFamily": "Family, a guardian or a friend",
+  "login.whoDoctor": "A doctor or counsellor",
+  "login.whoOrganisation": "An organisation",
+  "login.whoSupporterHint":
+    "You will get your own page. The person you support decides what you see: they share their progress with you, and they can stop at any time.",
+  "login.whoOrganisationHint": "Organisations use the organisation portal, which opens after you sign in.",
+
+  "circle.role.family": "Family member or guardian",
+  "circle.role.supporter": "Friend or supporter",
+  "circle.role.doctor": "Doctor or counsellor",
+  "circle.roleHint.family": "A parent, partner, child, relative or guardian.",
+  "circle.roleHint.supporter": "A friend, a sponsor or someone from a support group.",
+  "circle.roleHint.doctor": "A doctor, counsellor or other professional who is helping them.",
+
+  "circle.cheer.proud": "I'm proud of you",
+  "circle.cheer.thinking": "Thinking of you today",
+  "circle.cheer.here": "I'm here if you want to talk",
+  "circle.cheer.dayAtATime": "One day at a time",
+
+  "circle.shareTitle": "People who support me",
+  "circle.shareIntro":
+    "Share your progress with a family member, guardian, friend, doctor or counsellor who has their own Recoverly account. Only you can start this. They can read what you send for {days} days after you last send it, and you can stop at any time.",
+  "circle.shareCareful":
+    "Share only if you want to. Do not share because an employer, college or insurer asks you to. If someone is pressuring you, you do not have to share, and Tele-MANAS 14416 can help.",
+  "circle.codeLabel": "Their code",
+  "circle.codeHint": "Ask them for the code on their supporter page. It is 8 letters and numbers.",
+  "circle.find": "Find",
+  "circle.notChecked":
+    "This account says it belongs to a {role}. Recoverly does not check this, so share only with someone you know.",
+  "circle.nameLabel": "Your name, as they will see it (optional)",
+  "circle.understand":
+    "I understand that {name} will be able to read what I tick, on their own account, until {days} days after I last send it. I can stop at any time, but what they have already read cannot be taken back.",
+  "circle.start": "Start sharing",
+  "circle.sharingWith": "Sharing with",
+  "circle.lastSent": "Last sent {updated}. They can read it until {expires}.",
+  "circle.cheerFrom": "{name} sent: “{message}” ({date})",
+  "circle.update": "Send an update",
+  "circle.stop": "Stop sharing",
+  "circle.sent": "Sent. {name} can read it until {expires}.",
+  "circle.stopped": "Stopped. The copy you shared with {name} has been deleted.",
+  "circle.cheerNotice": "{name} sent you a message: “{message}”",
+  "circle.errNotFound":
+    "We could not find that code. Check it with them, or ask them to make a new one. A code works for {hours} hours.",
+  "circle.errLimit": "You can share with up to {max} people at a time. Stop sharing with someone first.",
+  "circle.errFull": "This person cannot receive updates from anyone else right now.",
+  "circle.errFailed": "Could not do that just now. Please try again in a little while.",
+
+  "circle.setupTitle": "Your supporter page",
+  "circle.setupIntro":
+    "Here you can follow the progress of someone you support, if they choose to share it with you. They decide what you see, and they can stop at any time. Tell us who you are to them.",
+  "circle.roleLabel": "I am their",
+  "circle.yourName": "Your name",
+  "circle.yourNameHint": "The person sees this name before they decide to share with you.",
+  "circle.errName": "Please type your name.",
+  "circle.errLoad": "Could not load your page just now.",
+  "circle.organisationHint": "Running a clinic, workplace, college or other organisation?",
+  "circle.organisationLink": "Use the organisation portal.",
+  "circle.editProfile": "Change",
+  "circle.codeTitle": "Your code",
+  "circle.codeIntro":
+    "Give this code to the person you support. They type it in Recoverly on their summary page and choose what to share. A code cannot be used to see anything: only they can start sharing. It works for {hours} hours.",
+  "circle.codeUntil": "This code works until {date}.",
+  "circle.makeCode": "Make a code",
+  "circle.newCode": "Make a new code",
+  "circle.endCode": "Stop this code",
+  "circle.peopleTitle": "Shared with you",
+  "circle.noPeople":
+    "Nobody is sharing with you yet. When the person you support types your code and chooses to share, what they send appears here.",
+  "circle.readUntil": "Sent {updated}. You can read it until {expires}, unless they send an update or stop.",
+  "circle.cheerTitle": "Send a kind message",
+  "circle.cheerHint": "They see it on their dashboard. To keep this safe, only these messages can be sent.",
+  "circle.cheerSent": "Sent.",
+  "circle.remove": "Stop receiving updates",
+  "circle.removed": "Done. Their copy has been deleted from your page.",
+  "circle.guideTitle": "How to help",
+  "circle.guide.family":
+    "Be kind and steady. Talk when they are sober and calm, say what you have noticed without blame, and praise every step. Never push them to stop drinking suddenly: for heavy drinkers that can be dangerous, so they should see a doctor first. Look after yourself too.",
+  "circle.guide.supporter":
+    "You do not have to fix anything. Listen, check in, and celebrate small steps. If they slip, remind them that one drink does not undo their progress. Never push them to stop drinking suddenly: for heavy drinkers that can be dangerous, so they should see a doctor first.",
+  "circle.guide.doctor":
+    "What you see is what the person logged and chose to share. It is self-reported, not a clinical record, and it may be incomplete. They can stop sharing at any time, so please use it to support a conversation, not as evidence.",
+  "circle.deaddiction": "The national de-addiction helpline, {number}, gives counselling and referral to families too.",
+  "circle.guideLink": "Read the guide: helping someone who drinks",
+
+  "privacy.s18Title": "People who support you",
+  "privacy.s18Body":
+    "A family member, guardian, friend, doctor or counsellor can make their own Recoverly account as a supporter. A supporter cannot see anything about you unless you choose to share it. Only you can start: you type the code from their page on your clinician summary page, see the name and role their account gives itself (we do not check it), tick what to share and that you understand, and press Start sharing. What is shared is the same kind of summary as a link: only what you tick, never your email or account details, under a name you choose. Unlike a summary link, this copy is not scrambled on your device: it is kept on our servers with your account, so that the person you chose can read it on any device after signing in. They can read it for 30 days after you last sent it; nothing is sent in the background. You can share with up to 5 people at a time. You can stop at any time on that card, which deletes our copy straight away, and the supporter can also stop receiving it. Deleting your account, or theirs, does the same. A supporter can send you only one of a few fixed kind messages that we wrote, never their own words. Whatever they have already read cannot be taken back, so share only with people you trust, and never because an employer, college or insurer asks you to.",
+
+  "circle.page.family": "Family and guardian page",
+  "circle.page.friend": "Friend and supporter page",
+  "circle.page.doctor": "Doctor and counsellor page",
+  "circle.pageIntro.family": "Follow how someone in your family is doing, if they choose to share it, and find small, kind ways to help.",
+  "circle.pageIntro.friend": "Follow how your friend is doing, if they choose to share it, and find ways to spend time together without alcohol.",
+  "circle.pageIntro.doctor": "See the progress that people you help choose to share with you between appointments.",
+  "circle.codeIntroDoctor": "Give this code to a person you help, for example on a card at your clinic. They type it in Recoverly and choose what to share. A code cannot be used to see anything. It works for {hours} hours, and several people can use the same code while it lasts.",
+  "circle.anon": "They",
+  "circle.change.less": "{name} logged less this month than last month. A good moment to say you noticed.",
+  "circle.change.same": "{name} logged about the same this month as last month. Steady is still progress.",
+  "circle.change.more": "{name} logged more this month than last month. A hard month is a reason for kindness, not blame.",
+  "circle.toolsTitle.family": "Ways to help",
+  "circle.toolsTitle.friend": "Being a good friend",
+  "circle.stepsTitle": "This week",
+  "circle.stepsHint": "Tick what you did. This stays on this device only and is never shared.",
+  "circle.step.calm": "Talked when we were both calm and sober",
+  "circle.step.praise": "Noticed and praised one step, however small",
+  "circle.step.plan": "Planned something together without alcohol",
+  "circle.step.ask": "Asked what would help, and listened",
+  "circle.step.self": "Did something to look after myself",
+  "circle.stepsReset": "Start a new week",
+  "circle.sayTitle": "Things you could say",
+  "circle.say.family1": "“I love you, and I'm on your side.”",
+  "circle.say.family2": "“I noticed you've been trying. That matters to me.”",
+  "circle.say.family3": "“What would make this week easier for you?”",
+  "circle.avoidTitle": "Try not to",
+  "circle.avoid.1": "Lecture, shame or call them names.",
+  "circle.avoid.2": "Argue while they have been drinking. Wait for a calm moment.",
+  "circle.avoid.3": "Push them to stop all at once. Stopping suddenly can be dangerous for heavy drinkers, so a doctor should help.",
+  "circle.say.friend1": "“Want to do something this weekend? My treat.”",
+  "circle.say.friend2": "“No pressure. I'm here if you want to talk.”",
+  "circle.say.friend3": "“I'm proud of how you're handling things.”",
+  "circle.ideasTitle": "Time together without alcohol",
+  "circle.idea.1": "A walk, a game or a sport you both enjoy.",
+  "circle.idea.2": "Breakfast or chai instead of evening drinks.",
+  "circle.idea.3": "A film, a match or a meal at home.",
+  "circle.idea.4": "Something new to learn together.",
+  "circle.reminderTitle": "Remind me to check in",
+  "circle.reminderHint": "Adds a reminder to your own calendar as a file. Nothing is sent to anyone.",
+  "circle.reminderWho": "Who to check in with",
+  "circle.reminderWhen": "When",
+  "circle.reminderSave": "Add to calendar",
+  "circle.reminderEvent": "Check in with {name}",
+  "circle.reminderEventPlain": "Check in",
+  "circle.careTitle": "Look after yourself too",
+  "circle.careBody": "Supporting someone is hard. Talking to someone helps: Tele-MANAS {teleManas} is free and open to families too, and the de-addiction helpline {deaddiction} gives counselling and referral.",
+  "circle.doctorNote": "What each person shares is self-reported and only what they chose. Please never make sharing a condition of care: a person who feels they must share has not really chosen.",
+  "circle.board.sharing": "Sharing with you",
+  "circle.board.recent": "Sent in the last 7 days",
+  "circle.board.ending": "Ending within 7 days",
+  "circle.boardLine": "Last sent {updated}. Readable until {expires}.",
+  "circle.open": "Open",
+  "circle.print": "Print",
+  "circle.apptLabel": "Next appointment",
+  "circle.apptSave": "Add to calendar",
+  "circle.apptEvent": "Appointment: {name}"
+};

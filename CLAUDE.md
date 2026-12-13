@@ -606,6 +606,47 @@ it); a view a team has that the person did not send; anything sent to a team in 
 tell who is behind a name beyond what the person typed; the team's private key or passphrase, or the key of a summary
 link, stored anywhere on a server. Each would need the owner's explicit decision and a rewritten policy first.
 
+## People who support someone (`/circle`) and the kinds of account
+
+Added 13 Dec 2026 at the owner's request ("add logging in and making accounts as a guardian or family member or supporter or
+doctor or organisation owner; currently we only have features for alcohol users"). It is **exception (e) to firm rule 4**, and
+`privacy.s18*` states it in nine languages (`privacy-policy.test.ts` ties its numbers to `CIRCLE_LIMITS`).
+
+- **Kinds of account.** The sign-in page asks who the account is for: the person cutting down or stopping (the default, always
+  first), family or a guardian or a friend, a doctor or counsellor, or an organisation. The choice only decides where the app opens
+  and which menu shows (`lib/account-type.ts`, `recoverly:account-type` in localStorage, nothing kept for the default). It is never
+  a permission. Organisations go to the existing portal; supporters go to `/circle`, where they choose a role
+  (`family`, `supporter`, `doctor`) and a name, kept server-side in `circleProfiles/{uid}`.
+- **Only the person starts sharing** (`lib/circle-service.ts`, `startSharing`). A supporter makes a code (8 characters from an
+  alphabet with no look-alikes, `circleCodes`, 48 hours, one at a time); the code opens nothing. The person types it on `/report`
+  (`CircleShare`), sees the supporter's name and **self-declared** role (the screen says we do not check it), ticks what to share
+  (nothing of their own words pre-ticked), ticks "I understand" and presses Start sharing. Typing codes is limited to 10 an hour.
+- **What is kept:** one copy per person and supporter in `circleLinks` (`personUid, supporterUid, label, sections, snapshot,
+  cheer, createdAt, updatedAt, expiresAt`), built with the same `buildSnapshot` and cleaned with the same `sanitiseSnapshot` as a
+  summary link, minus the workspace-only `contact` and `checkin`. **It is not end-to-end encrypted**, unlike a summary link or the
+  workspace: it sits on the server like the rest of the account so a supporter can read it on any device. The policy says so.
+- **Limits that must stay true:** readable 30 days after the last send, nothing sent in the background ("Send an update" is a
+  press), at most 5 supporters per person and 30 people per supporter, either side can end it (the copy is deleted), account
+  deletion removes both sides, codes and the profile (`deleteAllCircleData` in `/api/account`).
+- **Nothing a supporter types reaches the person.** They can send one of four fixed messages (`CHEERS`, translated by us), shown
+  on the dashboard (`CircleCheerNotice`) until closed. Do not add free text: it would make the feature a channel for pressure.
+- **Coercion is the remaining risk.** The card says not to share because an employer, college or insurer asks, and that someone
+  being pressured does not have to (with Tele-MANAS). A self-declared "doctor" could be anyone; the person sees that.
+- **A page for each kind of supporter.** `/circle` sets up the profile and sends each supporter to their own page:
+  `/circle/family` (family and guardians: weekly steps ticked on the device only, words to try and to avoid, a check-in
+  reminder as a calendar file, help for themselves), `/circle/friend` (ideas for time together without alcohol, the same
+  steps and reminder) and `/circle/doctor` (a board of who shares, sent in the last 7 days and ending within 7 days, one
+  summary open at a time so printing prints only that one, an appointment as a calendar file, and a note never to make
+  sharing a condition of care). `monthChange` gives one gentle line per person (never a score, never red). None of these
+  pages can ask for, pull or see anything the person did not send, and none adds a health fact of its own beyond the
+  app's standing sudden-stop message.
+- Every page carries the sudden-stop warning (firm rule 3), the crisis lines and the family guide.
+- Server-only collections (Admin SDK, default-deny rules): no `firestore.rules` change. Verified by unit tests with an in-memory
+  store and, on 13 Dec 2026, end to end through the real routes on the Auth and Firestore emulators with the repo's real
+  rules (22 checks: codes, lookup, start, update, cheers, stop from both sides, account deletion, 401 without sign-in, and
+  403 for a browser reading `circleLinks`). Not yet exercised against production Firestore.
+- The eight translations of the new strings were written for this app and have not had a native-speaker review.
+
 ## The logo and icons
 
 The mark is a white "R" with a small amber dot on a diagonal green-to-blue gradient. The master
@@ -698,8 +739,8 @@ The app builds and renders without these, but auth and the AI coach are inert un
    dangerous for heavy drinkers (withdrawal seizures / delirium tremens) and advise
    seeing a doctor before stopping. Never cheer someone into cold-turkey quitting.
 4. **Privacy first.** One user's personal data must never be visible to anyone else, **except what that
-   person chooses to share, in exactly four ways, each of which they can see and undo** (owner's decisions,
-   13 Nov 2026): (a) a **summary link** they make for their own clinician, counsellor or someone they
+   person chooses to share, in exactly five ways, each of which they can see and undo** (owner's decisions,
+   13 Nov 2026, and (e) on 13 Dec 2026): (a) a **summary link** they make for their own clinician, counsellor or someone they
    trust: encrypted on their own device so Recoverly cannot read it, only what they tick, never their email
    or account, 1, 7 or 30 days, stoppable at any time, deleted with their account; (b) an **anonymous
    monthly headcount** for their programme, only if the organisation offers it and the person ticks a box
@@ -713,7 +754,11 @@ The app builds and renders without these, but auth and the AI coach are inert un
    request to be contacted, which is not an emergency channel, and answers to up to three short questions
    the clinic set), never their email or account, only after they tick "I understand" and press Start
    sharing, readable for 30 days after they last sent it (nothing is sent in the background), stoppable at
-   any time, and deleted when they leave the programme or delete their account. The optional **dry-month
+   any time, and deleted when they leave the programme or delete their account; and (e) **people who support them**
+   (a family member, guardian, friend, doctor or counsellor with a supporter account): only after the person types that
+   supporter's code, ticks what to share and "I understand" and presses Start sharing, only what they tick, never their
+   email or account, readable 30 days after they last sent it, at most 5 supporters, stoppable by either side, deleted
+   with either account (see "People who support someone"). The optional **dry-month
    challenge** (`privacy.s16*`) is a variant of (b): a second anonymous count under the same rules (ticked,
    20 or more, rounded to 5, no list), kept beside the headcount as `{CODE}:DRY`. The **monthly question**
    (`privacy.s17*`, built 19 Nov 2026 at the owner's request) is a variant of (b) and (c) too: one fixed question written by us (an
@@ -726,7 +771,7 @@ The app builds and renders without these, but auth and the AI coach are inert un
    college (`workspaceAllowedFor`, pinned by tests) whatever the register says, and for an organisation
    that signed up itself in the portal only after the owner has confirmed its kind (`kindVerified`),
    because a kind typed into a form is not proof. Nothing else may make a
-   person's data visible to anyone, and any change to these four needs the owner's decision and the
+   person's data visible to anyone, and any change to these needs the owner's decision and the
    privacy policy (`privacy.s12*` to `s15*`) changed first. See "Summary links, the headcount, progress
    figures and the team workspace" above.
    Enforce via Firebase Auth + Firestore `isOwner` rules; keep the OpenAI key server-side;

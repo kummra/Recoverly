@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Chrome, Eye, EyeOff, HeartHandshake, Lock, MailCheck, ShieldCheck } from "lucide-react";
+import { Building2, Chrome, Eye, EyeOff, HeartHandshake, Lock, MailCheck, ShieldCheck, Stethoscope, Users } from "lucide-react";
 
 import { useT } from "@/components/i18n-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -10,12 +10,42 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { type AccountType, HOME_FOR, loadAccountType, saveAccountType } from "@/lib/account-type";
 import { MIN_NEW_PASSWORD_LENGTH, authErrorKey } from "@/lib/auth-errors";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { safeNextPath } from "@/lib/safe-next";
 import { cn } from "@/lib/utils";
 
 type Mode = "signIn" | "signUp" | "reset";
+
+/**
+ * Who the account is for. Someone cutting down or stopping is the default and always first:
+ * they are who the app is for, and a person in a hard moment should not have to think about it.
+ * The others land on their own pages: a family member, guardian or friend, or a doctor or
+ * counsellor, on the supporter page (`/circle`), and an organisation on the portal.
+ */
+const WHO = ["member", "family", "doctor", "organisation"] as const;
+type Who = (typeof WHO)[number];
+
+const WHO_KEYS: Record<Who, string> = {
+  member: "login.whoMember",
+  family: "login.whoFamily",
+  doctor: "login.whoDoctor",
+  organisation: "login.whoOrganisation"
+};
+const WHO_ICONS = { member: HeartHandshake, family: Users, doctor: Stethoscope, organisation: Building2 } as const;
+const WHO_TYPE: Record<Who, AccountType> = { member: "member", family: "circle", doctor: "circle", organisation: "organisation" };
+
+function isWho(value: unknown): value is Who {
+  return typeof value === "string" && (WHO as readonly string[]).includes(value);
+}
+
+/** Where each choice opens. A supporter's role is only a starting point for their page, where they choose it. */
+function destinationFor(who: Who): string {
+  if (who === "family") return `${HOME_FOR.circle}?role=family`;
+  if (who === "doctor") return `${HOME_FOR.circle}?role=doctor`;
+  return HOME_FOR[WHO_TYPE[who]];
+}
 
 export function LoginContent() {
   const t = useT();
@@ -31,6 +61,12 @@ export function LoginContent() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [who, setWho] = useState<Who>("member");
+  // The choice as it stands when the sign-in finishes, without making the effect below run again when it changes.
+  const whoRef = useRef<Who>("member");
+  useEffect(() => {
+    whoRef.current = who;
+  }, [who]);
 
   // This page is served as ready-made HTML, so the form is on screen — and can
   // be typed into — before the script that runs it has loaded. On a slow
@@ -50,14 +86,32 @@ export function LoginContent() {
   // the sign-in form would type an email, invent a password, press Sign in and
   // be told it was incorrect — the right form has to be the one they land on.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("mode") === "signup") setMode("signUp");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "signup") setMode("signUp");
+    // A link may say who it is for (`?as=family`); otherwise this browser's last choice, if any.
+    const asked = params.get("as");
+    if (isWho(asked)) setWho(asked);
+    else {
+      const saved = loadAccountType();
+      if (saved === "circle") setWho("family");
+      else if (saved === "organisation") setWho("organisation");
+    }
   }, []);
 
   // One place decides when to leave this page: as soon as there is a user,
   // whether they signed in a moment ago or were already signed in on arrival.
   useEffect(() => {
     // An organisation page that sent them here may ask to be returned to (only its own pages can: `safeNextPath`).
-    if (!authLoading && user) router.replace(safeNextPath(new URLSearchParams(window.location.search).get("next")) ?? "/dashboard");
+    if (!authLoading && user) {
+      const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
+      if (next) {
+        router.replace(next);
+        return;
+      }
+      const chosen = whoRef.current;
+      saveAccountType(WHO_TYPE[chosen]);
+      router.replace(destinationFor(chosen));
+    }
   }, [authLoading, router, user]);
 
   const switchMode = (next: Mode) => {
@@ -199,6 +253,31 @@ export function LoginContent() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          {mode !== "reset" && (
+            <fieldset className="space-y-2">
+              <legend className="mb-1 text-sm font-medium">{t("login.whoLabel")}</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {WHO.map((option) => {
+                  const Icon = WHO_ICONS[option];
+                  return (
+                    <label
+                      key={option}
+                      className={cn(
+                        "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-all focus-within:ring-2 focus-within:ring-ring",
+                        who === option ? "border-emerald-500/60 bg-emerald-500/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <input type="radio" name="who" value={option} checked={who === option} onChange={() => setWho(option)} className="sr-only" />
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                      {t(WHO_KEYS[option])}
+                    </label>
+                  );
+                })}
+              </div>
+              {who !== "member" && <p className="text-xs leading-relaxed text-subtle">{t(who === "organisation" ? "login.whoOrganisationHint" : "login.whoSupporterHint")}</p>}
+            </fieldset>
+          )}
+
           {/* Sign in and Create account sit side by side. Creating an account
               used to be a small grey link under the Sign in button. */}
           {mode !== "reset" && (
