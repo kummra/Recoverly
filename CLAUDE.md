@@ -681,6 +681,19 @@ doctor or organisation owner; currently we only have features for alcohol users"
   sharing a condition of care). `monthChange` gives one gentle line per person (never a score, never red). None of these
   pages can ask for, pull or see anything the person did not send, and none adds a health fact of its own beyond the
   app's standing sudden-stop message.
+- **Tools of their own** (13 Dec 2026, the owner: "very few features for non-alcohol-users, make it properly dedicated
+  for those people too"). Family, guardians and friends get **My space** (`/circle/me`, `components/care-space.tsx`): a
+  one-tap "how am I doing" check-in for the supporter themselves (14 days kept; three low days in a week bring up
+  Tele-MANAS), their own limits, a planner for a hard conversation (tips per situation and a "When… I feel… I would
+  like…" sentence) and a printable emergency plan. Doctors and counsellors get **Clinic tools** (`/circle/clinic`,
+  `components/clinic-tools.tsx`): AUDIT-C scored in the room (the first three AUDIT items and their points from
+  `lib/audit.ts`; 4+ men, 3+ women, always "a screen, not a diagnosis"), a FRAMES brief-advice card and a printable
+  patient handout that says sharing is never a condition of care. Everything in My space is kept on the supporter's
+  device only (`careKeys` in `lib/care.ts`, cleared by `clearCircleSteps` and the shared-phone wipe); Clinic tools keep
+  nothing at all. Both have their own menu item next to the role page (`ROLE_TOOLS` in `top-nav.tsx`). Organisations get
+  **Your next steps** on the portal (`components/portal/next-steps.tsx`, `lib/org/next-steps.ts`): plan, programme,
+  approved words and the monthly report are worked out from the portal; posters, a session and reading the report are
+  ticked on the device. Words in `lib/i18n/care/*` (the organisation portal stays English, like the rest of it).
 - Every page carries the sudden-stop warning (firm rule 3), the crisis lines and the family guide.
 - Server-only collections (Admin SDK, default-deny rules): no `firestore.rules` change. Verified by unit tests with an in-memory
   store and, on 13 Dec 2026, end to end through the real routes on the Auth and Firestore emulators with the repo's real
