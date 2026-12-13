@@ -1,4 +1,5 @@
 import { careKn } from "@/lib/i18n/care/kn";
+import { toolsKn } from "@/lib/i18n/tools/kn";
 import { bandKn } from "@/lib/i18n/band/kn";
 import { circleKn } from "@/lib/i18n/circle/kn";
 import { rolesKn } from "@/lib/i18n/roles/kn";
@@ -906,6 +907,7 @@ export const kn: Dictionary = {
   "common.language": "ಭಾಷೆ",
   ...circleKn,
   ...careKn,
+  ...toolsKn,
   ...bandKn,
   ...rolesKn
 };

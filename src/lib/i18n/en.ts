@@ -1,4 +1,5 @@
 import { careEn } from "@/lib/i18n/care/en";
+import { toolsEn } from "@/lib/i18n/tools/en";
 import { bandEn } from "@/lib/i18n/band/en";
 import { circleEn } from "@/lib/i18n/circle/en";
 import { rolesEn } from "@/lib/i18n/roles/en";
@@ -1049,6 +1050,7 @@ export const en: Dictionary = {
   "common.language": "Language",
   ...circleEn,
   ...careEn,
+  ...toolsEn,
   ...bandEn,
   ...rolesEn
 };

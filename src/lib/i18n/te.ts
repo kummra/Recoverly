@@ -1,4 +1,5 @@
 import { careTe } from "@/lib/i18n/care/te";
+import { toolsTe } from "@/lib/i18n/tools/te";
 import { bandTe } from "@/lib/i18n/band/te";
 import { circleTe } from "@/lib/i18n/circle/te";
 import { rolesTe } from "@/lib/i18n/roles/te";
@@ -903,6 +904,7 @@ export const te: Dictionary = {
   "common.language": "భాష",
   ...circleTe,
   ...careTe,
+  ...toolsTe,
   ...bandTe,
   ...rolesTe
 };

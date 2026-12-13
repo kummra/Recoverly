@@ -1,4 +1,5 @@
 import { careMr } from "@/lib/i18n/care/mr";
+import { toolsMr } from "@/lib/i18n/tools/mr";
 import { bandMr } from "@/lib/i18n/band/mr";
 import { circleMr } from "@/lib/i18n/circle/mr";
 import { rolesMr } from "@/lib/i18n/roles/mr";
@@ -903,6 +904,7 @@ export const mr: Dictionary = {
   "common.language": "भाषा",
   ...circleMr,
   ...careMr,
+  ...toolsMr,
   ...bandMr,
   ...rolesMr
 };

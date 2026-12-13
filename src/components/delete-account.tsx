@@ -11,6 +11,7 @@ import { clearAccountType } from "@/lib/account-type";
 import { clearPlans } from "@/lib/plans";
 import { clearPendingCode, clearProgramme } from "@/lib/programme-membership";
 import { clearPerson } from "@/lib/support-person";
+import { clearDrinkTools } from "@/lib/drink-tools";
 import { clearRiskDates } from "@/lib/risk-dates";
 import { clearPrice } from "@/lib/savings";
 import { clearWorkspacePrefs } from "@/lib/workspace-prefs";
@@ -58,6 +59,7 @@ export function DeleteAccount() {
         clearProgramme(user.uid);
         clearWorkspacePrefs(user.uid);
         clearRiskDates(user.uid);
+        clearDrinkTools(user.uid);
         clearPrice(user.uid);
         clearCheerSeen(user.uid);
         clearCircleSteps(user.uid);
