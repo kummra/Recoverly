@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Home, LayoutDashboard, BarChart3, Bot, Settings, Menu, X, LogOut, LogIn, LifeBuoy, ClipboardCheck, Lock, Users, BookOpen, Stethoscope, Building2, Wrench, type LucideIcon } from "lucide-react";
+import { Home, LayoutDashboard, BarChart3, Bot, Settings, Menu, X, LogOut, LogIn, LifeBuoy, ClipboardCheck, Lock, Users, BookOpen, Stethoscope, Building2, Wrench, HeartHandshake, ClipboardList, type LucideIcon } from "lucide-react";
 
 import { useAppLock } from "@/components/app-lock-context";
 import { Logo } from "@/components/logo";
@@ -34,6 +34,14 @@ const ROLE_PAGE: Record<CircleRole, { labelKey: string; icon: LucideIcon }> = {
   doctor: { labelKey: "nav.doctorPage", icon: Stethoscope }
 };
 
+/** A supporter's own tools, beside their role page: "My space" for family and friends, "Clinic tools" for a doctor. */
+const ROLE_TOOLS: Record<CircleRole, { href: string; labelKey: string; icon: LucideIcon }> = {
+  family: { href: "/circle/me", labelKey: "nav.mySpace", icon: HeartHandshake },
+  supporter: { href: "/circle/me", labelKey: "nav.mySpace", icon: HeartHandshake },
+  doctor: { href: "/circle/clinic", labelKey: "nav.clinicTools", icon: ClipboardList }
+};
+const CIRCLE_TOOL_PATHS = ["/circle/me", "/circle/clinic"];
+
 /**
  * Each kind of account gets its own menu (`lib/account-kind.ts`). A supporter (family or a
  * guardian, a friend, a doctor or counsellor) gets the page for their role, the guides, the
@@ -44,8 +52,10 @@ const ROLE_PAGE: Record<CircleRole, { labelKey: string; icon: LucideIcon }> = {
 function itemsFor(kind: AccountKind): NavItem[] {
   if (kind.type === "circle") {
     const page = kind.circleRole ? ROLE_PAGE[kind.circleRole] : { labelKey: "nav.circle", icon: Users };
+    const tools = kind.circleRole ? ROLE_TOOLS[kind.circleRole] : null;
     return [
       { href: homeForKind(kind), labelKey: page.labelKey, icon: page.icon, section: true },
+      ...(tools ? [{ href: tools.href, labelKey: tools.labelKey, icon: tools.icon }] : []),
       { href: "/learn", labelKey: "nav.learn", icon: BookOpen, section: true },
       { href: "/support", labelKey: "nav.support", icon: LifeBuoy },
       { href: "/settings", labelKey: "nav.settings", icon: Settings }
@@ -67,6 +77,8 @@ function isCurrent(item: NavItem, pathname: string): boolean {
   if (pathname === item.href) return true;
   if (!item.section) return false;
   // A supporter's role page lives under /circle, so the whole of /circle is theirs.
+  // The supporter's own tools have their own menu item, so they do not light up the role page too.
+  if (item.href.startsWith("/circle") && CIRCLE_TOOL_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return false;
   const base = item.href.startsWith("/circle") ? "/circle" : item.href;
   return pathname === base || pathname.startsWith(`${base}/`);
 }

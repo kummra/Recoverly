@@ -1,3 +1,4 @@
+import { careHi } from "@/lib/i18n/care/hi";
 import { bandHi } from "@/lib/i18n/band/hi";
 import { circleHi } from "@/lib/i18n/circle/hi";
 import { rolesHi } from "@/lib/i18n/roles/hi";
@@ -919,6 +920,7 @@ export const hi: Dictionary = {
   "common.optional": "(वैकल्पिक)",
   "common.language": "भाषा",
   ...circleHi,
+  ...careHi,
   ...bandHi,
   ...rolesHi
 };

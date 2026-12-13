@@ -282,6 +282,24 @@ export function PersonCard({ person, busy, onCheer, onRemove, extra, isNew }: { 
  * for the next appointment. None of it can ask for, pull or see anything the person did not send.
  * The sudden-stop warning and the crisis lines are on every page.
  */
+/** The supporter's own tools, linked from their role page: "My space" for family and friends, "Clinic tools" for a doctor. */
+function OwnToolsLink({ page }: { page: CirclePage }) {
+  const { t } = useI18n();
+  const doctor = page === "doctor";
+  return (
+    <Link
+      href={doctor ? "/circle/clinic" : "/circle/me"}
+      className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 transition-colors hover:bg-emerald-500/10 print:hidden"
+    >
+      <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+      <span>
+        <span className="block text-sm font-semibold">{t(doctor ? "clinic.title" : "care.title")}</span>
+        <span className="block text-sm leading-relaxed text-muted-foreground">{t(doctor ? "clinic.linkBody" : "care.linkBody")}</span>
+      </span>
+    </Link>
+  );
+}
+
 export function CircleRolePage({ page }: { page: CirclePage }) {
   const { t, locale } = useI18n();
   const router = useRouter();
@@ -411,6 +429,8 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
           )}
         </section>
       )}
+
+      <OwnToolsLink page={page} />
 
       {page === "family" && <FamilyTools people={people} />}
       {page === "friend" && <FriendTools people={people} />}

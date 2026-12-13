@@ -1,3 +1,4 @@
+import { careGu } from "@/lib/i18n/care/gu";
 import { bandGu } from "@/lib/i18n/band/gu";
 import { circleGu } from "@/lib/i18n/circle/gu";
 import { rolesGu } from "@/lib/i18n/roles/gu";
@@ -903,6 +904,7 @@ export const gu: Dictionary = {
   "common.optional": "(વૈકલ્પિક)",
   "common.language": "ભાષા",
   ...circleGu,
+  ...careGu,
   ...bandGu,
   ...rolesGu
 };

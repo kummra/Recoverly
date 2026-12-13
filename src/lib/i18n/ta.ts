@@ -1,3 +1,4 @@
+import { careTa } from "@/lib/i18n/care/ta";
 import { bandTa } from "@/lib/i18n/band/ta";
 import { circleTa } from "@/lib/i18n/circle/ta";
 import { rolesTa } from "@/lib/i18n/roles/ta";
@@ -912,6 +913,7 @@ export const ta: Dictionary = {
   "common.optional": "(விருப்பத்தேர்வு)",
   "common.language": "மொழி",
   ...circleTa,
+  ...careTa,
   ...bandTa,
   ...rolesTa
 };

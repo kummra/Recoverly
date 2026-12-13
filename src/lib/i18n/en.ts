@@ -1,3 +1,4 @@
+import { careEn } from "@/lib/i18n/care/en";
 import { bandEn } from "@/lib/i18n/band/en";
 import { circleEn } from "@/lib/i18n/circle/en";
 import { rolesEn } from "@/lib/i18n/roles/en";
@@ -1047,6 +1048,7 @@ export const en: Dictionary = {
   "common.optional": "(optional)",
   "common.language": "Language",
   ...circleEn,
+  ...careEn,
   ...bandEn,
   ...rolesEn
 };
