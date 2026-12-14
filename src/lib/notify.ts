@@ -30,6 +30,12 @@ export function enquiryNotice(orgType: OrgType): Notice {
   return { text: message, content: message };
 }
 
+/** A programme is waiting for the owner's review. Says nothing an organisation wrote, only where to read it. */
+export function reviewNotice(): Notice {
+  const message = "A programme is waiting for review. Read and approve it on the owner page: recoverly.co.in/owner";
+  return { text: message, content: message };
+}
+
 export type NotifyResult = "sent" | "skipped" | "failed";
 
 /** Post a notice to the team's webhook, if one is set. Never throws. */
