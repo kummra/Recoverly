@@ -11,7 +11,9 @@ import { ImageResponse } from "next/og";
  * time, and a rotated font URL has already broken a production build once; an
  * OG image is not worth a second build-time dependency on that.
  */
-export const runtime = "edge";
+// Node.js runtime, not Edge: the Edge build of this card is over Vercel's 1 MB
+// Edge Function limit when the app is built with webpack, and Next.js has
+// deprecated the Edge Runtime anyway.
 export const alt =
   "Recoverly — private alcohol-recovery tracking, gentle insights, and a non-judgmental AI coach";
 export const size = { width: 1200, height: 630 };
