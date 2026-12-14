@@ -749,23 +749,20 @@ Authentication → Users. Do **not** "test" by signing in with Google — that i
 action that removes the password. `docs/testing-sign-in.md` shows how to exercise all
 of this against the Auth emulator.
 
-## Known build failure: Google Fonts 404 on Vercel
+## Fonts are self-hosted (no Google Fonts at build time)
 
-`src/app/layout.tsx` loads seven Noto Sans Indic families via `next/font/google`,
-which fetches the font files at build time. Google rotates those `fonts.gstatic.com`
-URLs, and Vercel restores a build cache that can still hold the old ones — so a
-build fails with `status 404 when requesting …notosanstamil…woff2` even though the
-same commit builds locally (a local `.next` gets re-fetched).
+`src/app/layout.tsx` loads Inter and seven Noto Sans Indic families with
+`next/font/local`, from the woff2 files in `src/app/fonts/`. They used to come from
+`next/font/google`, which fetches from Google at build time. That broke production
+builds twice: first stale `fonts.gstatic.com` URLs in Vercel's build cache, then (Dec
+2026) Google serving some families from `fonts.gstatic.com/l/font?kit=...&skey=...`
+URLs, which both Turbopack's and webpack's Google font loaders fail to parse.
 
-It is a stale cache, not a code fault. Rebuild without the cache:
-
-```bash
-npx vercel --prod --force        # or: Vercel dashboard -> Redeploy, untick "Use existing Build Cache"
-```
-
-One clean build repopulates the cache with working URLs, and subsequent pushes are
-fine. If it starts recurring often, move the Indic fonts to `next/font/local` and
-commit the woff2 files so the build stops depending on Google at all.
+The files are the variable (400 to 700, Inter 100 to 900) Google Fonts files for each
+script's own subset, under the SIL Open Font License. Each `localFont` call carries
+that script's `unicode-range`, so browsers only download what a page shows; the Indic
+ones are not preloaded. To update a font, download the new woff2 for that subset and
+replace the file. Do not go back to `next/font/google`.
 
 ## Development
 
