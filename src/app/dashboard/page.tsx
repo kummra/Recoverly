@@ -10,6 +10,9 @@ import { CircleCheerNotice } from "@/components/circle-cheer-notice";
 import { CravingSos } from "@/components/craving-sos";
 import { DailyNudge } from "@/components/daily-nudge";
 import { AlcoholWeekCard, DrinkFreeDaysCard, SayingNoCard } from "@/components/drink-tools";
+import { MorningCheckIn, SwapsCard } from "@/components/morning-check-in";
+import { HaltCheck, PocketCardLink } from "@/components/halt-check";
+import { HardMomentNote, WinsCard } from "@/components/wins";
 import { LookingAhead } from "@/components/looking-ahead";
 import { useT } from "@/components/i18n-provider";
 import { LogDrinkModal } from "@/components/log-drink-modal";
@@ -279,11 +282,17 @@ function DashboardContent() {
 
       {weeklyReview && !loadFailed && <WeeklyReviewCard review={weeklyReview} />}
 
+      {user && <MorningCheckIn userId={user.uid} records={records} />}
       {user && goalType !== "quit" && <DrinkFreeDaysCard userId={user.uid} records={records} />}
       {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
+      <HaltCheck />
+      {user && <HardMomentNote userId={user.uid} />}
       {user && <SayingNoCard userId={user.uid} />}
+      <SwapsCard />
+      {user && <WinsCard userId={user.uid} />}
 
       {user && <RiskDatesCard userId={user.uid} />}
+      {user && <PocketCardLink />}
       {user && progress.hasHistory && <SavingsCard userId={user.uid} monthMl={analytics.currentMonthTotal} previousMonthMl={analytics.previousMonthTotal} />}
 
       {/* The organisation's name and support contacts, for someone who joined its programme. */}
