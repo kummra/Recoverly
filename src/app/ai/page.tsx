@@ -53,7 +53,7 @@ function AIContent() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const skipNextMessageLoad = useRef(false);
 
-  const activeSessionTitle = useMemo(() => sessions.find((item) => item.id === chatId)?.title ?? t("ai.newConversation"), [chatId, sessions]);
+  const activeSessionTitle = useMemo(() => sessions.find((item) => item.id === chatId)?.title ?? t("ai.newConversation"), [chatId, sessions, t]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
