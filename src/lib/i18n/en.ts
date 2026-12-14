@@ -1,5 +1,8 @@
 import { careEn } from "@/lib/i18n/care/en";
 import { toolsEn } from "@/lib/i18n/tools/en";
+import { morningEn } from "@/lib/i18n/morning/en";
+import { pocketEn } from "@/lib/i18n/pocket/en";
+import { winsEn } from "@/lib/i18n/wins/en";
 import { bandEn } from "@/lib/i18n/band/en";
 import { circleEn } from "@/lib/i18n/circle/en";
 import { rolesEn } from "@/lib/i18n/roles/en";
@@ -1051,6 +1054,9 @@ export const en: Dictionary = {
   ...circleEn,
   ...careEn,
   ...toolsEn,
+  ...morningEn,
+  ...pocketEn,
+  ...winsEn,
   ...bandEn,
   ...rolesEn
 };

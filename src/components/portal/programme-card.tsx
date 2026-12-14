@@ -161,7 +161,8 @@ export function ProgrammeCard({ programme, overview, origin, getToken, reload }:
             {programme.reviewNote ?? "This programme needs changes."} {programme.live ? "People still see the last approved version." : "People cannot join it yet."} Edit the words and save to send it again.
           </p>
         )}
-        {!overview.access.active && <p className={NOTE}>Your plan is not active, so this programme is paused: people cannot join it until the plan is renewed. Nothing has been deleted.</p>}
+        {!overview.access.active && overview.freeCode !== programme.code && <p className={NOTE}>This programme is paused: the free plan covers only your oldest programme code, so people cannot join this one until a paid plan is active. Nothing has been deleted.</p>}
+        {overview.freeCode === programme.code && <p className={NOTE}>On the free plan: people see your welcome, support contacts and ready-made plans. Choose a plan for the monthly report, your logo and local referrals.</p>}
 
         {programme.live && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -189,7 +190,7 @@ export function ProgrammeCard({ programme, overview, origin, getToken, reload }:
             }}
           />
         ) : (
-          <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)} disabled={!overview.access.active}>
+          <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)} disabled={!overview.access.active && overview.freeCode !== programme.code}>
             Edit the words
           </Button>
         )}

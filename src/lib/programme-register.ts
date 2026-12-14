@@ -114,6 +114,7 @@ export const PROGRAMMES: readonly RegisterEntry[] = [
 export function publicProgramme(entry: RegisterEntry): Programme {
   const { report, figures, workspace, group, challenge, pulse, ...rest } = entry;
   void group;
+  void workspace;
   const programme: Programme = { ...rest };
   const demo = entry.kind === "sample";
   if (report || demo) programme.headcount = true;

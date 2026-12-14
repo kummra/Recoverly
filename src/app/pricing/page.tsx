@@ -8,7 +8,7 @@ import { FEATURE_LABELS, PLANS, PLAN_IDS, PRODUCTS } from "@/lib/billing/catalog
 import { billingService } from "@/lib/org/server";
 
 const TITLE = "Plans and pricing for organisations";
-const DESCRIPTION = "Recoverly is free for individuals, always. Clinics, employers, colleges and NGOs choose a plan for programme codes, the toolkit and anonymous reports. Pay by card or by invoice.";
+const DESCRIPTION = "Recoverly is free for individuals, always. Organisations get one programme code free, and choose a plan for more codes, the toolkit and anonymous reports. Pay by card or by invoice.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,16 +48,26 @@ export default async function PricingPage() {
         </p>
         <h1 className="text-3xl font-bold leading-tight">Plans and pricing</h1>
         <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-          Recoverly is free for individuals, always: the app, the helplines, the guides and the safety documents never sit behind a payment. Organisations pay for the toolkit, programme codes and reports that sit beside it.
+          Recoverly is free for individuals, always: the app, the helplines, the guides and the safety documents never sit behind a payment. Organisations get one programme code free, with their welcome, support contacts and a poster, and pay for more codes, the toolkit and the reports that sit beside it.
         </p>
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
           Recoverly is a new product, so this page says only what exists today. If something you need is not here, <Link href="/partners#enquire" className={LINK}>tell us</Link>.
         </p>
       </header>
 
+      <section aria-labelledby="free-plan" className="space-y-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+        <h2 id="free-plan" className="text-lg font-semibold">
+          Free: one programme code
+        </h2>
+        <p className="max-w-3xl text-sm leading-relaxed text-body">
+          Set up your organisation in the <Link href="/portal" className={LINK}>portal</Link> and make one programme code at no cost: your people see your name, your welcome and your support
+          contacts, and you get a join link, a QR code and a poster. We read the words before anyone can join. No card is needed.
+        </p>
+      </section>
+
       <section aria-labelledby="plans" className="space-y-4">
         <h2 id="plans" className="text-xl font-semibold">
-          Choose the plan that fits your organisation
+          Choose a plan for more
         </h2>
         <div className="grid gap-4 lg:grid-cols-3">
           {PLAN_IDS.map((id) => {

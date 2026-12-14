@@ -1,5 +1,8 @@
 import { carePa } from "@/lib/i18n/care/pa";
 import { toolsPa } from "@/lib/i18n/tools/pa";
+import { morningPa } from "@/lib/i18n/morning/pa";
+import { pocketPa } from "@/lib/i18n/pocket/pa";
+import { winsPa } from "@/lib/i18n/wins/pa";
 import { bandPa } from "@/lib/i18n/band/pa";
 import { circlePa } from "@/lib/i18n/circle/pa";
 import { rolesPa } from "@/lib/i18n/roles/pa";
@@ -909,6 +912,9 @@ export const pa: Dictionary = {
   ...circlePa,
   ...carePa,
   ...toolsPa,
+  ...morningPa,
+  ...pocketPa,
+  ...winsPa,
   ...bandPa,
   ...rolesPa
 };

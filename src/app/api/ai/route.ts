@@ -57,7 +57,8 @@ export async function POST(request: NextRequest) {
     const limited = rateLimit(`ai:${uid}`, LIMITS.ai.limit, LIMITS.ai.windowMs);
     if (!limited.allowed) return tooManyRequests(limited.retryAfter);
 
-    const json = await request.json();
+    // A malformed body is a bad request, not "the coach is not available".
+    const json: unknown = await request.json().catch(() => null);
     const parsed = aiRequestSchema.safeParse(json);
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });

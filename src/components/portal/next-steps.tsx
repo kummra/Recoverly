@@ -11,7 +11,7 @@ import type { PortalOverview } from "@/lib/org/model";
 const LINK = "font-medium text-emerald-700 underline underline-offset-2 dark:text-emerald-300";
 
 const STEP_TEXT: Record<OrgStepId, { title: string; body: string; href?: string; linkText?: string }> = {
-  plan: { title: "Choose a plan", body: "A plan opens programme codes, posters and the monthly report. Recoverly stays free for the people who use it." },
+  plan: { title: "Choose a plan when you need more", body: "The free plan gives you one programme code with a poster. A plan adds more codes, the monthly report, your logo and local referrals. Recoverly stays free for the people who use it." },
   programme: { title: "Create a programme", body: "Give it your organisation's name, a short welcome and the support contacts your people should see." },
   approved: { title: "Wait for the words to be approved", body: "We read every programme before people can join it, usually within a working day." },
   report: { title: "Turn on the monthly report", body: "Only anonymous totals of 20 people or more, never who joined. Switch it on in the programme below." },

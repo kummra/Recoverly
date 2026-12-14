@@ -196,8 +196,10 @@ export type PortalOverview = {
   org: PortalOrg;
   access: AccessSummary;
   programmes: PortalProgramme[];
-  /** How many programme codes the current plan covers, or `null` with no plan. */
+  /** How many programme codes the current plan covers (the free allowance with no paid plan). */
   programmeLimit: number | null;
+  /** With no active paid plan: the one programme the free plan serves (the oldest), or `null`. */
+  freeCode: string | null;
   plans: PlanOffer[];
   /** Whether this organisation could use the team workspace at all (a clinic or community kind on a plan that has it). */
   workspaceEligible: boolean;

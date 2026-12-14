@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 
+import { notifyTeam, reviewNotice } from "@/lib/notify";
 import { failure, json, readJson, requireUser, unavailable } from "@/lib/org/route";
 import { orgService } from "@/lib/org/server";
 import { normaliseCode } from "@/lib/programme";
@@ -21,7 +22,9 @@ export async function PUT(request: NextRequest, { params }: Context) {
     if ("response" in auth) return auth.response;
     const parsed = await readJson(request, 40_000);
     if ("response" in parsed) return parsed.response;
-    return json({ programme: await service.updateProgramme(auth.user.uid, code, parsed.body.content) });
+    const programme = await service.updateProgramme(auth.user.uid, code, parsed.body.content);
+    if (programme.reviewState === "pending") await notifyTeam(reviewNotice());
+    return json({ programme });
   } catch (error) {
     return failure("PUT /api/org/programmes/[code]", error);
   }

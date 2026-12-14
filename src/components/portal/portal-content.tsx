@@ -29,8 +29,8 @@ const date = (ms: number | null) => (ms === null ? "an unknown date" : format(ne
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * The organisation portal: make the organisation, choose and pay for a plan, then make programmes (each with its own
- * code, words, poster and anonymous counts) and read the private links. Everything past the plan is closed until a plan
+ * The organisation portal: make the organisation, make a programme (one is free), choose and pay for a plan for more
+ * (each programme with its own code, words, poster and anonymous counts) and read the private links. Everything a plan adds is closed until a plan
  * is active; the server checks that on every call, so closing a screen here is a courtesy, not the protection.
  * English only, like the rest of the pages for organisations.
  */
@@ -109,7 +109,7 @@ export function PortalContent() {
   const { access, org } = overview;
   const plan = access.active ? access.plan : null;
   const programmeLimit = overview.programmeLimit;
-  const canAdd = access.active && (programmeLimit === null || overview.programmes.length < programmeLimit);
+  const canAdd = programmeLimit === null || overview.programmes.length < programmeLimit;
 
   const manage = async () => {
     setBusy(true);
@@ -184,8 +184,8 @@ export function PortalContent() {
           <div className="space-y-3">
             <p className="text-sm leading-relaxed text-body">
               {access.status === "none"
-                ? "Choose a plan to open programme codes, posters, the monthly report and the rest of the toolkit. Recoverly stays free for individuals, always."
-                : "Your plan is not active, so programmes and the toolkit are closed. Nothing has been deleted: they open again as soon as a plan is active."}
+                ? "You are on the free plan: one programme code with your welcome, your support contacts, a join link and a poster. Choose a plan for more codes, the monthly report, your logo and the rest of the toolkit. Recoverly stays free for individuals, always."
+                : "Your paid plan is not active, so you are on the free plan: your oldest programme code keeps working with its welcome and contacts, and the others are paused. Nothing has been deleted: they open again as soon as a plan is active."}
             </p>
             <PlansPanel overview={overview} prices={prices} getToken={getIdToken} part="all" />
           </div>
@@ -206,7 +206,7 @@ export function PortalContent() {
           )}
         </div>
 
-        {!access.active && overview.programmes.length === 0 && <p className="text-sm text-muted-foreground">Once your plan is active you can make a programme code here for each site, depot, campus or district, with its own welcome and support contacts.</p>}
+        {overview.programmes.length === 0 && <p className="text-sm text-muted-foreground">Make a programme code here for each site, depot, campus or district, with its own welcome and support contacts. We read the words before anyone can join, which usually takes a working day.</p>}
 
         {overview.programmes.map((programme) => (
           <ProgrammeCard key={programme.code} programme={programme} overview={overview} origin={origin.current} getToken={getIdToken} reload={reload} />
@@ -237,7 +237,11 @@ export function PortalContent() {
             </Button>
           )
         )}
-        {access.active && !canAdd && programmeLimit !== null && <p className="text-sm text-muted-foreground">You have used every code your plan covers. Delete one you no longer use, or move to a larger plan in Manage billing.</p>}
+        {!canAdd && programmeLimit !== null && (
+          <p className="text-sm text-muted-foreground">
+            {overview.freeCode !== null || !access.active ? "The free plan covers one programme code. Choose a plan above for more." : "You have used every code your plan covers. Delete one you no longer use, or move to a larger plan in Manage billing."}
+          </p>
+        )}
       </section>
 
       {access.active && planAllows(plan, "rollup") && (
@@ -319,7 +323,7 @@ function OrgSetup({ getToken, onDone }: { getToken: () => Promise<string | null>
       <CardContent className="space-y-4 py-6">
         <h2 className="text-xl font-semibold">Set up your organisation</h2>
         <p className="text-sm leading-relaxed text-body">
-          This attaches an organisation to the Recoverly sign-in you are using now, so use an account you can hand over to a colleague if you leave. Making the organisation is free; you choose and pay for a plan next.
+          This attaches an organisation to the Recoverly sign-in you are using now, so use an account you can hand over to a colleague if you leave. Making the organisation and your first programme code is free; a paid plan adds more codes and the reports.
         </p>
         <form onSubmit={submit} noValidate className="space-y-4">
           <div className="space-y-2">

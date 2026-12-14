@@ -101,7 +101,7 @@ export default function OrganisationTermsPage() {
       <DocSection title="8. When a plan ends">
         <DocList
           items={[
-            "Your programme codes stop being found and your private report, workspace and roll-up pages close. Nothing is deleted. Everything opens again when a plan is active.",
+            "You move to the free plan: your oldest programme code keeps working with its welcome and contacts, your other codes stop being found, and your private report, workspace and roll-up pages close. Nothing is deleted. Everything opens again when a plan is active.",
             "People who already joined keep what is on their own devices, and the national helplines stay available to everyone.",
             "Copies that people shared into a workspace expire 30 days after they last sent them. They are not kept for you.",
             "You can ask us to close the organisation and delete its records at any time.",

@@ -1,5 +1,8 @@
 import { careHi } from "@/lib/i18n/care/hi";
 import { toolsHi } from "@/lib/i18n/tools/hi";
+import { morningHi } from "@/lib/i18n/morning/hi";
+import { pocketHi } from "@/lib/i18n/pocket/hi";
+import { winsHi } from "@/lib/i18n/wins/hi";
 import { bandHi } from "@/lib/i18n/band/hi";
 import { circleHi } from "@/lib/i18n/circle/hi";
 import { rolesHi } from "@/lib/i18n/roles/hi";
@@ -923,6 +926,9 @@ export const hi: Dictionary = {
   ...circleHi,
   ...careHi,
   ...toolsHi,
+  ...morningHi,
+  ...pocketHi,
+  ...winsHi,
   ...bandHi,
   ...rolesHi
 };

@@ -23,6 +23,7 @@ import { addCravingEvent } from "@/lib/firestore";
 import { HELPLINES } from "@/lib/safety";
 import { CRAVING_OUTCOMES } from "@/lib/schemas";
 import { smsHref, telHref } from "@/lib/support-person";
+import { loadNote } from "@/lib/wins";
 
 /**
  * Craving SOS — an urge-surfing companion for the hardest moment.
@@ -86,6 +87,8 @@ export function CravingSos({ userId, motivation }: { userId: string; motivation?
   const [elapsed, setElapsed] = useState(0);
   const [saving, setSaving] = useState(false);
   const savedRef = useRef(false);
+  // Their note for a hard moment, read fresh each time the dialog is open (it lives on this device only).
+  const note = open ? loadNote(userId).trim() : "";
 
   const reset = useCallback(() => {
     setPhase("intro");
@@ -218,6 +221,13 @@ export function CravingSos({ userId, motivation }: { userId: string; motivation?
                     {mins}:{secs.toString().padStart(2, "0")} — {t("sos.easeHint")}
                   </p>
                 </div>
+
+                {note && (
+                  <div className="rounded-xl bg-violet-500/10 px-3 py-2 text-left text-sm">
+                    <p className="text-xs font-medium text-violet-800 dark:text-violet-200">{t("note.pocketHeading")}</p>
+                    <p className="mt-0.5 whitespace-pre-wrap italic">{note}</p>
+                  </div>
+                )}
 
                 {motivation && (
                   <p className="flex items-start gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-left text-sm italic text-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-200/80">

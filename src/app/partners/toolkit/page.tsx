@@ -78,7 +78,7 @@ export default function ToolkitPage() {
           <Link href="/portal" className={LINK}>
             organisation portal
           </Link>{" "}
-          (it needs a plan), or, for a pilot, we set it up with you. A person types it in Settings, or scans a QR code that opens <span className="font-mono text-sm">recoverly.co.in/join/YOURCODE</span>
+          (one code is free; a plan gives you more), or, for a pilot, we set it up with you. A person types it in Settings, or scans a QR code that opens <span className="font-mono text-sm">recoverly.co.in/join/YOURCODE</span>
           , and your organisation&rsquo;s name, a welcome in your own words and up to four support contacts appear on their dashboard (an employee assistance line, a counsellor, a
           clinic, a page). It is available in nine languages, and you can choose the language a first-time visitor sees.
         </p>
@@ -97,7 +97,7 @@ export default function ToolkitPage() {
           </span>
         </div>
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          To make a code, set up your organisation in the portal and choose a plan. For a pilot, write to{" "}
+          To make a code, set up your organisation in the portal: your first code is free, and a plan adds more codes and the monthly report. For a pilot, write to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
             {CONTACT_EMAIL}
           </a>{" "}

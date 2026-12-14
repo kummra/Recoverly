@@ -1,5 +1,8 @@
 import { careTe } from "@/lib/i18n/care/te";
 import { toolsTe } from "@/lib/i18n/tools/te";
+import { morningTe } from "@/lib/i18n/morning/te";
+import { pocketTe } from "@/lib/i18n/pocket/te";
+import { winsTe } from "@/lib/i18n/wins/te";
 import { bandTe } from "@/lib/i18n/band/te";
 import { circleTe } from "@/lib/i18n/circle/te";
 import { rolesTe } from "@/lib/i18n/roles/te";
@@ -905,6 +908,9 @@ export const te: Dictionary = {
   ...circleTe,
   ...careTe,
   ...toolsTe,
+  ...morningTe,
+  ...pocketTe,
+  ...winsTe,
   ...bandTe,
   ...rolesTe
 };

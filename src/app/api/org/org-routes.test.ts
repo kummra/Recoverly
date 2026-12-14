@@ -76,10 +76,13 @@ describe("making an organisation and a programme", () => {
     expect((await patchOrg(ask("PATCH", "/api/org", { name: "Acme Ltd" }))).status).toBe(200);
   });
 
-  it("asks for a plan first (402), then makes the programme as a draft, and says exactly what is wrong with bad words", async () => {
+  it("makes one free programme with no plan, asks for a plan for a second, and says exactly what is wrong with bad words", async () => {
     await postOrg(ask("POST", "/api/org", { name: "Acme", kind: "workplace", acceptTerms: true }));
-    const noPlan = await postProgramme(ask("POST", "/api/org/programmes", { content: good }));
-    expect(noPlan.status).toBe(402);
+    const free = await postProgramme(ask("POST", "/api/org/programmes", { content: good }));
+    expect(free.status).toBe(201);
+    const second = await postProgramme(ask("POST", "/api/org/programmes", { content: good }));
+    expect(second.status).not.toBe(201);
+    expect(await second.json()).toMatchObject({ error: "limit", message: expect.stringMatching(/free plan covers 1 programme code/) });
 
     await subscribe(env.user!.uid);
     const bad = await postProgramme(ask("POST", "/api/org/programmes", { content: { ...good, contacts: [{ label: "Line", phone: "12" }] } }));

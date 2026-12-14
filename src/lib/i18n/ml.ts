@@ -1,5 +1,8 @@
 import { careMl } from "@/lib/i18n/care/ml";
 import { toolsMl } from "@/lib/i18n/tools/ml";
+import { morningMl } from "@/lib/i18n/morning/ml";
+import { pocketMl } from "@/lib/i18n/pocket/ml";
+import { winsMl } from "@/lib/i18n/wins/ml";
 import { bandMl } from "@/lib/i18n/band/ml";
 import { circleMl } from "@/lib/i18n/circle/ml";
 import { rolesMl } from "@/lib/i18n/roles/ml";
@@ -915,6 +918,9 @@ export const ml: Dictionary = {
   ...circleMl,
   ...careMl,
   ...toolsMl,
+  ...morningMl,
+  ...pocketMl,
+  ...winsMl,
   ...bandMl,
   ...rolesMl
 };

@@ -56,17 +56,34 @@ describe("a paying organisation's programme", () => {
     expect((await newer.directory.findProgramme("ACME2345XY"))?.name).toBe("Acme depot");
   });
 
-  it("stops being found the moment the plan lapses, is not found on a plan meant for another kind, and is found again on renewal", async () => {
-    const lapsed = await directoryWith([org({ subscription: sub("workplace", { status: "canceled" }) })], [programme()]);
-    expect(await lapsed.directory.findProgramme("ACME2345XY")).toBeNull();
-    const ended = await directoryWith([org({ subscription: sub("workplace", { currentPeriodEnd: NOW - 10 * DAY_MS }) })], [programme()]);
-    expect(await ended.directory.findProgramme("ACME2345XY")).toBeNull();
-    const none = await directoryWith([org({ subscription: null })], [programme()]);
-    expect(await none.directory.findProgramme("ACME2345XY")).toBeNull();
-    const wrong = await directoryWith([org({ kind: "community", subscription: sub("workplace") })], [programme()]);
-    expect(await wrong.directory.findProgramme("ACME2345XY")).toBeNull();
+  it("with no active paid plan, serves only the oldest programme on the free plan, with none of the paid features", async () => {
+    const referral = { name: "District de-addiction centre", place: "Civil Lines, Pune", phone: "02025550100" };
+    const paidBits = programme({ content: { ...content, referrals: [referral] }, features: { headcount: true, figures: true, challenge: true, workspace: false, pulse: false }, reportKeyHash: hashReportKey(REPORT) });
+    const second = programme({ code: "ACME9876ZZ", createdAt: 5 });
+    for (const subscription of [sub("workplace", { status: "canceled" }), sub("workplace", { currentPeriodEnd: NOW - 10 * DAY_MS }), null]) {
+      const { directory } = await directoryWith([org({ subscription })], [paidBits, second]);
+      const found = await directory.findProgramme("ACME2345XY");
+      expect(found).toMatchObject({ code: "ACME2345XY", name: content.name });
+      expect(found).not.toHaveProperty("referrals");
+      expect(found).not.toHaveProperty("headcount");
+      expect(await directory.findProgramme("ACME9876ZZ")).toBeNull();
+      expect(await directory.findProgrammeByReportKey(REPORT)).toBeNull();
+    }
+    const wrong = await directoryWith([org({ kind: "community", subscription: sub("workplace") })], [programme(), second]);
+    expect(await wrong.directory.findProgramme("ACME2345XY")).not.toBeNull();
+    expect(await wrong.directory.findProgramme("ACME9876ZZ")).toBeNull();
+  });
+
+  it("never serves unapproved words, even on the free plan", async () => {
+    const { directory } = await directoryWith([org({ subscription: null })], [programme({ content: null, reviewState: "pending" })]);
+    expect(await directory.findProgramme("ACME2345XY")).toBeNull();
+  });
+
+  it("serves every programme again once a paid plan is active", async () => {
+    const lapsed = await directoryWith([org({ subscription: sub("workplace", { status: "canceled" }) })], [programme(), programme({ code: "ACME9876ZZ", createdAt: 5 })]);
+    expect(await lapsed.directory.findProgramme("ACME9876ZZ")).toBeNull();
     await lapsed.store.updateOrg("u1", (o) => (o ? { ...o, subscription: sub("workplace") } : null));
-    expect(await lapsed.directory.findProgramme("ACME2345XY")).not.toBeNull();
+    expect(await lapsed.directory.findProgramme("ACME9876ZZ")).not.toBeNull();
   });
 
   it("passes the organisation's list of local referrals through to its people, cleaned, with the words that were approved", async () => {

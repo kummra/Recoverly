@@ -290,9 +290,6 @@ export async function getCravingEvents(userId: string): Promise<CravingEvent[]> 
   });
 }
 
-/** Firestore caps a batch at 500 writes; stay under it. */
-const BATCH_LIMIT = 400;
-
 /** Delete every AI chat session (and its messages). Returns sessions removed. */
 export async function deleteAllChatSessions(userId: string): Promise<number> {
   void userId;

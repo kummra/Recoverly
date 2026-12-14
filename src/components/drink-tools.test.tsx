@@ -29,3 +29,47 @@ describe("the drinker's own tools", () => {
     }
   });
 });
+
+import { MorningCheckIn, SwapsCard } from "@/components/morning-check-in";
+
+describe("the morning check-in and drink ideas", () => {
+  it("asks about sleep, feeling and after-effects", () => {
+    const html = renderToStaticMarkup(<MorningCheckIn userId="u1" records={[]} />);
+    for (const text of ["Morning check-in", "Kept on this device only, for 30 days."]) expect(html).toContain(text);
+  });
+
+  it("offers alcohol-free drink ideas behind a button", () => {
+    const html = renderToStaticMarkup(<SwapsCard />);
+    expect(html).toContain("Something else to drink");
+    expect(html).toContain("Show ideas");
+  });
+});
+
+import { HaltCheck, PocketCardLink } from "@/components/halt-check";
+
+describe("the HALT check and the pocket card link", () => {
+  it("offers the four HALT states before any is picked, with no tips shown yet", () => {
+    const html = renderToStaticMarkup(<HaltCheck />);
+    for (const text of ["Before a drink: HALT", "Hungry", "Angry", "Lonely", "Tired", "It often fades within 20 minutes."]) expect(html).toContain(text);
+    expect(html).not.toContain("Eat something first");
+  });
+
+  it("links to the printable pocket card", () => {
+    const html = renderToStaticMarkup(<PocketCardLink />);
+    for (const text of ["My pocket card", "Make my pocket card", 'href="/pocket-card"']) expect(html).toContain(text);
+  });
+});
+
+import { HardMomentNote, WinsCard } from "@/components/wins";
+
+describe("small wins and the note for a hard moment", () => {
+  it("invites a first win when none are written", () => {
+    const html = renderToStaticMarkup(<WinsCard userId="u1" />);
+    for (const text of ["Small wins", "No wins written yet. The first one can be today.", "Supporters never see these."]) expect(html).toContain(text);
+  });
+
+  it("offers to write a note when there is none yet", () => {
+    const html = renderToStaticMarkup(<HardMomentNote userId="u1" />);
+    for (const text of ["A note for a hard moment", "Save my note", "Kept on this device only."]) expect(html).toContain(text);
+  });
+});

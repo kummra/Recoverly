@@ -2,7 +2,7 @@ import { ShieldCheck } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { createTranslator } from "@/lib/i18n/dictionaries";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/types";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const SECTIONS: Array<{ titleKey: string; bodyKey: string; id?: string }> = [
   { titleKey: "privacy.s1Title", bodyKey: "privacy.s1Body" },

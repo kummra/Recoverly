@@ -14,7 +14,7 @@
  */
 import { randomBytes, randomInt } from "node:crypto";
 
-import { PLANS, type PlanId, isOrgKind, isPlanId, planAllows, planFitsKind, plansForKind } from "@/lib/billing/catalogue";
+import { FREE_PROGRAMMES, PLANS, type PlanId, isOrgKind, isPlanId, planAllows, planFitsKind, plansForKind } from "@/lib/billing/catalogue";
 import { type Subscription, accessSummary, hasAccess } from "@/lib/billing/entitlement";
 import { checkProgrammeContent } from "@/lib/org/content";
 import { OrgError } from "@/lib/org/errors";
@@ -89,6 +89,14 @@ export function createOrgService(deps: OrgServiceDeps) {
     return { org, plan: org.subscription.plan };
   }
 
+  /** The organisation and its paid plan, or `plan: null` when it is on the free plan (no active paid plan that fits its kind). */
+  async function requireTier(uid: string): Promise<{ org: OrgRecord; plan: PlanId | null }> {
+    const org = await requireOrg(uid);
+    const sub = org.subscription;
+    const paid = sub && hasAccess(sub, now()) && planFitsKind(sub.plan, org.kind) ? sub.plan : null;
+    return { org, plan: paid };
+  }
+
   function portalProgramme(record: OrgProgrammeRecord): PortalProgramme {
     const key = record.workspacePublicKey ? cleanPublicKey(record.workspacePublicKey) : null;
     const portal: PortalProgramme = {
@@ -119,7 +127,7 @@ export function createOrgService(deps: OrgServiceDeps) {
   }
 
   /** Words that use a feature the plan does not include are refused, not quietly dropped: the organisation should know they are not shown. */
-  function refuseWhatThePlanLacks(content: ProgrammeContent, plan: PlanId): void {
+  function refuseWhatThePlanLacks(content: ProgrammeContent, plan: PlanId | null): void {
     if (content.referrals?.length && !planAllows(plan, "referrals")) throw new OrgError("invalid", "Your plan does not include the list of local referrals.");
   }
 
@@ -165,13 +173,15 @@ export function createOrgService(deps: OrgServiceDeps) {
     async overview(uid: string): Promise<PortalOverview | null> {
       const org = await store.getOrg(uid);
       if (!org) return null;
-      const programmes = (await store.programmesByOwner(uid)).sort((a, b) => a.createdAt - b.createdAt);
+      const programmes = (await store.programmesByOwner(uid)).sort((a, b) => a.createdAt - b.createdAt || a.code.localeCompare(b.code));
       const access = accessSummary(org.subscription, now());
+      const paid = access.active && access.plan && planFitsKind(access.plan, org.kind) ? access.plan : null;
       return {
         org: portalOrg(org),
         access,
         programmes: programmes.map(portalProgramme),
-        programmeLimit: access.active && access.plan ? PLANS[access.plan].programmes : null,
+        programmeLimit: paid ? PLANS[paid].programmes : FREE_PROGRAMMES,
+        freeCode: paid ? null : (programmes[0]?.code ?? null),
         plans: plansForKind(org.kind).map((plan) => ({ id: plan.id, name: plan.name, audience: plan.audience, programmes: plan.programmes, features: plan.features })),
         workspaceEligible: workspaceAllowedFor(org.kind) && plansForKind(org.kind).some((plan) => planAllows(plan.id, "workspace"))
       };
@@ -204,10 +214,15 @@ export function createOrgService(deps: OrgServiceDeps) {
     // ─── Programmes ─────────────────────────────────────────────────
 
     async createProgramme(uid: string, input: unknown): Promise<PortalProgramme> {
-      const { plan } = await requireActive(uid);
-      const limit = PLANS[plan].programmes;
+      const { plan } = await requireTier(uid);
+      const limit = plan ? PLANS[plan].programmes : FREE_PROGRAMMES;
       if ((await store.programmesByOwner(uid)).length >= limit) {
-        throw new OrgError("limit", `Your plan covers ${limit} programme code${limit === 1 ? "" : "s"}. Delete one you no longer use, or move to a larger plan.`);
+        throw new OrgError(
+          "limit",
+          plan
+            ? `Your plan covers ${limit} programme code${limit === 1 ? "" : "s"}. Delete one you no longer use, or move to a larger plan.`
+            : `The free plan covers ${FREE_PROGRAMMES} programme code. Choose a plan for more.`
+        );
       }
       const check = checkProgrammeContent(input);
       if (!check.content) throw new OrgError("invalid", check.errors[0] ?? "Check the form.", check.errors);
@@ -226,7 +241,7 @@ export function createOrgService(deps: OrgServiceDeps) {
 
     /** Save new words as a draft. Until the owner approves them, people keep seeing the last approved version. */
     async updateProgramme(uid: string, code: string, input: unknown): Promise<PortalProgramme> {
-      const { plan } = await requireActive(uid);
+      const { plan } = await requireTier(uid);
       const check = checkProgrammeContent(input);
       if (!check.content) throw new OrgError("invalid", check.errors[0] ?? "Check the form.", check.errors);
       refuseWhatThePlanLacks(check.content, plan);

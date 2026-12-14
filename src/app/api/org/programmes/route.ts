@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 
+import { notifyTeam, reviewNotice } from "@/lib/notify";
 import { failure, json, readJson, requireUser, unavailable } from "@/lib/org/route";
 import { orgService } from "@/lib/org/server";
 
@@ -14,7 +15,10 @@ export async function POST(request: NextRequest) {
     if ("response" in auth) return auth.response;
     const parsed = await readJson(request, 40_000);
     if ("response" in parsed) return parsed.response;
-    return json({ programme: await service.createProgramme(auth.user.uid, parsed.body.content) }, 201);
+    const programme = await service.createProgramme(auth.user.uid, parsed.body.content);
+    // A heads-up so the words are read soon. Nothing the organisation wrote is in it, and it never fails the request.
+    await notifyTeam(reviewNotice());
+    return json({ programme }, 201);
   } catch (error) {
     return failure("POST /api/org/programmes", error);
   }
