@@ -5,7 +5,7 @@
  */
 import type { PortalOverview } from "@/lib/org/model";
 
-export const ORG_STEP_IDS = ["plan", "programme", "approved", "report", "posters", "session", "readReport"] as const;
+export const ORG_STEP_IDS = ["programme", "approved", "plan", "report", "posters", "session", "readReport"] as const;
 export type OrgStepId = (typeof ORG_STEP_IDS)[number];
 
 /** Steps the portal cannot see happen: the organisation ticks them, on this device. */

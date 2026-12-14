@@ -71,17 +71,27 @@ describe("creating an organisation", () => {
     expect(overview?.access.active).toBe(false);
     expect(overview?.plans.map((p) => p.id)).toEqual(["workplace", "network"]);
     expect(overview?.workspaceEligible).toBe(false);
-    expect(overview?.programmeLimit).toBeNull();
+    expect(overview?.programmeLimit).toBe(1);
+    expect(overview?.freeCode).toBeNull();
     expect(await service.overview("nobody")).toBeNull();
   });
 });
 
 describe("programmes need a plan, and a plan has a limit", () => {
-  it("refuses everything that changes something until there is an active plan", async () => {
+  it("lets an organisation with no plan make one free programme, and refuses the paid features", async () => {
     const { service } = await orgWith("workplace", null);
-    await expectError(service.createProgramme("u1", good), "no_access");
-    await expectError(service.setFeatures("u1", "ANYCODE222", { headcount: true }), "no_access");
+    const { code } = await service.createProgramme("u1", good);
+    await expectError(service.createProgramme("u1", good), "limit", /free plan covers 1 programme code/);
+    await expectError(service.setFeatures("u1", code, { headcount: true }), "no_access");
     await expectError(service.rollupKey("u1"), "no_access");
+    await expect(service.updateProgramme("u1", code, { ...good, welcome: { en: "A new welcome for everyone at the Acme depot." } })).resolves.toMatchObject({ reviewState: "pending" });
+    expect((await service.overview("u1"))?.freeCode).toBe(code);
+  });
+
+  it("refuses local referrals on the free plan", async () => {
+    const { service } = await orgWith("workplace", null);
+    const { code } = await service.createProgramme("u1", good);
+    await expectError(service.updateProgramme("u1", code, { ...good, referrals: [{ name: "District de-addiction centre", place: "Civil Lines, Pune", phone: "02025550100" }] }), "invalid", /does not include the list of local referrals/);
   });
 
   it("makes a programme as a draft waiting for review, with a code and nothing switched on", async () => {
@@ -419,7 +429,8 @@ describe("the team workspace is only for a confirmed clinic or community service
 
   it("is refused when the plan on the account is not one meant for that kind of organisation", async () => {
     const mismatched = await orgWith("community", "workplace", true);
-    await expectError(mismatched.service.createProgramme("u1", good), "no_access", /not meant for this kind/);
+    const { code } = await mismatched.service.createProgramme("u1", good);
+    await expectError(mismatched.service.setFeatures("u1", code, { headcount: true, workspace: true }), "no_access", /not meant for this kind/);
   });
 
   it("switches on for a verified clinic, takes the team's public key from the signed-in owner only, and gives back the fingerprint", async () => {

@@ -10,7 +10,10 @@
  *   - the owner has approved its words (people never see a draft);
  *   - each anonymous count is on **and** in the plan; the team workspace is also a clinic or community kind
  *     the owner has confirmed, and has a public key.
- * When any of that stops holding (a lapsed plan, a taken-down programme) the code simply stops being found.
+ * With no active paid plan, the free plan still serves the organisation's oldest programme, with approved words
+ * only (name, welcome, contacts and ready-made plans) and none of the paid features.
+ * When any of that stops holding (a taken-down programme, or a code beyond the free one after a plan lapses) the
+ * code simply stops being found.
  * People who already joined keep what is on their own device; nothing else about them was ever held.
  *
  * A database programme is turned into a register entry and then goes through exactly the same helpers as an
@@ -51,10 +54,18 @@ export function createDirectory(deps: DirectoryDeps) {
    * who types the code is shown, and uses only approved words. `team` is for the organisation's own private pages
    * (report, workspace, roll-up), which need only a name and so may use the draft one before the first approval.
    */
-  function entryFor(record: OrgProgrammeRecord, org: OrgRecord, audience: "people" | "team"): RegisterEntry | null {
+  function entryFor(record: OrgProgrammeRecord, org: OrgRecord, audience: "people" | "team", freeSlot = false): RegisterEntry | null {
     const content = audience === "people" ? record.content : (record.content ?? record.draft);
     const subscription = org.subscription;
-    if (!content || !subscription || !hasAccess(subscription, now()) || !planFitsKind(subscription.plan, org.kind)) return null;
+    if (!content) return null;
+    if (!subscription || !hasAccess(subscription, now()) || !planFitsKind(subscription.plan, org.kind)) {
+      // The free plan: the organisation's oldest programme, approved words only, and none of the paid features.
+      if (!freeSlot || audience !== "people") return null;
+      const free: RegisterEntry = { code: record.code, name: content.name, kind: org.kind, welcome: content.welcome, contacts: content.contacts };
+      if (content.locale) free.locale = content.locale;
+      if (content.plans) free.plans = content.plans;
+      return free;
+    }
     const plan = subscription.plan;
 
     const entry: RegisterEntry = { code: record.code, name: content.name, kind: org.kind, welcome: content.welcome, contacts: content.contacts };
@@ -81,7 +92,14 @@ export function createDirectory(deps: DirectoryDeps) {
     const record = await store.getProgramme(code);
     if (!record) return null;
     const org = await store.getOrg(record.ownerUid);
-    return org ? entryFor(record, org, audience) : null;
+    return org ? entryFor(record, org, audience, await isFreeSlot(record, org)) : null;
+  }
+
+  /** Whether this is the programme the free plan serves: with no active paid plan, the organisation's oldest one. */
+  async function isFreeSlot(record: OrgProgrammeRecord, org: OrgRecord): Promise<boolean> {
+    if (!store || (org.subscription && hasAccess(org.subscription, now()) && planFitsKind(org.subscription.plan, org.kind))) return false;
+    const oldest = (await store.programmesByOwner(org.id)).sort((a, b) => a.createdAt - b.createdAt || a.code.localeCompare(b.code))[0];
+    return oldest?.code === record.code;
   }
 
   /** The logo of a programme people are shown, only while the programme itself is served and its plan has logos. */
