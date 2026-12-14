@@ -120,7 +120,7 @@ export function ShareSummary({ facts }: { facts: ShareFacts }) {
     });
   };
 
-  const usePreset = (sections: readonly ShareSection[]) => {
+  const applyPreset = (sections: readonly ShareSection[]) => {
     setErrorKey(null);
     setPicked(new Set(sections));
   };
@@ -229,10 +229,10 @@ export function ShareSummary({ facts }: { facts: ShareFacts }) {
         ) : (
           <>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t("share.includeLabel")}>
-              <Button type="button" size="sm" variant={clinicianActive ? "default" : "outline"} aria-pressed={clinicianActive} onClick={() => usePreset(SHARE_PRESETS.clinician)}>
+              <Button type="button" size="sm" variant={clinicianActive ? "default" : "outline"} aria-pressed={clinicianActive} onClick={() => applyPreset(SHARE_PRESETS.clinician)}>
                 {t("share.presetClinician")}
               </Button>
-              <Button type="button" size="sm" variant={supporterActive ? "default" : "outline"} aria-pressed={supporterActive} onClick={() => usePreset(SHARE_PRESETS.supporter)}>
+              <Button type="button" size="sm" variant={supporterActive ? "default" : "outline"} aria-pressed={supporterActive} onClick={() => applyPreset(SHARE_PRESETS.supporter)}>
                 {t("share.presetSupporter")}
               </Button>
             </div>
