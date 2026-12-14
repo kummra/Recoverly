@@ -299,9 +299,13 @@ must stay true:
   at a time. It is code, not a database: to add an organisation by hand (an owner's pilot, free of charge) edit
   the register (its header says how), and the tests run `validateProgramme` over every entry (code 6 to 16
   letters and digits, https links only, phone digits only, at most four contacts). Real codes are not
-  guessable words. **Paying organisations make their own programmes in the portal** and live in the
+  guessable words. **Organisations make their own programmes in the portal** and live in the
   database; every lookup goes through the directory, which asks the register first and then the database
-  (see "Organisation plans, the paywall and Stripe" below).
+  (see "Organisation plans, the paywall and Stripe" below). **The free plan** (`FREE_PROGRAMMES` in
+  `lib/billing/catalogue.ts`): an organisation with no active paid plan may make one programme, and the
+  directory serves its oldest programme with approved words only (name, welcome, contacts, ready-made
+  plans) and none of the paid features. The owner still approves every programme; a new or changed one
+  posts a heads-up to `ENQUIRY_WEBHOOK_URL` when that is set (`reviewNotice`, no organisation text in it).
 - **Device-only**, like plans and the saved person: `recoverly:programme:{uid}` and a pending code
   `recoverly:programme-pending` in `localStorage`. Account deletion clears both. Signing out does not
   (the privacy text says so). Everything read back goes through `sanitiseProgramme`, so a hand-edited
