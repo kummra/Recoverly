@@ -47,29 +47,35 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
     }
 
-    if (parsed.data.kind === "saiyam_band") {
-      const existing = await adminDb
-        .collection("devices")
-        .where("ownerUid", "==", uid)
-        .where("kind", "==", "saiyam_band")
-        .get();
-      if (existing.size >= BAND_MAX_PER_ACCOUNT) {
-        return NextResponse.json({ error: "Too many bands linked." }, { status: 409 });
-      }
-    }
-
     const deviceId = randomUUID();
     const token = randomBytes(32).toString("hex"); // 256-bit device secret
     const tokenHash = createHash("sha256").update(token).digest("hex");
-
-    await adminDb.collection("devices").doc(deviceId).set({
+    const db = adminDb;
+    const deviceRef = db.collection("devices").doc(deviceId);
+    const record = {
       ownerUid: uid,
       tokenHash,
       label: parsed.data.label,
       kind: parsed.data.kind,
       createdAt: FieldValue.serverTimestamp(),
       lastSeenAt: null
-    });
+    };
+
+    if (parsed.data.kind === "saiyam_band") {
+      // Count and add in one transaction, so two quick taps cannot both pass
+      // the check and link one band more than the limit.
+      const linked = await db.runTransaction(async (tx) => {
+        const existing = await tx.get(db.collection("devices").where("ownerUid", "==", uid).where("kind", "==", "saiyam_band"));
+        if (existing.size >= BAND_MAX_PER_ACCOUNT) return false;
+        tx.set(deviceRef, record);
+        return true;
+      });
+      if (!linked) {
+        return NextResponse.json({ error: "Too many bands linked." }, { status: 409 });
+      }
+    } else {
+      await deviceRef.set(record);
+    }
 
     // Returned ONCE — never retrievable again.
     return NextResponse.json({ deviceId, token });
