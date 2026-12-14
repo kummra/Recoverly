@@ -115,11 +115,11 @@ async function sync(db: Firestore, uid: string, deviceId: string, body: Extract<
   const links = await listOwnLinks(firestoreCircleStore(db), uid, nowMs);
   if (links.ok) {
     for (const person of links.value.slice(0, WATCH_LIMITS.backSupporters)) {
-      out.push(line("S", watchText(person.name, 24), ROLE_INDEX[person.role] ?? 1, person.cheer ? CHEER_INDEX[person.cheer.key] : -1, person.cheer ? Math.floor(person.cheer.at / 1000) : 0));
+      out.push(line("S", watchText(person.name, 24), ROLE_INDEX[person.role] ?? 1, person.cheer ? (CHEER_INDEX[person.cheer.key] ?? -1) : -1, person.cheer ? Math.floor(person.cheer.at / 1000) : 0));
     }
     const ask = links.value.find((person) => person.ask)?.ask ?? null;
     const sentTo = links.value.filter((person) => person.ask).length;
-    out.push(line("K", ask ? ASK_INDEX[ask.key] : -1, ask ? Math.floor(ask.at / 1000) : 0, sentTo, links.value.length));
+    out.push(line("K", ask ? (ASK_INDEX[ask.key] ?? -1) : -1, ask ? Math.floor(ask.at / 1000) : 0, sentTo, links.value.length));
   }
 
   const code = body.programme ? normaliseCode(body.programme) : null;
