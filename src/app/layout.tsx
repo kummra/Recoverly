@@ -1,14 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Inter,
-  Noto_Sans_Devanagari,
-  Noto_Sans_Gujarati,
-  Noto_Sans_Gurmukhi,
-  Noto_Sans_Kannada,
-  Noto_Sans_Malayalam,
-  Noto_Sans_Tamil,
-  Noto_Sans_Telugu
-} from "next/font/google";
+import localFont from "next/font/local";
 
 import { AccountKindProvider } from "@/components/account-kind-provider";
 import { AppLockProvider } from "@/components/app-lock-provider";
@@ -21,19 +12,82 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TopNav } from "@/components/top-nav";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// The fonts are served from this app, not fetched from Google at build time.
+// Google now hands some of these fonts out from URLs with a query string
+// (fonts.gstatic.com/l/font?kit=...&skey=...), which both of Next's Google font
+// loaders choke on, so every production build failed. The files are the same
+// Google Fonts (SIL Open Font License), downloaded once into ./fonts.
+// Each one carries its script's unicode-range, so a browser only downloads the
+// fonts for the scripts a page actually shows.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-inter",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }]
+});
 
 // Inter has no Indic glyphs. Without these the app would fall back to whatever
 // the device happens to have — inconsistent at best, tofu boxes at worst.
 // next/font requires literal options (it statically analyses these calls), so
-// each is spelled out rather than shared via a spread.
-const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: ["400", "500", "700"], display: "swap", variable: "--font-devanagari" });
-const gurmukhi = Noto_Sans_Gurmukhi({ subsets: ["gurmukhi"], weight: ["400", "500", "700"], display: "swap", variable: "--font-gurmukhi" });
-const gujarati = Noto_Sans_Gujarati({ subsets: ["gujarati"], weight: ["400", "500", "700"], display: "swap", variable: "--font-gujarati" });
-const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "500", "700"], display: "swap", variable: "--font-tamil" });
-const telugu = Noto_Sans_Telugu({ subsets: ["telugu"], weight: ["400", "500", "700"], display: "swap", variable: "--font-telugu" });
-const kannada = Noto_Sans_Kannada({ subsets: ["kannada"], weight: ["400", "500", "700"], display: "swap", variable: "--font-kannada" });
-const malayalam = Noto_Sans_Malayalam({ subsets: ["malayalam"], weight: ["400", "500", "700"], display: "swap", variable: "--font-malayalam" });
+// each is spelled out rather than shared via a spread. They are not preloaded,
+// because a page needs at most one of them.
+const devanagari = localFont({
+  src: "./fonts/noto-sans-devanagari.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-devanagari",
+  declarations: [{ prop: "unicode-range", value: "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A" }]
+});
+const gurmukhi = localFont({
+  src: "./fonts/noto-sans-gurmukhi.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-gurmukhi",
+  declarations: [{ prop: "unicode-range", value: "U+0951-0952, U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC, U+262C, U+A830-A839" }]
+});
+const gujarati = localFont({
+  src: "./fonts/noto-sans-gujarati.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-gujarati",
+  declarations: [{ prop: "unicode-range", value: "U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC, U+A830-A839" }]
+});
+const tamil = localFont({
+  src: "./fonts/noto-sans-tamil.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-tamil",
+  declarations: [{ prop: "unicode-range", value: "U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC" }]
+});
+const telugu = localFont({
+  src: "./fonts/noto-sans-telugu.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-telugu",
+  declarations: [{ prop: "unicode-range", value: "U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC" }]
+});
+const kannada = localFont({
+  src: "./fonts/noto-sans-kannada.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-kannada",
+  declarations: [{ prop: "unicode-range", value: "U+0951-0952, U+0964-0965, U+0B83, U+0C80-0CF3, U+1CD0, U+1CD2-1CD3, U+1CDA, U+1CF2, U+1CF4, U+200C-200D, U+20B9, U+25CC, U+A830-A835" }]
+});
+const malayalam = localFont({
+  src: "./fonts/noto-sans-malayalam.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-malayalam",
+  declarations: [{ prop: "unicode-range", value: "U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832" }]
+});
 
 const fontVars = [
   inter.variable,
