@@ -14,6 +14,7 @@ import { clearPerson } from "@/lib/support-person";
 import { clearDrinkTools } from "@/lib/drink-tools";
 import { clearMorning } from "@/lib/morning";
 import { clearWins } from "@/lib/wins";
+import { clearChallenge } from "@/lib/challenge";
 import { clearRiskDates } from "@/lib/risk-dates";
 import { clearPrice } from "@/lib/savings";
 import { clearWorkspacePrefs } from "@/lib/workspace-prefs";
@@ -64,6 +65,7 @@ export function DeleteAccount() {
         clearDrinkTools(user.uid);
         clearMorning(user.uid);
         clearWins(user.uid);
+        clearChallenge(user.uid);
         clearPrice(user.uid);
         clearCheerSeen(user.uid);
         clearCircleSteps(user.uid);
