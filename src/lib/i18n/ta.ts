@@ -1,5 +1,8 @@
 import { careTa } from "@/lib/i18n/care/ta";
 import { toolsTa } from "@/lib/i18n/tools/ta";
+import { morningTa } from "@/lib/i18n/morning/ta";
+import { pocketTa } from "@/lib/i18n/pocket/ta";
+import { winsTa } from "@/lib/i18n/wins/ta";
 import { bandTa } from "@/lib/i18n/band/ta";
 import { circleTa } from "@/lib/i18n/circle/ta";
 import { rolesTa } from "@/lib/i18n/roles/ta";
@@ -916,6 +919,9 @@ export const ta: Dictionary = {
   ...circleTa,
   ...careTa,
   ...toolsTa,
+  ...morningTa,
+  ...pocketTa,
+  ...winsTa,
   ...bandTa,
   ...rolesTa
 };
