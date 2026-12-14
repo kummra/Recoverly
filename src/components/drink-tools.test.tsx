@@ -73,3 +73,19 @@ describe("small wins and the note for a hard moment", () => {
     for (const text of ["A note for a hard moment", "Save my note", "Kept on this device only."]) expect(html).toContain(text);
   });
 });
+
+import { ChallengeCard, GroundingCard } from "@/components/challenge";
+
+describe("the alcohol-free challenge and grounding exercise", () => {
+  it("offers 7, 14 and 30 days before a challenge is started", () => {
+    const html = renderToStaticMarkup(<ChallengeCard userId="u1" records={[]} />);
+    for (const text of ["Alcohol-free challenge", "How many days, starting today?", "7 days", "14 days", "30 days", "Kept on this device only."]) {
+      expect(html).toContain(text);
+    }
+  });
+
+  it("starts the grounding exercise with one button", () => {
+    const html = renderToStaticMarkup(<GroundingCard />);
+    for (const text of ["5-4-3-2-1 grounding", "about two minutes", "Start"]) expect(html).toContain(text);
+  });
+});

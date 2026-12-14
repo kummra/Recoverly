@@ -3,6 +3,7 @@ import { toolsMr } from "@/lib/i18n/tools/mr";
 import { morningMr } from "@/lib/i18n/morning/mr";
 import { pocketMr } from "@/lib/i18n/pocket/mr";
 import { winsMr } from "@/lib/i18n/wins/mr";
+import { challengeMr } from "@/lib/i18n/challenge/mr";
 import { bandMr } from "@/lib/i18n/band/mr";
 import { circleMr } from "@/lib/i18n/circle/mr";
 import { rolesMr } from "@/lib/i18n/roles/mr";
@@ -911,6 +912,7 @@ export const mr: Dictionary = {
   ...morningMr,
   ...pocketMr,
   ...winsMr,
+  ...challengeMr,
   ...bandMr,
   ...rolesMr
 };
