@@ -52,13 +52,20 @@ export async function POST(request: NextRequest) {
     if (!deviceSnap.exists) {
       return NextResponse.json({ error: "Unknown device." }, { status: 401 });
     }
-    const device = deviceSnap.data() as { ownerUid?: string; tokenHash?: string } | undefined;
+    const device = deviceSnap.data() as { ownerUid?: string; tokenHash?: string; kind?: string } | undefined;
     if (!device?.ownerUid || !device.tokenHash || !hashesMatch(sha256Hex(token), device.tokenHash)) {
       return NextResponse.json({ error: "Invalid device token." }, { status: 401 });
     }
     const uid = device.ownerUid;
 
-    const parsed = sobrietySignalSchema.safeParse(await request.json());
+    // A Saiyam band only ever sends its own fixed events (/api/device/event and
+    // /api/device/watch). Its token must not be able to add sobriety readings.
+    if (device.kind === "saiyam_band") {
+      return NextResponse.json({ error: "This device cannot send readings here." }, { status: 403 });
+    }
+
+    // A malformed body is the device's mistake (400), not a server failure (500).
+    const parsed = sobrietySignalSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid signal payload." }, { status: 400 });
     }
