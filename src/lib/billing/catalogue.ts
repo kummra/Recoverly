@@ -91,6 +91,14 @@ export const plansForKind = (kind: OrgKind): Plan[] => PLAN_IDS.map((id) => PLAN
 export const planFitsKind = (plan: PlanId, kind: OrgKind): boolean => PLANS[plan].kinds.includes(kind);
 export const planAllows = (plan: PlanId | null | undefined, feature: Feature): boolean => Boolean(plan && PLANS[plan].features.includes(feature));
 
+/**
+ * The free plan. Any organisation can make this many programme codes without paying: its people see the
+ * organisation's name, welcome, support contacts and ready-made plans, and the organisation gets the join link,
+ * QR code and poster. Everything in `FEATURES` (reports, logo, referrals, the workspace, more codes) needs a paid
+ * plan. The owner still reads every programme's words before anyone sees them.
+ */
+export const FREE_PROGRAMMES = 1;
+
 /** One-off services. Bought by an organisation that has an account; not a plan and not access to the app. */
 export const PRODUCTS = [
   {
