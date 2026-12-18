@@ -15,7 +15,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, checkInPlan, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
 import { careKeys } from "@/lib/care";
 import { circleHeadingName, circleName } from "@/lib/circle-name";
-import { buildAppointmentIcs } from "@/lib/ics";
+import { buildAppointmentIcs, downloadIcs } from "@/lib/ics";
 import { HELPLINES } from "@/lib/safety";
 import { learnPath } from "@/lib/seo/alternates";
 import type { ShareSnapshot } from "@/lib/share";
@@ -37,18 +37,6 @@ const FAMILY_SAY = ["circle.say.family1", "circle.say.family2", "circle.say.fami
 const FAMILY_AVOID = ["circle.avoid.1", "circle.avoid.2", "circle.avoid.3"];
 const FRIEND_SAY = ["circle.say.friend1", "circle.say.friend2", "circle.say.friend3"];
 const FRIEND_IDEAS = ["circle.idea.1", "circle.idea.2", "circle.idea.3", "circle.idea.4"];
-
-/** Download a calendar file. The event lives in the supporter's own calendar; nothing is sent to us. */
-function downloadIcs(ics: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
 
 /**
  * One gentle line about how this month compares with last month, from what the person shared.

@@ -35,7 +35,7 @@ export function QuietHoursEditor({ reminderTime }: { reminderTime?: string }) {
     if (window) writeQuietHours(window);
     else if ((!nextStart && !nextEnd) || (nextStart && nextStart === nextEnd)) writeQuietHours(null);
     else return;
-    if (reminderTime && getNotificationSupport() === "granted") void scheduleDailyReminder(reminderTime);
+    if (reminderTime && getNotificationSupport() === "granted") void scheduleDailyReminder(reminderTime, { title: t("nudge.title"), body: t("nudge.body") });
   };
 
   return (

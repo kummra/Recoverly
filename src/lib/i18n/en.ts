@@ -786,6 +786,9 @@ export const en: Dictionary = {
   "settings.languageDesc": "Choose the language for the app. Your choice is remembered on this device.",
 
   // Reminder notifications
+  "notify.calendar": "Add a daily alarm to my calendar",
+  "notify.calendarHint":
+    "Saves a calendar file with a daily alarm at your reminder time. Your calendar app does the reminding, so it works even when your browser is closed. The file is made on this device and nothing is sent.",
   "notify.on": "Reminders are on.",
   "notify.onWithTime": "You'll get a notification at your chosen time.",
   "notify.onNoTime": "Set a time above to start getting them.",

@@ -66,34 +66,11 @@ self.addEventListener("fetch", (event) => {
 });
 
 /* ── Daily check-in reminder ───────────────────────────────────────────────
- * The page schedules this by posting the delay; the worker fires the
- * notification even if the tab has since been closed. Kept gentle by design:
- * one a day, easy to dismiss, never guilt-inducing.
+ * The page shows the notification itself, at the chosen time, while the app is open
+ * (`lib/notifications.ts`). It used to ask this worker to wait with a timer, but a
+ * browser stops an idle worker after about half a minute, so that reminder never came.
+ * What stays here is what a worker is for: opening the app when the notification is tapped.
  */
-let reminderTimer = null;
-
-self.addEventListener("message", (event) => {
-  const data = event.data || {};
-
-  if (data.type === "SCHEDULE_REMINDER" && typeof data.delayMs === "number") {
-    if (reminderTimer) clearTimeout(reminderTimer);
-    reminderTimer = setTimeout(() => {
-      self.registration.showNotification("Your daily check-in", {
-        body: "However today went, showing up is the win. Take a moment to reflect.",
-        icon: "/icon-192.png",
-        badge: "/icon-192.png",
-        tag: "recoverly-daily-checkin",
-        requireInteraction: false,
-        data: { url: "/dashboard" }
-      });
-    }, Math.min(data.delayMs, 24 * 60 * 60 * 1000));
-  }
-
-  if (data.type === "CANCEL_REMINDER" && reminderTimer) {
-    clearTimeout(reminderTimer);
-    reminderTimer = null;
-  }
-});
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
