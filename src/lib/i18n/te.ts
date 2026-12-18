@@ -4,6 +4,7 @@ import { morningTe } from "@/lib/i18n/morning/te";
 import { pocketTe } from "@/lib/i18n/pocket/te";
 import { winsTe } from "@/lib/i18n/wins/te";
 import { challengeTe } from "@/lib/i18n/challenge/te";
+import { balanceTe } from "@/lib/i18n/balance/te";
 import { bandTe } from "@/lib/i18n/band/te";
 import { circleTe } from "@/lib/i18n/circle/te";
 import { rolesTe } from "@/lib/i18n/roles/te";
@@ -913,6 +914,7 @@ export const te: Dictionary = {
   ...pocketTe,
   ...winsTe,
   ...challengeTe,
+  ...balanceTe,
   ...bandTe,
   ...rolesTe
 };
