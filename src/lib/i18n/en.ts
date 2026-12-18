@@ -91,6 +91,7 @@ export const en: Dictionary = {
   "dashboard.noGoal": "no goal",
   "dashboard.thisMonth": "This month",
   "dashboard.checkIns": "check-ins",
+  "dashboard.checkIn": "check-in",
   "dashboard.recentActivity": "Recent activity",
   "dashboard.recentActivityBody": "Your last check-ins at a glance.",
   "dashboard.noRecords": "No records yet. Your first log will appear here.",
@@ -209,7 +210,7 @@ export const en: Dictionary = {
   "cravings.empty": "When you use the SOS button, what happens will show up here.",
   "week.title": "Your last 7 days",
   "week.freeDays": "{n} of {total} days alcohol-free",
-  "week.checkIns": "{n} check-ins logged",
+  "week.checkIns": "Check-ins logged: {n}",
   "week.msgAll": "A whole week alcohol-free. That took real effort.",
   "week.msgSome": "Every alcohol-free day is a day you chose awareness.",
   "week.msgNone":
@@ -678,7 +679,7 @@ export const en: Dictionary = {
     "Self-administered WHO AUDIT screening questionnaire. Screening only — not a diagnosis.",
   "report.cravingsHeading": "Cravings",
   "report.cravingsLine":
-    "{total} craving episodes logged. {passed} passed without drinking. Average self-rated intensity {avg} of 5.",
+    "Craving episodes logged: {total}. Passed without drinking: {passed}. Average self-rated intensity {avg} of 5.",
   "report.patternsHeading": "Self-reported patterns",
   "report.clusterLine": "Drinking clusters around {pattern} ({percent}% of logs)",
   "report.motivationHeading": "Stated motivation",

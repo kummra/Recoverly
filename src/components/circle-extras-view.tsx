@@ -86,7 +86,11 @@ export function CircleExtrasView({ person }: { person: SupportedPerson }) {
   if (!extras) return null;
   const name = circleName(person.snapshot.label, t);
 
-  const totals = extras.records ? dailyTotals(extras.records, EXTRAS_LIMITS.days, now) : [];
+  // Days before the first thing the person logged were never tracked, so they are not "days with
+  // nothing logged". That needs the day they started, which only the progress section carries: when
+  // it was not shared, the chart still shows the last 30 days but makes no claim about free days.
+  const since = person.snapshot.progress?.since ?? null;
+  const totals = extras.records ? dailyTotals(extras.records, EXTRAS_LIMITS.days, now, since) : [];
   const freeDays = totals.filter((d) => d.ml === 0).length;
 
   return (
@@ -94,7 +98,7 @@ export function CircleExtrasView({ person }: { person: SupportedPerson }) {
       {extras.records && (
         <div className="space-y-2 rounded-xl border border-border p-3">
           <p className="text-sm font-medium">{t("circle.chartTitle", { days: EXTRAS_LIMITS.days })}</p>
-          <p className="text-xs text-subtle">{t("circle.chartLine", { free: freeDays, days: EXTRAS_LIMITS.days, count: extras.records.length })}</p>
+          {since && totals.length > 0 && <p className="text-xs text-subtle">{t("circle.chartLine", { free: freeDays, days: totals.length, count: extras.records.length })}</p>}
           <div className="h-[180px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={totals.map((d) => ({ day: dayLabel(d.day), ml: d.ml }))}>

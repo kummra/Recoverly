@@ -81,6 +81,7 @@ export const pa: Dictionary = {
   "dashboard.noGoal": "ਕੋਈ ਟੀਚਾ ਨਹੀਂ",
   "dashboard.thisMonth": "ਇਸ ਮਹੀਨੇ",
   "dashboard.checkIns": "ਚੈੱਕ-ਇਨ",
+  "dashboard.checkIn": "ਚੈੱਕ-ਇਨ",
   "dashboard.recentActivity": "ਹਾਲੀਆ ਗਤੀਵਿਧੀ",
   "dashboard.recentActivityBody": "ਤੁਹਾਡੇ ਪਿਛਲੇ ਚੈੱਕ-ਇਨ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ।",
   "dashboard.noRecords": "ਅਜੇ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ। ਤੁਹਾਡੀ ਪਹਿਲੀ ਐਂਟਰੀ ਇੱਥੇ ਦਿਖੇਗੀ।",

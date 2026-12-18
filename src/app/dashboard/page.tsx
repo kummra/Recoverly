@@ -380,7 +380,7 @@ function DashboardContent() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{monthRecords.length} <span className="text-sm font-normal text-muted-foreground">{t("dashboard.checkIns")}</span></p>
+            <p className="text-2xl font-bold">{monthRecords.length} <span className="text-sm font-normal text-muted-foreground">{t(monthRecords.length === 1 ? "dashboard.checkIn" : "dashboard.checkIns")}</span></p>
           </CardContent>
         </Card>
       </div>

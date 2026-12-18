@@ -82,6 +82,7 @@ export const ml: Dictionary = {
   "dashboard.noGoal": "ലക്ഷ്യമില്ല",
   "dashboard.thisMonth": "ഈ മാസം",
   "dashboard.checkIns": "ചെക്ക്-ഇന്നുകൾ",
+  "dashboard.checkIn": "ചെക്ക്-ഇൻ",
   "dashboard.recentActivity": "സമീപകാല പ്രവർത്തനം",
   "dashboard.recentActivityBody": "നിങ്ങളുടെ അവസാന ചെക്ക്-ഇന്നുകൾ ഒറ്റനോട്ടത്തിൽ.",
   "dashboard.noRecords": "ഇതുവരെ രേഖകളില്ല. നിങ്ങളുടെ ആദ്യ രേഖ ഇവിടെ കാണാം.",

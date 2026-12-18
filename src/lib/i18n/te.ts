@@ -81,6 +81,7 @@ export const te: Dictionary = {
   "dashboard.noGoal": "లక్ష్యం లేదు",
   "dashboard.thisMonth": "ఈ నెల",
   "dashboard.checkIns": "చెక్-ఇన్‌లు",
+  "dashboard.checkIn": "చెక్-ఇన్",
   "dashboard.recentActivity": "ఇటీవలి కార్యకలాపం",
   "dashboard.recentActivityBody": "మీ చివరి చెక్-ఇన్‌లు ఒక్క చూపులో.",
   "dashboard.noRecords": "ఇంకా రికార్డులు లేవు. మీ మొదటి నమోదు ఇక్కడ కనిపిస్తుంది.",

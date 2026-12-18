@@ -81,6 +81,7 @@ export const kn: Dictionary = {
   "dashboard.noGoal": "ಗುರಿ ಇಲ್ಲ",
   "dashboard.thisMonth": "ಈ ತಿಂಗಳು",
   "dashboard.checkIns": "ಚೆಕ್-ಇನ್‌ಗಳು",
+  "dashboard.checkIn": "ಚೆಕ್-ಇನ್",
   "dashboard.recentActivity": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
   "dashboard.recentActivityBody": "ನಿಮ್ಮ ಕೊನೆಯ ಚೆಕ್-ಇನ್‌ಗಳು ಒಂದೇ ನೋಟದಲ್ಲಿ.",
   "dashboard.noRecords": "ಇನ್ನೂ ದಾಖಲೆಗಳಿಲ್ಲ. ನಿಮ್ಮ ಮೊದಲ ದಾಖಲೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",

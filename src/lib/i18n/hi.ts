@@ -94,6 +94,7 @@ export const hi: Dictionary = {
   "dashboard.noGoal": "कोई लक्ष्य नहीं",
   "dashboard.thisMonth": "इस महीने",
   "dashboard.checkIns": "चेक-इन",
+  "dashboard.checkIn": "चेक-इन",
   "dashboard.recentActivity": "हाल की गतिविधि",
   "dashboard.recentActivityBody": "आपके पिछले चेक-इन एक नज़र में।",
   "dashboard.noRecords": "अभी कोई रिकॉर्ड नहीं। आपकी पहली एंट्री यहाँ दिखेगी।",

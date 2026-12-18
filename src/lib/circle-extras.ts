@@ -221,14 +221,21 @@ export function circleAlerts(extras: CircleExtras | null | undefined, now: Date 
   return extras.band.filter((e) => e.event !== "breath_clear" && Date.parse(e.at) >= since);
 }
 
-/** Millilitres logged on each of the last `days` local days, oldest first, for a small chart. */
-export function dailyTotals(records: readonly SharedRecord[], days: number = EXTRAS_LIMITS.days, now: Date = new Date()): Array<{ day: string; ml: number }> {
+/**
+ * Millilitres logged on each of the last `days` local days, oldest first, for a small chart.
+ * `since` (yyyy-MM-dd) is the first day the person logged anything: days before it were never
+ * tracked, so they are left out rather than shown as days with nothing logged. Without it
+ * (the person did not share their progress) every day is kept, and the caller makes no claim
+ * about drink-free days.
+ */
+export function dailyTotals(records: readonly SharedRecord[], days: number = EXTRAS_LIMITS.days, now: Date = new Date(), since: string | null = null): Array<{ day: string; ml: number }> {
   const pad = (n: number) => String(n).padStart(2, "0");
   const key = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const out: Array<{ day: string; ml: number }> = [];
   const index = new Map<string, number>();
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    if (since && key(d) < since) continue;
     index.set(key(d), out.length);
     out.push({ day: key(d), ml: 0 });
   }

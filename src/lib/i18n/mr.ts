@@ -81,6 +81,7 @@ export const mr: Dictionary = {
   "dashboard.noGoal": "ध्येय नाही",
   "dashboard.thisMonth": "या महिन्यात",
   "dashboard.checkIns": "चेक-इन",
+  "dashboard.checkIn": "चेक-इन",
   "dashboard.recentActivity": "अलीकडील घडामोडी",
   "dashboard.recentActivityBody": "तुमची शेवटची चेक-इन एका दृष्टिक्षेपात.",
   "dashboard.noRecords": "अजून नोंदी नाहीत. तुमची पहिली नोंद इथे दिसेल.",

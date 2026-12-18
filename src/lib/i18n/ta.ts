@@ -82,6 +82,7 @@ export const ta: Dictionary = {
   "dashboard.noGoal": "இலக்கு இல்லை",
   "dashboard.thisMonth": "இந்த மாதம்",
   "dashboard.checkIns": "செக்-இன்",
+  "dashboard.checkIn": "செக்-இன்",
   "dashboard.recentActivity": "சமீபத்திய செயல்பாடு",
   "dashboard.recentActivityBody": "உங்கள் கடைசி செக்-இன்கள் ஒரே பார்வையில்.",
   "dashboard.noRecords": "இன்னும் பதிவுகள் இல்லை. உங்கள் முதல் பதிவு இங்கே தோன்றும்.",

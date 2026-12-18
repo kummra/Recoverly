@@ -81,6 +81,7 @@ export const gu: Dictionary = {
   "dashboard.noGoal": "કોઈ લક્ષ્ય નથી",
   "dashboard.thisMonth": "આ મહિને",
   "dashboard.checkIns": "ચેક-ઇન",
+  "dashboard.checkIn": "ચેક-ઇન",
   "dashboard.recentActivity": "તાજેતરની પ્રવૃત્તિ",
   "dashboard.recentActivityBody": "તમારા છેલ્લા ચેક-ઇન એક નજરમાં.",
   "dashboard.noRecords": "હજી કોઈ રેકોર્ડ નથી. તમારી પહેલી નોંધ અહીં દેખાશે.",
