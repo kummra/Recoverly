@@ -4,6 +4,7 @@ import { morningMl } from "@/lib/i18n/morning/ml";
 import { pocketMl } from "@/lib/i18n/pocket/ml";
 import { winsMl } from "@/lib/i18n/wins/ml";
 import { challengeMl } from "@/lib/i18n/challenge/ml";
+import { balanceMl } from "@/lib/i18n/balance/ml";
 import { bandMl } from "@/lib/i18n/band/ml";
 import { circleMl } from "@/lib/i18n/circle/ml";
 import { rolesMl } from "@/lib/i18n/roles/ml";
@@ -923,6 +924,7 @@ export const ml: Dictionary = {
   ...pocketMl,
   ...winsMl,
   ...challengeMl,
+  ...balanceMl,
   ...bandMl,
   ...rolesMl
 };
