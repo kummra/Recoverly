@@ -338,7 +338,7 @@ export const en: Dictionary = {
   // Generated insight copy (keys come from src/lib/analytics.ts)
   "insight.none":
     "You have no logged drinks this month. Keep reinforcing the routines helping you stay steady.",
-  "insight.down": "Your monthly intake is down by {percent}%. Consistent effort is clearly working.",
+  "insight.down": "On average you are logging {percent}% less per day than last month. Consistent effort is clearly working.",
   "insight.up":
     "Your current trend is higher than last month. A small pause and support check-in can help reset momentum.",
   "insight.stable":

@@ -32,13 +32,18 @@ function getGreetingKey() {
   return "home.greetingEvening";
 }
 
+/** The first three quotes are always shown as cards under the day's quote, so the day's quote is
+ *  chosen from the rest: otherwise on three days in seven it said the same thing twice. */
+const CARD_QUOTE_COUNT = 3;
+const DAILY_QUOTE_KEYS = QUOTE_KEYS.slice(CARD_QUOTE_COUNT);
+
 /** Same quote for everyone on a given day — the key is picked, not the text, so
  *  it follows whatever language the reader has chosen. */
 function getDailyQuoteKey() {
   const dayOfYear = Math.floor(
     (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
   );
-  return QUOTE_KEYS[dayOfYear % QUOTE_KEYS.length];
+  return DAILY_QUOTE_KEYS[dayOfYear % DAILY_QUOTE_KEYS.length];
 }
 
 export default function HomePage() {
@@ -209,7 +214,7 @@ export default function HomePage() {
 
       {/* Motivational cards */}
       <div className="grid gap-4 md:grid-cols-3">
-        {QUOTE_KEYS.slice(0, 3).map((quoteKey) => (
+        {QUOTE_KEYS.slice(0, CARD_QUOTE_COUNT).map((quoteKey) => (
           <Card key={quoteKey} className="group transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-surface-muted hover:shadow-lg hover:shadow-emerald-500/5">
             <CardHeader>
               <CardTitle className="text-sm font-semibold text-body group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
