@@ -81,6 +81,8 @@ export const ta: Dictionary = {
   "dashboard.weeklyVsGoal": "வாராந்திரம் vs இலக்கு",
   "dashboard.noGoal": "இலக்கு இல்லை",
   "dashboard.thisMonth": "இந்த மாதம்",
+  "dashboard.toolsTitle": "உங்கள் கருவிகள்",
+  "dashboard.toolsBody": "ஒவ்வொரு நாளுக்கும், கடினமான நாளுக்கும் சிறிய கருவிகள். உதவுவதைப் பயன்படுத்துங்கள்; உதவாததை விட்டுவிடுங்கள்.",
   "dashboard.checkIns": "செக்-இன்",
   "dashboard.checkIn": "செக்-இன்",
   "dashboard.recentActivity": "சமீபத்திய செயல்பாடு",

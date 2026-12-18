@@ -80,6 +80,8 @@ export const te: Dictionary = {
   "dashboard.weeklyVsGoal": "వారానికి vs లక్ష్యం",
   "dashboard.noGoal": "లక్ష్యం లేదు",
   "dashboard.thisMonth": "ఈ నెల",
+  "dashboard.toolsTitle": "మీ సాధనాలు",
+  "dashboard.toolsBody": "ప్రతిరోజుకూ, కష్టమైన రోజుకూ చిన్న సాధనాలు. పనికొచ్చేవి వాడండి, పనికిరానివి వదిలేయండి.",
   "dashboard.checkIns": "చెక్-ఇన్‌లు",
   "dashboard.checkIn": "చెక్-ఇన్",
   "dashboard.recentActivity": "ఇటీవలి కార్యకలాపం",

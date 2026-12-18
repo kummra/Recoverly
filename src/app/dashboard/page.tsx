@@ -287,30 +287,6 @@ function DashboardContent() {
 
       {weeklyReview && !loadFailed && <WeeklyReviewCard review={weeklyReview} />}
 
-      {user && <MorningCheckIn userId={user.uid} records={records} />}
-      {user && <ChallengeCard userId={user.uid} records={records} />}
-      {user && goalType !== "quit" && <DrinkFreeDaysCard userId={user.uid} records={records} />}
-      {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
-      <HaltCheck />
-      <GroundingCard />
-      <PlayItForwardCard />
-      {user && <HardMomentNote userId={user.uid} />}
-      {user && <SayingNoCard userId={user.uid} />}
-      <SwapsCard />
-      {user && <WinsCard userId={user.uid} />}
-      {user && <BalanceCard userId={user.uid} />}
-
-      {user && <RiskDatesCard userId={user.uid} />}
-      {user && <PocketCardLink />}
-      {user && progress.hasHistory && <SavingsCard userId={user.uid} month={analytics} />}
-
-      {/* The organisation's name and support contacts, for someone who joined its programme. */}
-      {user && <ProgrammeCard userId={user.uid} />}
-
-      <MedicalDisclaimer />
-
-      <SlipMomentDialog moment={slip} onClose={() => setSlip(null)} />
-
       {/* Stats grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="border-sky-500/20 bg-sky-50 dark:bg-sky-950/10">
@@ -422,6 +398,37 @@ function DashboardContent() {
           )}
         </CardContent>
       </Card>
+
+      {/* The tools. They sit below the figures and the recent log, which are what someone opens the page for. */}
+      <section aria-labelledby="dashboard-tools-title" className="space-y-6">
+        <div>
+          <h3 id="dashboard-tools-title" className="text-lg font-semibold">{t("dashboard.toolsTitle")}</h3>
+          <p className="text-sm text-muted-foreground">{t("dashboard.toolsBody")}</p>
+        </div>
+        {user && <MorningCheckIn userId={user.uid} records={records} />}
+        {user && <ChallengeCard userId={user.uid} records={records} />}
+        {user && goalType !== "quit" && <DrinkFreeDaysCard userId={user.uid} records={records} />}
+        {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
+        <HaltCheck />
+        <GroundingCard />
+        <PlayItForwardCard />
+        {user && <HardMomentNote userId={user.uid} />}
+        {user && <SayingNoCard userId={user.uid} />}
+        <SwapsCard />
+        {user && <WinsCard userId={user.uid} />}
+        {user && <BalanceCard userId={user.uid} />}
+
+        {user && <RiskDatesCard userId={user.uid} />}
+        {user && <PocketCardLink />}
+        {user && progress.hasHistory && <SavingsCard userId={user.uid} month={analytics} />}
+      </section>
+
+      {/* The organisation's name and support contacts, for someone who joined its programme. */}
+      {user && <ProgrammeCard userId={user.uid} />}
+
+      <MedicalDisclaimer />
+
+      <SlipMomentDialog moment={slip} onClose={() => setSlip(null)} />
     </div>
   );
 }

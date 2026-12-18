@@ -80,6 +80,8 @@ export const gu: Dictionary = {
   "dashboard.weeklyVsGoal": "સાપ્તાહિક વિરુદ્ધ લક્ષ્ય",
   "dashboard.noGoal": "કોઈ લક્ષ્ય નથી",
   "dashboard.thisMonth": "આ મહિને",
+  "dashboard.toolsTitle": "તમારાં સાધનો",
+  "dashboard.toolsBody": "રોજના દિવસ માટે અને કઠિન દિવસ માટે પણ નાનાં સાધનો. જે કામ લાગે તે વાપરો, બાકીનાં છોડી દો.",
   "dashboard.checkIns": "ચેક-ઇન",
   "dashboard.checkIn": "ચેક-ઇન",
   "dashboard.recentActivity": "તાજેતરની પ્રવૃત્તિ",

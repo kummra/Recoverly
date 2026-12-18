@@ -80,6 +80,8 @@ export const pa: Dictionary = {
   "dashboard.weeklyVsGoal": "ਹਫ਼ਤਾਵਾਰੀ ਬਨਾਮ ਟੀਚਾ",
   "dashboard.noGoal": "ਕੋਈ ਟੀਚਾ ਨਹੀਂ",
   "dashboard.thisMonth": "ਇਸ ਮਹੀਨੇ",
+  "dashboard.toolsTitle": "ਤੁਹਾਡੇ ਸਾਧਨ",
+  "dashboard.toolsBody": "ਹਰ ਦਿਨ ਲਈ ਅਤੇ ਔਖੇ ਦਿਨ ਲਈ ਵੀ ਛੋਟੇ ਸਾਧਨ। ਜੋ ਕੰਮ ਆਵੇ ਵਰਤੋ, ਬਾਕੀ ਛੱਡ ਦਿਓ।",
   "dashboard.checkIns": "ਚੈੱਕ-ਇਨ",
   "dashboard.checkIn": "ਚੈੱਕ-ਇਨ",
   "dashboard.recentActivity": "ਹਾਲੀਆ ਗਤੀਵਿਧੀ",

@@ -112,7 +112,9 @@ export function TopNav() {
 
   return (
     <header className="mb-6 rounded-2xl border border-border bg-surface-muted px-4 py-3 backdrop-blur-md">
-      <div className="flex items-center justify-between gap-3">
+      {/* On a phone the header wraps instead of overflowing: a long "Log in" in Tamil or Malayalam pushed the menu
+          button off a 360px screen. From the width where the full menu shows, it stays on one row. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 md:flex-nowrap">
         <Link href="/" className="flex items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <Logo className="h-8 w-8 shrink-0" />
           <span className="text-lg font-semibold tracking-tight">Recoverly</span>
@@ -129,7 +131,7 @@ export function TopNav() {
                 onClick={item.own ? chooseOwnTracking : undefined}
                 aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-xl px-3 py-2 transition-all hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 transition-all hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isCurrent(item, pathname) && "bg-surface text-foreground shadow-sm"
                 )}
               >
@@ -140,7 +142,7 @@ export function TopNav() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
           <ThemeToggle />
           {/* Only for someone who has turned the lock on: one tap to cover the
               app when a phone is about to be handed over. */}
@@ -152,7 +154,7 @@ export function TopNav() {
           )}
           {user ? (
             <>
-              <span className="hidden max-w-[140px] truncate text-xs text-muted-foreground lg:block">{user.email}</span>
+              <span className="hidden max-w-[140px] truncate text-xs text-muted-foreground xl:block">{user.email}</span>
               <Button type="button" variant="ghost" size="icon" className="h-10 w-10" onClick={() => signOutUser()}>
                 <LogOut className="h-4 w-4" />
                 <span className="sr-only">{t("nav.logout")}</span>

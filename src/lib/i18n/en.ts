@@ -90,6 +90,8 @@ export const en: Dictionary = {
   "dashboard.weeklyVsGoal": "Weekly vs goal",
   "dashboard.noGoal": "no goal",
   "dashboard.thisMonth": "This month",
+  "dashboard.toolsTitle": "Your tools",
+  "dashboard.toolsBody": "Small tools for any day, and for a hard one. Use what helps and skip what does not.",
   "dashboard.checkIns": "check-ins",
   "dashboard.checkIn": "check-in",
   "dashboard.recentActivity": "Recent activity",

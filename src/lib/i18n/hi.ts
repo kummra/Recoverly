@@ -93,6 +93,8 @@ export const hi: Dictionary = {
   "dashboard.weeklyVsGoal": "साप्ताहिक बनाम लक्ष्य",
   "dashboard.noGoal": "कोई लक्ष्य नहीं",
   "dashboard.thisMonth": "इस महीने",
+  "dashboard.toolsTitle": "आपके औज़ार",
+  "dashboard.toolsBody": "हर दिन के लिए, और मुश्किल दिन के लिए भी, छोटे-छोटे औज़ार। जो काम आए उसे अपनाएँ, बाकी छोड़ दें।",
   "dashboard.checkIns": "चेक-इन",
   "dashboard.checkIn": "चेक-इन",
   "dashboard.recentActivity": "हाल की गतिविधि",

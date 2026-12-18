@@ -81,6 +81,8 @@ export const ml: Dictionary = {
   "dashboard.weeklyVsGoal": "പ്രതിവാരം vs ലക്ഷ്യം",
   "dashboard.noGoal": "ലക്ഷ്യമില്ല",
   "dashboard.thisMonth": "ഈ മാസം",
+  "dashboard.toolsTitle": "നിങ്ങളുടെ ഉപകരണങ്ങൾ",
+  "dashboard.toolsBody": "ഓരോ ദിവസത്തിനും, ബുദ്ധിമുട്ടുള്ള ദിവസത്തിനും ചെറിയ ഉപകരണങ്ങൾ. സഹായിക്കുന്നത് ഉപയോഗിക്കുക, സഹായിക്കാത്തത് ഒഴിവാക്കുക.",
   "dashboard.checkIns": "ചെക്ക്-ഇന്നുകൾ",
   "dashboard.checkIn": "ചെക്ക്-ഇൻ",
   "dashboard.recentActivity": "സമീപകാല പ്രവർത്തനം",

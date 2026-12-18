@@ -80,6 +80,8 @@ export const mr: Dictionary = {
   "dashboard.weeklyVsGoal": "साप्ताहिक विरुद्ध ध्येय",
   "dashboard.noGoal": "ध्येय नाही",
   "dashboard.thisMonth": "या महिन्यात",
+  "dashboard.toolsTitle": "तुमची साधने",
+  "dashboard.toolsBody": "रोजच्या दिवसासाठी आणि कठीण दिवसासाठीही छोटी साधने. जे उपयोगी वाटेल ते वापरा, बाकी सोडून द्या.",
   "dashboard.checkIns": "चेक-इन",
   "dashboard.checkIn": "चेक-इन",
   "dashboard.recentActivity": "अलीकडील घडामोडी",

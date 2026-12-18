@@ -80,6 +80,8 @@ export const kn: Dictionary = {
   "dashboard.weeklyVsGoal": "ವಾರದ ಪ್ರಮಾಣ vs ಗುರಿ",
   "dashboard.noGoal": "ಗುರಿ ಇಲ್ಲ",
   "dashboard.thisMonth": "ಈ ತಿಂಗಳು",
+  "dashboard.toolsTitle": "ನಿಮ್ಮ ಸಾಧನಗಳು",
+  "dashboard.toolsBody": "ಪ್ರತಿದಿನಕ್ಕೂ, ಕಷ್ಟದ ದಿನಕ್ಕೂ ಸಣ್ಣ ಸಾಧನಗಳು. ಸಹಾಯ ಮಾಡುವುದನ್ನು ಬಳಸಿ, ಇಲ್ಲದ್ದನ್ನು ಬಿಟ್ಟುಬಿಡಿ.",
   "dashboard.checkIns": "ಚೆಕ್-ಇನ್‌ಗಳು",
   "dashboard.checkIn": "ಚೆಕ್-ಇನ್",
   "dashboard.recentActivity": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
