@@ -81,8 +81,9 @@ function DashboardContent() {
 
   const weeklyProgress = weeklyGoal > 0 ? Math.min((weeklyTotal / weeklyGoal) * 100, 100) : 0;
   const recentRecords = useMemo(() => [...records].reverse().slice(0, 5), [records]);
-  const progress = useMemo(() => buildProgress(records), [records]);
-  const analytics = useMemo(() => buildAnalytics(records), [records]);
+  const cravingDates = useMemo(() => cravings.map((item) => item.createdAt), [cravings]);
+  const progress = useMemo(() => buildProgress(records, new Date(), cravingDates), [records, cravingDates]);
+  const analytics = useMemo(() => buildAnalytics(records, cravingDates), [records, cravingDates]);
   const weeklyReview = useMemo(() => buildWeeklyReview(records, cravings), [records, cravings]);
 
   // Runs when a drink has just been saved. `records` has not been re-read yet,
@@ -299,7 +300,7 @@ function DashboardContent() {
 
       {user && <RiskDatesCard userId={user.uid} />}
       {user && <PocketCardLink />}
-      {user && progress.hasHistory && <SavingsCard userId={user.uid} monthMl={analytics.currentMonthTotal} previousMonthMl={analytics.previousMonthTotal} />}
+      {user && progress.hasHistory && <SavingsCard userId={user.uid} month={analytics} />}
 
       {/* The organisation's name and support contacts, for someone who joined its programme. */}
       {user && <ProgrammeCard userId={user.uid} />}

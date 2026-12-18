@@ -120,8 +120,9 @@ function ReportContent() {
     };
   }, [user?.uid]);
 
-  const summary = useMemo(() => buildAnalytics(records), [records]);
-  const progress = useMemo(() => buildProgress(records), [records]);
+  const cravingDates = useMemo(() => cravings.map((item) => item.createdAt), [cravings]);
+  const summary = useMemo(() => buildAnalytics(records, cravingDates), [records, cravingDates]);
+  const progress = useMemo(() => buildProgress(records, new Date(), cravingDates), [records, cravingDates]);
   const triggers = useMemo(() => buildTriggerInsights(records), [records]);
   const latestAudit = audits.length ? audits[audits.length - 1] : null;
 
@@ -144,12 +145,9 @@ function ReportContent() {
     [t("report.longestStreak"), days(progress.longestStreakDays)],
     [
       t("report.freeDaysThisMonth"),
-      t("report.ofTotal", {
-        n: progress.alcoholFreeDaysThisMonth,
-        total: progress.daysElapsedThisMonth
-      })
+      progress.daysElapsedThisMonth ? t("report.ofTotal", { n: progress.alcoholFreeDaysThisMonth, total: progress.daysElapsedThisMonth }) : "—"
     ],
-    [t("report.weeklyGoal"), profile?.goalWeeklyMl ? `${profile.goalWeeklyMl} ml` : t("report.notSet")]
+    [t("report.weeklyGoal"), profile?.goalType === "quit" ? t("goal.quit") : profile?.goalWeeklyMl ? `${profile.goalWeeklyMl} ml` : t("report.notSet")]
   ];
 
   return (

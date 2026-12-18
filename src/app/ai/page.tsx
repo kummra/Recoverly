@@ -17,7 +17,8 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { type AiFailureDisplay, failureFromResponse } from "@/lib/ai-errors";
 import { type ChatMessage, type ChatSession, createChatSession, listChatMessages, listChatSessions } from "@/lib/firestore";
-import { AI_CONTEXT_WINDOW } from "@/lib/schemas";
+import { clipText } from "@/lib/ai-context";
+import { AI_CONTEXT_WINDOW, AI_MESSAGE_ABSOLUTE_MAX, AI_USER_MESSAGE_MAX } from "@/lib/schemas";
 
 export default function AIPage() {
   return (
@@ -174,7 +175,7 @@ function AIContent() {
           // rejection and control token usage on the AI provider.
           messages: nextMessages
             .slice(-AI_CONTEXT_WINDOW)
-            .map((item) => ({ role: item.role, content: item.content }))
+            .map((item) => ({ role: item.role, content: clipText(item.content, AI_MESSAGE_ABSOLUTE_MAX) }))
         })
       });
 
@@ -357,6 +358,7 @@ function AIContent() {
             <div className="flex gap-2">
               <Input
                 value={input}
+                maxLength={AI_USER_MESSAGE_MAX}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("ai.inputPlaceholder")}
                 className="flex-1"
@@ -368,13 +370,19 @@ function AIContent() {
                 }}
               />
               <VoiceInput
-                onTranscript={(text) => setInput((prev) => (prev ? `${prev} ${text}` : text))}
+                onTranscript={(text) => setInput((prev) => clipText(prev ? `${prev} ${text}` : text, AI_USER_MESSAGE_MAX))}
               />
               <Button onClick={send} disabled={sending || !input.trim()} size="icon" className="h-10 w-10 shrink-0">
                 <Send className="h-4 w-4" />
                 <span className="sr-only">{t("ai.send")}</span>
               </Button>
             </div>
+            {/* Numbers only, so it needs no translation: typing stops at the limit and this says why. */}
+            {input.length > AI_USER_MESSAGE_MAX - 400 ? (
+              <p className="mt-1 text-right text-xs text-subtle">
+                {input.length} / {AI_USER_MESSAGE_MAX}
+              </p>
+            ) : null}
             {/* Shown unconditionally rather than on first use: someone should
                 know the audio may leave their device before they tap, not after. */}
             <p className="mt-1.5 text-xs text-subtle">{t("voice.notice")}</p>

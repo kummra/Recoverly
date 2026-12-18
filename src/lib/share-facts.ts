@@ -17,8 +17,10 @@ export function computeShareFacts(input: {
   plans: Array<{ when: string; then: string }>;
 }): ShareFacts {
   const { records, profile, audits, cravings } = input;
-  const summary = buildAnalytics(records);
-  const progress = buildProgress(records);
+  // The first craving counts as the first day of tracking, the same as on the dashboard.
+  const cravingDates = cravings.map((item) => item.createdAt);
+  const summary = buildAnalytics(records, cravingDates);
+  const progress = buildProgress(records, new Date(), cravingDates);
   const triggers = buildTriggerInsights(records);
   const latestAudit = audits.length ? audits[audits.length - 1] : null;
   return {
@@ -32,6 +34,7 @@ export function computeShareFacts(input: {
     freeDaysThisMonth: progress.alcoholFreeDaysThisMonth,
     daysThisMonth: progress.daysElapsedThisMonth,
     weeklyGoalMl: profile?.goalWeeklyMl ? profile.goalWeeklyMl : null,
+    goalQuit: profile?.goalType === "quit",
     audit: latestAudit ? { score: latestAudit.score, date: latestAudit.createdAt, assessments: audits.length } : null,
     cravings: cravings.length
       ? {

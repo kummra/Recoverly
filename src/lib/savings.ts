@@ -1,7 +1,10 @@
+import type { AnalyticsSummary } from "@/lib/analytics";
+
 /**
- * A rough, honest estimate of money not spent: how much less the person has logged so far this month than in
- * the whole of last month, at a price they typed. It is a device-only convenience built from their own logs,
- * never a promise, and it says nothing when they have logged as much or more.
+ * A rough, honest estimate of money not spent: how much less the person has logged so far this month than the
+ * same number of days at last month's daily average, at a price they typed. It is a device-only convenience built
+ * from their own logs, never a promise, and it says nothing when they have logged as much or more, or before
+ * there is a week of each month to compare.
  */
 export const MAX_PRICE_PER_100ML = 5000;
 
@@ -11,11 +14,14 @@ export function parsePrice(value: unknown): number {
 }
 
 export type Saving = { lessMl: number; amount: number };
+/** The parts of the analytics summary a saving is worked out from. */
+export type MonthSoFar = Pick<AnalyticsSummary, "comparison" | "previousDailyAverage" | "daysThisMonth" | "currentMonthTotal">;
 
-export function estimateSaving(previousMonthMl: number, monthMl: number, pricePer100Ml: number): Saving | null {
+export function estimateSaving(month: MonthSoFar, pricePer100Ml: number): Saving | null {
   const price = parsePrice(pricePer100Ml);
-  const less = Math.round(previousMonthMl - monthMl);
-  if (price <= 0 || less <= 0) return null;
+  // So many days at last month's daily average, less what was logged: never a few days against a whole month.
+  const less = Math.round(month.previousDailyAverage * month.daysThisMonth - month.currentMonthTotal);
+  if (month.comparison !== "ok" || price <= 0 || less <= 0) return null;
   return { lessMl: less, amount: Math.round((less / 100) * price) };
 }
 

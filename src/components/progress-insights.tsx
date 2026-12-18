@@ -3,9 +3,10 @@
 import { useMemo } from "react";
 import { Award, IndianRupee, Lightbulb, Trophy } from "lucide-react";
 
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { buildMilestones, buildSavings, buildTriggerInsights } from "@/lib/analytics";
+import { formatMonthShort } from "@/lib/dates";
 import type { DrinkRecord } from "@/lib/firestore";
 
 /**
@@ -19,14 +20,16 @@ import type { DrinkRecord } from "@/lib/firestore";
 export function ProgressInsights({
   records,
   currentStreakDays,
-  longestStreakDays
+  longestStreakDays,
+  cravingDates
 }: {
   records: DrinkRecord[];
+  cravingDates: readonly Date[];
   currentStreakDays: number;
   longestStreakDays: number;
 }) {
-  const t = useT();
-  const savings = useMemo(() => buildSavings(records), [records]);
+  const { t, locale } = useI18n();
+  const savings = useMemo(() => buildSavings(records, new Date(), cravingDates), [records, cravingDates]);
   const { milestones, next, daysToNext } = useMemo(
     () => buildMilestones(currentStreakDays, longestStreakDays),
     [currentStreakDays, longestStreakDays]
@@ -45,7 +48,7 @@ export function ProgressInsights({
               {t("progress.gotBack")}
             </CardTitle>
             <CardDescription>
-              {t("progress.gotBackDesc", { month: savings.baselineMonth ?? "" })}
+              {t("progress.gotBackDesc", { month: savings.baselineMonth ? formatMonthShort(savings.baselineMonth, locale) : "" })}
             </CardDescription>
           </CardHeader>
           <CardContent>

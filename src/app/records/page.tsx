@@ -4,13 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import { TrendingDown, TrendingUp, Calendar, Activity, BarChart3, Target } from "lucide-react";
 
 import { ConsumptionLineChart } from "@/components/charts/consumption-line";
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { MonthlyBarChart } from "@/components/charts/monthly-bar";
 import { CravingHistory } from "@/components/craving-history";
 import { ProgressInsights } from "@/components/progress-insights";
 import { ProtectedRoute } from "@/components/protected-route";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
+import { formatDayMonth, formatMonthShort } from "@/lib/dates";
 import { buildAnalytics, buildProgress, suggestInsight } from "@/lib/analytics";
 import { type CravingEvent, type DrinkRecord, getCravingEvents, getDrinkRecords } from "@/lib/firestore";
 
@@ -23,7 +24,7 @@ export default function RecordsPage() {
 }
 
 function RecordsContent() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const { user } = useAuth();
   const [records, setRecords] = useState<DrinkRecord[]>([]);
   const [cravings, setCravings] = useState<CravingEvent[]>([]);
@@ -61,9 +62,10 @@ function RecordsContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.uid]);
 
-  const summary = useMemo(() => buildAnalytics(records), [records]);
+  const cravingDates = useMemo(() => cravings.map((item) => item.createdAt), [cravings]);
+  const summary = useMemo(() => buildAnalytics(records, cravingDates), [records, cravingDates]);
   const insight = useMemo(() => suggestInsight(summary), [summary]);
-  const progress = useMemo(() => buildProgress(records), [records]);
+  const progress = useMemo(() => buildProgress(records, new Date(), cravingDates), [records, cravingDates]);
 
   if (loading) return <p className="text-sm text-muted-foreground">{t("common.loading")}</p>;
 
@@ -105,6 +107,7 @@ function RecordsContent() {
 
       <ProgressInsights
         records={records}
+        cravingDates={cravingDates}
         currentStreakDays={progress.currentStreakDays}
         longestStreakDays={progress.longestStreakDays}
       />
@@ -166,7 +169,7 @@ function RecordsContent() {
             <CardDescription>{t("records.dailyConsumptionDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <ConsumptionLineChart data={summary.dailyLineData} />
+            <ConsumptionLineChart data={summary.dailyLineData.map((point) => ({ day: formatDayMonth(point.date, locale), quantity: point.quantity }))} />
           </CardContent>
         </Card>
         <Card>
@@ -175,7 +178,7 @@ function RecordsContent() {
             <CardDescription>{t("records.monthlyTotalsDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <MonthlyBarChart data={summary.monthlyBarData} />
+            <MonthlyBarChart data={summary.monthlyBarData.map((point) => ({ month: formatMonthShort(point.date, locale), total: point.total }))} />
           </CardContent>
         </Card>
       </div>

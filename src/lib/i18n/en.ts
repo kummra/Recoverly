@@ -72,7 +72,7 @@ export const en: Dictionary = {
   "save.title": "Money not spent (an estimate)",
   "save.price": "What do you usually pay for 100 ml of what you drink? (₹)",
   "save.result":
-    "So far this month you have logged {ml} ml less than in all of last month: about ₹{amount} not spent. This is a rough estimate from your own logs, kept on this device.",
+    "Compared with your daily average last month, you have logged {ml} ml less so far this month: about ₹{amount} not spent. This is a rough estimate from your own logs, kept on this device.",
   "risk.title": "Dates I want to be ready for",
   "risk.intro":
     "Add a wedding, a festival or pay day. A few days before, Recoverly shows your own plan. Saved on this device only.",
@@ -537,6 +537,7 @@ export const en: Dictionary = {
   "support.emergencyDetail": "If you or someone else is in immediate danger",
   "support.deaddictionName": "National de-addiction helpline",
   "support.deaddictionDetail": "Government of India. Toll-free counselling and referral, for the person who drinks and for the family.",
+  "insight.tooEarly": "There are not enough days yet for a fair comparison with last month.",
   "insight.noBaseline": "You have logged {ml} ml this month and nothing last month, so there is no percentage to compare yet. Noticing it is a useful first step.",
   "support.outsideIndia": "Outside India",
   "support.outsideIndiaBefore": "You can find a free, confidential helpline in your country at",
@@ -694,7 +695,7 @@ export const en: Dictionary = {
   "report.supporterIntro":
     "A short update you can edit, copy and send yourself. Nothing is sent by Recoverly.",
   "report.supporterTemplate":
-    "Hi, a quick update from me. This month I have logged {month} ml, compared with {previous} ml last month. I have had {free} alcohol-free days out of {days} so far, and my current alcohol-free streak is {streak}. Thank you for being there.",
+    "Hi, a quick update from me. So far this month I have logged {month} ml; the whole of last month was {previous} ml. I have had {free} alcohol-free days out of {days}, and my current alcohol-free streak is {streak}. Thank you for being there.",
   "report.supporterCopy": "Copy message",
   "report.supporterCopied": "Copied",
   "report.plansHeading": "My plans for hard moments (written by me)",
