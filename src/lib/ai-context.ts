@@ -37,6 +37,11 @@ export function estimateTokens(text: string): number {
   return Math.ceil(ascii * TOKENS_PER_ASCII_CHAR + other * TOKENS_PER_OTHER_CHAR) + TOKENS_PER_MESSAGE;
 }
 
+/** `text` cut to `max` characters, without leaving half of an emoji or other two-part character at the end. */
+export function clipText(text: string, max: number): string {
+  return text.length <= max ? text : text.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+}
+
 /**
  * The most recent messages that fit the budget, oldest first.
  *

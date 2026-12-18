@@ -11,8 +11,11 @@
  * page or an organisation, and nothing logged of its own, opens as that. The one time "member"
  * is kept is when someone with such an account presses "Use this account to track my own
  * drinking" (`chooseOwnTracking`), so that their choice wins over what the account looks like.
- * It is not cleared on sign-out, so a supporter who comes back lands on their own page; the
- * sign-in screen always shows the choice, and anyone can change it there.
+ * It is not cleared on sign-out, but the sign-in screen does not start from it: it starts on
+ * "me" (a link can say `?as=family`), and signing in as "me" clears the choice, so on a shared
+ * phone the next person is never sent to someone else's pages. A supporter who comes back
+ * still lands on their own page, because with no choice the account decides. And an account
+ * that has logged anything of its own always has a way back to its tracking in the menu.
  */
 export const ACCOUNT_TYPES = ["member", "circle", "organisation"] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
@@ -31,10 +34,6 @@ export function loadAccountChoice(): AccountType | null {
   } catch {
     return null;
   }
-}
-
-export function loadAccountType(): AccountType {
-  return loadAccountChoice() ?? "member";
 }
 
 export function saveAccountType(type: AccountType): void {

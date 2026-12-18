@@ -6,6 +6,7 @@ export const rolesTa: Record<string, string> = {
   "nav.supporterPage": "என் பக்கம்",
   "nav.portal": "நிறுவன போர்ட்டல்",
   "nav.toolkit": "கருவித்தொகுப்பு",
+  "nav.myDashboard": "என் டாஷ்போர்டு",
 
   "roles.memberOnlyTitle": "இந்தப் பக்கம் உங்கள் சொந்த மது அருந்துதலைக் கண்காணிப்பதற்கானது",
   "roles.memberOnlyCircle":

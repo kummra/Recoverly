@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { format } from "date-fns";
 import { AlertCircle, Printer, ShieldCheck } from "lucide-react";
 
 import { useI18n } from "@/components/i18n-provider";
 import { SnapshotArticle } from "@/components/snapshot-article";
 import { Button } from "@/components/ui/button";
+import { formatDate, formatDateTime } from "@/lib/dates";
 import { type ShareSnapshot, parseShareId, parseShareKey } from "@/lib/share";
 import { fetchSharedCopy } from "@/lib/share-client";
 import { cryptoAvailable, openSnapshot } from "@/lib/share-crypto";
@@ -38,7 +38,7 @@ const ERROR_KEYS = {
  * own, in the reader's language.
  */
 export function ShareView({ rawId }: { rawId: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -123,7 +123,7 @@ export function ShareView({ rawId }: { rawId: string }) {
 
       <SnapshotArticle
         snapshot={snapshot}
-        meta={t("share.activeLine", { created: format(new Date(createdAt), "d MMM yyyy"), expires: format(new Date(expiresAt), "d MMM yyyy, h:mm a") })}
+        meta={t("share.activeLine", { created: formatDate(new Date(createdAt), locale), expires: formatDateTime(new Date(expiresAt), locale) })}
       />
     </div>
   );

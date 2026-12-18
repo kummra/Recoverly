@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, ClipboardCheck, LifeBuoy, RotateCcw, ShieldAlert } from "lucide-react";
-import { format } from "date-fns";
 
 import { ProtectedRoute } from "@/components/protected-route";
 import { useI18n } from "@/components/i18n-provider";
@@ -17,6 +16,7 @@ import {
   isAuditComplete,
   scoreAudit
 } from "@/lib/audit";
+import { formatDate } from "@/lib/dates";
 import { type AuditRecord, addAuditResult, getAuditResults } from "@/lib/firestore";
 import { learnPath } from "@/lib/seo/alternates";
 
@@ -169,7 +169,7 @@ function AssessmentContent() {
                 <ul className="space-y-1.5">
                   {[...history].reverse().slice(0, 6).map((h, i) => (
                     <li key={`${h.id}-${i}`} className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">{format(h.createdAt, "d MMM yyyy")}</span>
+                      <span className="text-muted-foreground">{formatDate(h.createdAt, locale)}</span>
                       <span className="font-medium tabular-nums">{h.score} / {AUDIT_MAX_SCORE}</span>
                     </li>
                   ))}

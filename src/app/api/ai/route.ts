@@ -3,11 +3,11 @@ import Groq from "groq-sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 
-import { trimToTokenBudget } from "@/lib/ai-context";
+import { clipText, trimToTokenBudget } from "@/lib/ai-context";
 import { GROQ_MODEL, SYSTEM_PROMPT, stripThinking } from "@/lib/coach";
 import { AI_FAILURE_STATUS, classifyAiFailure, describeAiError } from "@/lib/ai-errors";
 import { adminAuth, adminDb, isAdminConfigured } from "@/lib/firebase-admin";
-import { aiRequestSchema } from "@/lib/schemas";
+import { AI_USER_MESSAGE_MAX, aiRequestSchema } from "@/lib/schemas";
 import { CRISIS_HELP_MESSAGE, detectCrisis } from "@/lib/safety";
 import { syncChatSession, syncChatMessage } from "@/lib/oracle-storage";
 import { LIMITS, rateLimit, tooManyRequests } from "@/lib/rate-limit";
@@ -31,6 +31,17 @@ async function getUserIdFromRequest(request: NextRequest): Promise<string | null
   }
 }
 
+/** The newest thing the person said, read from a request that has not been checked yet. */
+function latestUserText(body: unknown): string {
+  const messages = (body as { messages?: unknown } | null)?.messages;
+  if (!Array.isArray(messages)) return "";
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const item = messages[i] as { role?: unknown; content?: unknown } | null;
+    if (item?.role === "user" && typeof item.content === "string") return item.content;
+  }
+  return "";
+}
+
 export async function POST(request: NextRequest) {
   // Tracked outside the try so that, even if generation fails, a user who
   // expressed crisis still receives a helpline instead of a generic error.
@@ -42,26 +53,33 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Firebase Admin is not configured. Check server environment variables." }, { status: 500 });
     }
 
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: "GROQ_API_KEY is not configured." }, { status: 500 });
-    }
-
     const uid = await getUserIdFromRequest(request);
     if (!uid) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    // Read the words before anything can refuse the request: someone in crisis gets
+    // the helplines even if they are sending too fast or the request is malformed.
+    const json: unknown = await request.json().catch(() => null);
+    crisisDetected = detectCrisis(latestUserText(json));
+    const sentChatId = (json as { chatId?: unknown } | null)?.chatId;
+    const helpOnly = () =>
+      NextResponse.json({ chatId: typeof sentChatId === "string" && /^[A-Za-z0-9_-]{4,128}$/.test(sentChatId) ? sentChatId : "", reply: CRISIS_HELP_MESSAGE });
+
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey) {
+      return crisisDetected ? helpOnly() : NextResponse.json({ error: "GROQ_API_KEY is not configured." }, { status: 500 });
+    }
+
     // Each call costs money; an unbounded loop could exhaust the quota and take
     // the coach offline for everyone, including someone in crisis.
     const limited = rateLimit(`ai:${uid}`, LIMITS.ai.limit, LIMITS.ai.windowMs);
-    if (!limited.allowed) return tooManyRequests(limited.retryAfter);
+    if (!limited.allowed) return crisisDetected ? helpOnly() : tooManyRequests(limited.retryAfter);
 
-    // A malformed body is a bad request, not "the coach is not available".
-    const json: unknown = await request.json().catch(() => null);
+    // A malformed body (json is null) is a bad request, not "the coach is not available".
     const parsed = aiRequestSchema.safeParse(json);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+      return crisisDetected ? helpOnly() : NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
     }
 
     const { messages } = parsed.data;
@@ -71,13 +89,10 @@ export async function POST(request: NextRequest) {
       role: item.role,
       content: item.content
     }));
-    // What is sent to the model is only the recent part of the chat, sized to
-    // fit the provider's per-minute limit. The saved history below is unchanged.
-    const contextMessages = trimToTokenBudget(safeMessages);
-
-    // Deterministic safety net: check the latest user message for crisis language.
-    const lastUserMessage = [...safeMessages].reverse().find((item) => item.role === "user")?.content ?? "";
-    crisisDetected = detectCrisis(lastUserMessage);
+    // What is sent to the model is only the recent part of the chat, each message
+    // clipped, sized to fit the provider's per-minute limit. The saved history
+    // below is unchanged.
+    const contextMessages = trimToTokenBudget(safeMessages.map((item) => ({ ...item, content: clipText(item.content, AI_USER_MESSAGE_MAX) })));
 
     const groq = new Groq({ apiKey });
     const completion = await groq.chat.completions.create({

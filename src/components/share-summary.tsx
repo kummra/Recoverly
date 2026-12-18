@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { format } from "date-fns";
 import { AlertCircle, Check, Copy, Share2 } from "lucide-react";
 
 import { useI18n } from "@/components/i18n-provider";
@@ -22,6 +21,7 @@ import {
   type ShareSection,
   buildSnapshot
 } from "@/lib/share";
+import { datesFor } from "@/lib/dates";
 import { type CreateOutcome, type OwnShare, createShareLink, listOwnShares, stopAllOwnShares, stopOwnShare } from "@/lib/share-client";
 
 /** The words for each thing that can go in. They are the headings on the report itself. */
@@ -50,8 +50,6 @@ const FAILURE_KEYS: Record<Extract<CreateOutcome, { ok: false }>["reason"], stri
   network: "share.failed"
 };
 
-const dateTime = (ms: number) => format(new Date(ms), "d MMM yyyy, h:mm a");
-const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
 
 /**
  * "Share a summary": make a link to a read-only copy of the clinician summary,
@@ -66,7 +64,8 @@ const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
  * browser, before anything is sent.
  */
 export function ShareSummary({ facts }: { facts: ShareFacts }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   const { user, getIdToken } = useAuth();
   // The latest way to get a sign-in token, without making every effect below start over when it changes.
   const tokenRef = useRef(getIdToken);
@@ -201,7 +200,7 @@ export function ShareSummary({ facts }: { facts: ShareFacts }) {
               <Check className="h-4 w-4" aria-hidden />
               {t("share.ready")}
             </p>
-            <p className="text-sm leading-relaxed text-body">{t("share.readyBody", { date: dateTime(created.expiresAt) })}</p>
+            <p className="text-sm leading-relaxed text-body">{t("share.readyBody", { date: dates.dateTime(created.expiresAt) })}</p>
             <div className="flex flex-wrap items-center gap-2">
               <Input
                 readOnly
@@ -307,7 +306,7 @@ export function ShareSummary({ facts }: { facts: ShareFacts }) {
             <ul className="space-y-2">
               {shares.map((share) => (
                 <li key={share.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-sm">
-                  <span className="text-body">{t("share.activeLine", { created: dateOnly(share.createdAt), expires: dateTime(share.expiresAt) })}</span>
+                  <span className="text-body">{t("share.activeLine", { created: dates.dateOnly(share.createdAt), expires: dates.dateTime(share.expiresAt) })}</span>
                   <Button type="button" variant="outline" size="sm" onClick={() => stopOne(share.id)}>
                     {t("share.stop")}
                   </Button>

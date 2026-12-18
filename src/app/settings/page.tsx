@@ -10,7 +10,7 @@ import { DataManagement } from "@/components/data-management";
 import { FeedbackCard } from "@/components/feedback-card";
 import { useT } from "@/components/i18n-provider";
 import { LanguageSettings } from "@/components/language-settings";
-import { NotificationOptIn } from "@/components/notification-optin";
+import { NotificationOptIn, ReminderCalendar } from "@/components/notification-optin";
 import { PlanEditor } from "@/components/plan-editor";
 import { PrivacyLock } from "@/components/privacy-lock";
 import { SaiyamBand } from "@/components/saiyam-band";
@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { getUserProfile, saveUserPreferences } from "@/lib/firestore";
+import { cancelDailyReminder, scheduleDailyReminder } from "@/lib/notifications";
 import { MAX_WEEKLY_GOAL_ML, goalSchema } from "@/lib/schemas";
 
 export default function SettingsPage() {
@@ -95,6 +96,9 @@ function SettingsContent() {
     setMessage(null);
     try {
       await saveUserPreferences(user.uid, parsed.data);
+      // Arm the new time at once (or drop the old one), rather than at the next visit to the dashboard.
+      if (parsed.data.reminderTime) void scheduleDailyReminder(parsed.data.reminderTime, { title: t("nudge.title"), body: t("nudge.body") });
+      else void cancelDailyReminder();
       setMessage({ type: "success", text: t("settings.saved") });
     } catch {
       setMessage({ type: "error", text: t("settings.saveFailed") });
@@ -205,6 +209,7 @@ function SettingsContent() {
                   {t("settings.reminderHint")}
                 </p>
                 <NotificationOptIn reminderTime={reminderTime || undefined} />
+                <ReminderCalendar reminderTime={reminderTime || undefined} />
               </div>
               <QuietHoursEditor reminderTime={reminderTime || undefined} />
 

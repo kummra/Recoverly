@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { format } from "date-fns";
 import { AlertTriangle, Bot, ChevronDown, ChevronUp, ListChecks, Phone, Watch } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -10,8 +9,10 @@ import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { bandEventKey } from "@/lib/band";
+import { formatDayMonth, formatDateTime } from "@/lib/dates";
 import type { SupportedPerson } from "@/lib/circle";
 import { type DrinkType, EXTRAS_LIMITS, circleAlerts, dailyTotals } from "@/lib/circle-extras";
+import { circleHeadingName, circleName } from "@/lib/circle-name";
 import { HELPLINES } from "@/lib/safety";
 
 const DRINK_KEYS: Record<DrinkType, string> = {
@@ -22,8 +23,6 @@ const DRINK_KEYS: Record<DrinkType, string> = {
   other: "log.typeOther"
 };
 
-const when = (iso: string) => format(new Date(iso), "d MMM yyyy, h:mm a");
-const dayLabel = (day: string) => format(new Date(`${day}T12:00:00`), "d MMM");
 
 /**
  * Band events from the last 3 days that a supporter should act on first: SOS, a request for
@@ -31,11 +30,12 @@ const dayLabel = (day: string) => format(new Date(`${day}T12:00:00`), "d MMM");
  * with what to do. It is not an emergency service: it is only as new as the person's last update.
  */
 export function CircleAlerts({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const when = (iso: string) => formatDateTime(new Date(iso), locale);
   const [now] = useState(() => new Date());
   const alerts = circleAlerts(person.extras, now);
   if (!alerts.length) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   return (
     <div role="alert" className="space-y-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-800 dark:text-red-200">
       <p className="flex items-center gap-2 font-semibold">
@@ -50,7 +50,7 @@ export function CircleAlerts({ person }: { person: SupportedPerson }) {
         ))}
       </ul>
       <p className="leading-relaxed">{t("circle.alertWhat", { emergency: HELPLINES.india.emergency, line: HELPLINES.india.teleManas })}</p>
-      <p className="text-xs leading-relaxed">{t("circle.alertAge", { updated: format(new Date(person.updatedAt), "d MMM yyyy, h:mm a") })}</p>
+      <p className="text-xs leading-relaxed">{t("circle.alertAge", { updated: formatDateTime(new Date(person.updatedAt), locale) })}</p>
     </div>
   );
 }
@@ -78,14 +78,20 @@ function Fold({ title, icon: Icon, children, defaultOpen = false }: { title: str
  * their band's events. Each part shows only if the person ticked it. Read-only.
  */
 export function CircleExtrasView({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const when = (iso: string) => formatDateTime(new Date(iso), locale);
+  const dayLabel = (day: string) => formatDayMonth(new Date(`${day}T12:00:00`), locale);
   const theme = useChartTheme();
   const [now] = useState(() => new Date());
   const extras = person.extras;
   if (!extras) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
 
-  const totals = extras.records ? dailyTotals(extras.records, EXTRAS_LIMITS.days, now) : [];
+  // Days before the first thing the person logged were never tracked, so they are not "days with
+  // nothing logged". That needs the day they started, which only the progress section carries: when
+  // it was not shared, the chart still shows the last 30 days but makes no claim about free days.
+  const since = person.snapshot.progress?.since ?? null;
+  const totals = extras.records ? dailyTotals(extras.records, EXTRAS_LIMITS.days, now, since) : [];
   const freeDays = totals.filter((d) => d.ml === 0).length;
 
   return (
@@ -93,7 +99,7 @@ export function CircleExtrasView({ person }: { person: SupportedPerson }) {
       {extras.records && (
         <div className="space-y-2 rounded-xl border border-border p-3">
           <p className="text-sm font-medium">{t("circle.chartTitle", { days: EXTRAS_LIMITS.days })}</p>
-          <p className="text-xs text-subtle">{t("circle.chartLine", { free: freeDays, days: EXTRAS_LIMITS.days, count: extras.records.length })}</p>
+          {since && totals.length > 0 && <p className="text-xs text-subtle">{t("circle.chartLine", { free: freeDays, days: totals.length, count: extras.records.length })}</p>}
           <div className="h-[180px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={totals.map((d) => ({ day: dayLabel(d.day), ml: d.ml }))}>
@@ -138,7 +144,7 @@ export function CircleExtrasView({ person }: { person: SupportedPerson }) {
             {extras.aiChats.map((m, i) => (
               <li key={`${m.at}-${i}`} className={m.role === "user" ? "rounded-xl bg-emerald-500/10 p-2 text-sm" : "rounded-xl bg-surface-muted p-2 text-sm"}>
                 <p className="text-xs font-medium text-muted-foreground">
-                  {m.role === "user" ? name : t("circle.coach")} · {when(m.at)}
+                  {m.role === "user" ? circleHeadingName(person.snapshot.label, t) : t("circle.coach")} · {when(m.at)}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap break-words">{m.text}</p>
               </li>

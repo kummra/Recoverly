@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { format } from "date-fns";
 import { BookOpen, CalendarClock, CalendarPlus, ChevronDown, ChevronUp, HandHeart, HeartPulse, Lightbulb, MessageCircle, NotebookPen, PartyPopper, Printer, Sparkles, UserMinus } from "lucide-react";
 
 import { ASK_KEYS } from "@/components/ask-for-support";
@@ -14,13 +13,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, checkInPlan, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
 import { careKeys } from "@/lib/care";
-import { buildAppointmentIcs } from "@/lib/ics";
+import { circleHeadingName, circleName } from "@/lib/circle-name";
+import { datesFor, formatWeekdayDayTime } from "@/lib/dates";
+import { buildAppointmentIcs, downloadIcs } from "@/lib/ics";
 import { HELPLINES } from "@/lib/safety";
 import { learnPath } from "@/lib/seo/alternates";
 import type { ShareSnapshot } from "@/lib/share";
 
-const dateTime = (ms: number) => format(new Date(ms), "d MMM yyyy, h:mm a");
-const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
 
 const CHANGE_KEYS = { less: "circle.change.less", more: "circle.change.more", same: "circle.change.same" } as const;
 
@@ -37,18 +36,6 @@ const FAMILY_AVOID = ["circle.avoid.1", "circle.avoid.2", "circle.avoid.3"];
 const FRIEND_SAY = ["circle.say.friend1", "circle.say.friend2", "circle.say.friend3"];
 const FRIEND_IDEAS = ["circle.idea.1", "circle.idea.2", "circle.idea.3", "circle.idea.4"];
 
-/** Download a calendar file. The event lives in the supporter's own calendar; nothing is sent to us. */
-function downloadIcs(ics: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
 /**
  * One gentle line about how this month compares with last month, from what the person shared.
  * Never a score and never red: a harder month gets a line about kindness, not blame.
@@ -60,7 +47,7 @@ export function MonthChangeLine({ snapshot }: { snapshot: ShareSnapshot }) {
   return (
     <p className="flex items-start gap-2 text-sm leading-relaxed text-body">
       <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
-      {t(CHANGE_KEYS[change], { name: snapshot.label || t("circle.anon") })}
+      {t(CHANGE_KEYS[change], { name: circleName(snapshot.label, t) })}
     </p>
   );
 }
@@ -153,7 +140,7 @@ export function MilestoneLine({ person, withHint }: { person: SupportedPerson; w
   const { t } = useI18n();
   const days = milestoneFor(person.snapshot);
   if (!days) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   return (
     <div className="space-y-1 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
       <p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-body">
@@ -165,21 +152,21 @@ export function MilestoneLine({ person, withHint }: { person: SupportedPerson; w
   );
 }
 
-const askTime = (ms: number) => format(new Date(ms), "d MMM, h:mm a");
 
 /**
  * A person's ask for support (`ASKS`), on the supporter's page while it is showing. The words are
  * one of our fixed messages. The hint says how to answer and that it is not an emergency service.
  */
 export function AskLine({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   if (!person.ask) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   return (
     <div className="space-y-1 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3" role="status">
       <p className="flex items-start gap-2 text-sm font-semibold text-body">
         <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden />
-        {t("circle.askLine", { name, time: askTime(person.ask.at) })}
+        {t("circle.askLine", { name, time: dates.dayTime(person.ask.at) })}
       </p>
       <p className="pl-6 text-sm text-body">&ldquo;{t(ASK_KEYS[person.ask.key])}&rdquo;</p>
       <p className="pl-6 text-xs leading-relaxed text-subtle">{t("circle.askHint", { emergency: HELPLINES.india.emergency })}</p>
@@ -205,12 +192,12 @@ export function AskBanner({ people }: { people: SupportedPerson[] }) {
  * the supporter's own calendar. Only a file on their device; nothing is sent.
  */
 export function CheckInSuggestion({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   // Read once per visit, so the suggestion does not move while they read.
   const [now] = useState(() => new Date());
   const plan = checkInPlan(person.snapshot.patterns, now);
   if (!plan) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   const times = [plan.dayKey, plan.timeKey].filter((key): key is string => key !== null).map((key) => t(key)).join(", ");
   const save = () => downloadIcs(buildAppointmentIcs({ start: plan.at, title: t("circle.reminderEvent", { name }), minutes: 15 }), "check-in.ics");
   return (
@@ -219,7 +206,7 @@ export function CheckInSuggestion({ person }: { person: SupportedPerson }) {
         <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
         {t("circle.harderTimes", { name, times })}
       </p>
-      <p className="pl-6 text-sm text-body">{t("circle.checkInAt", { when: format(plan.at, "EEE d MMM, h:mm a") })}</p>
+      <p className="pl-6 text-sm text-body">{t("circle.checkInAt", { when: formatWeekdayDayTime(plan.at, locale) })}</p>
       <div className="pl-6">
         <Button type="button" size="sm" variant="outline" className="gap-1.5" onClick={save}>
           <CalendarPlus className="h-4 w-4" aria-hidden />
@@ -260,7 +247,7 @@ function DoctorNotes({ person }: { person: SupportedPerson }) {
   const uid = user?.uid;
   const [text, setText] = useState("");
   const [saved, setSaved] = useState(false);
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
 
   useEffect(() => {
     if (!uid) return;
@@ -471,7 +458,8 @@ export function FriendTools({ people }: { people: SupportedPerson[] }) {
  * into the doctor's own calendar as a file. Nothing here is sent anywhere.
  */
 export function DoctorBoard({ people, busy, onRemove, fresh }: { people: SupportedPerson[]; busy: boolean; onRemove: (id: string) => void; fresh: ReadonlySet<string> }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   const [open, setOpen] = useState<string | null>(null);
   const [appt, setAppt] = useState<Record<string, string>>({});
   // The board's clock, read once per visit, so the counts are the same on every render.
@@ -484,7 +472,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
   const saveAppointment = (person: SupportedPerson) => {
     const start = new Date(appt[person.id] ?? "");
     if (Number.isNaN(start.getTime())) return;
-    const name = person.snapshot.label || t("circle.anon");
+    const name = circleName(person.snapshot.label, t);
     downloadIcs(buildAppointmentIcs({ start, title: t("circle.apptEvent", { name }) }), "appointment.ics");
   };
 
@@ -522,10 +510,10 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                        {person.snapshot.label || t("circle.anon")}
+                        {circleHeadingName(person.snapshot.label, t)}
                         {fresh.has(person.id) && <NewBadge />}
                       </p>
-                      <p className="text-xs text-muted-foreground">{t("circle.boardLine", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })}</p>
+                      <p className="text-xs text-muted-foreground">{t("circle.boardLine", { updated: dates.dateOnly(person.updatedAt), expires: dates.dateTime(person.expiresAt) })}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button type="button" size="sm" variant="outline" className="gap-1.5" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : person.id)}>
@@ -564,7 +552,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
                     </div>
                   )}
                 </div>
-                {isOpen && <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })} />}
+                {isOpen && <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dates.dateOnly(person.updatedAt), expires: dates.dateTime(person.expiresAt) })} />}
                 {isOpen && <DoctorNotes person={person} />}
                 {isOpen && <CircleExtrasView person={person} />}
               </li>

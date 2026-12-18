@@ -462,6 +462,13 @@ and `billing.test.ts` pins that, so a pricing page can never promise what does n
 - **Quiet hours** (`lib/quiet-hours.ts`, Settings): a window, often across midnight, in which the in-app nudge and the scheduled reminder
   do not fire; a reminder inside it waits for it to end. **Device only** (localStorage), like the privacy lock: it is a working pattern, so it is
   never sent anywhere or kept in the account.
+- **The daily reminder, honestly** (`lib/notifications.ts`, fixed 18 Dec 2026): a web page cannot wake a closed browser. The reminder used to
+  wait in a `setTimeout` inside the service worker, but a browser stops an idle worker after about half a minute, so it never came. Now the
+  **page** looks at the wall clock every 30 seconds while the app is open (so a sleeping laptop or a throttled tab cannot make it late; one
+  more than 2 hours late is dropped) and shows the notification itself, in the app's language. For a closed browser, Settings offers a
+  **daily alarm for the person's own calendar app** (`buildDailyReminderIcs`, a repeating event with an alarm, made on the device; the title is
+  the neutral "Your daily check-in"). `public/sw.js` no longer schedules anything; it only opens the app when a notification is tapped. True
+  guaranteed delivery would need Web Push with a server holding a subscription per person, which is a different privacy promise.
 - **Shared-phone page** (`/field`, `lib/field-mode.ts`): free and open to everyone, for field workers who help several people on one phone.
   "Next person: clear this phone" signs out and removes every `recoverly:` key from the device (never anyone's account), picks the next person's
   language and reads the sudden-stop warning and the crisis numbers aloud in it. **Every device-only key the app adds must start with
@@ -625,7 +632,10 @@ doctor or organisation owner; currently we only have features for alcohol users"
   first), family or a guardian or a friend, a doctor or counsellor, or an organisation. The choice only decides where the app opens
   and which menu shows (`lib/account-type.ts`, `recoverly:account-type` in localStorage, nothing kept for the default). It is never
   a permission. Organisations go to the existing portal; supporters go to `/circle`, where they choose a role
-  (`family`, `supporter`, `doctor`) and a name, kept server-side in `circleProfiles/{uid}`.
+  (`family`, `supporter`, `doctor`) and a name, kept server-side in `circleProfiles/{uid}`. **The sign-in screen starts on "me"** (a
+  link can say `?as=family`), never on a choice left in the browser by someone else: on a shared phone a person with their own goal and
+  drinks was sent to the supporter setup page with no way back (found 18 Dec 2026). Signing in as "me" clears the saved choice, and a
+  supporter or organisation who does so still opens on their own page, because with no choice kept the account decides.
 - **Moments, new marks, slip help and a doctor's notes** (13 Dec 2026, "add more features"). A supporter's page celebrates
   an alcohol-free run of 7, 14, 30, 60, 90, 180 or 365 days (`milestoneFor`, the same day count the summary shows, only when
   progress was shared and something was logged) and points to the kind messages; marks who sent something new since the
@@ -641,7 +651,10 @@ doctor or organisation owner; currently we only have features for alcohol users"
 - **Each kind of account has its own pages** (13 Dec 2026, the owner: "separate pages and separate dashboards and separate
   everything for each user"). `lib/account-kind.ts` works out the kind: the browser's choice wins; with none, an account with an
   organisation or a supporter page, and **nothing logged of its own** (`hasOwnTrackingData`: one drink, a goal or a reason), opens
-  as that kind. Logged data always keeps the tracking pages, because hiding someone's own tracking is the worse mistake. The
+  as that kind. Logged data always keeps the tracking pages, because hiding someone's own tracking is the worse mistake: a supporter's or
+  an organisation's menu also shows **"My dashboard"** whenever the account has logged anything of its own
+  (`AccountKind.tracksOwnDrinking`; pressing it makes "member" the choice and opens `/dashboard`), so a leftover choice can never shut
+  someone out of their own tracking. The
   facts are read once per visit in memory only (`AccountKindProvider`), never written to the browser. Each kind gets its own menu
   (`top-nav.tsx`: a supporter gets the page for their role, Guides, Support, Settings; an organisation the portal, Toolkit,
   Guides, Support, Settings), home card, footer links and settings (`AccountSettings`: account, language, lock, sign-in,
@@ -649,6 +662,11 @@ doctor or organisation owner; currently we only have features for alcohol users"
   which shows a supporter or an organisation the way to their own page and a "Use this account to track my own drinking"
   button (`chooseOwnTracking`, the one time "member" is kept in the browser); `/dashboard` sends them straight there. Visiting
   a supporter page or the portal sets the choice back. It is still never a permission: every route checks the account.
+- **A person who gave no name** is "this person" on a supporter's page (`circle.anon`, `lib/circle-name.ts`), a noun in every language, never a
+  pronoun: "They's band sent an alert" and "Check in with They" were what the pronoun gave. `translate()` capitalises a `{name}` that opens a
+  sentence. **A supporter's chart counts only tracked days**: days before the first thing the person logged are not "days with nothing logged".
+  That needs `progress.since`, so when the person did not share their progress the chart still draws 30 days but makes no free-days claim.
+  The summary's own figures use the same rule (`analytics.ts`, `trackingStart`: the first drink or craving).
 - **Only the person starts sharing** (`lib/circle-service.ts`, `startSharing`). A supporter makes a code (8 characters from an
   alphabet with no look-alikes, `circleCodes`, 48 hours, one at a time); the code opens nothing. The person types it on `/report`
   (`CircleShare`), sees the supporter's name and **self-declared** role (the screen says we do not check it), ticks what to share
@@ -771,8 +789,13 @@ npm install            # uses legacy-peer-deps (already set in .npmrc)
 npm run dev            # local dev
 npm run build          # production build (must stay green)
 npm start              # run the production build
-npm run lint
+npm run lint           # eslint.config.mjs (flat); the old .eslintrc.json crashed on a fresh clone
 ```
+
+Lint uses `eslint.config.mjs` (`eslint-config-next/core-web-vitals`). Two newer React Compiler rules are off on purpose
+(`react-hooks/set-state-in-effect`, `react-hooks/refs`): the app reads browser storage after the first render so the server's markup and the
+browser's first render match. Dependencies were brought up with `npm audit fix` on 18 Dec 2026 (Next 16.5.3, zod 4.6.7); the nine advisories
+left need major upgrades (firebase 13, eslint 10), so check them before forcing anything.
 
 Requires `.env.local` (copy from `.env.example`):
 `NEXT_PUBLIC_FIREBASE_*`, `GROQ_API_KEY`, and server admin creds

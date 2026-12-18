@@ -6,6 +6,7 @@ export const rolesTe: Record<string, string> = {
   "nav.supporterPage": "నా పేజీ",
   "nav.portal": "సంస్థ పోర్టల్",
   "nav.toolkit": "టూల్‌కిట్",
+  "nav.myDashboard": "నా డాష్‌బోర్డ్",
 
   "roles.memberOnlyTitle": "ఈ పేజీ మీ సొంత మద్యపానాన్ని ట్రాక్ చేయడానికి",
   "roles.memberOnlyCircle":

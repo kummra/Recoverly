@@ -26,6 +26,8 @@ export function SupporterMessage({ facts }: { facts: ShareFacts }) {
     })
   );
   const [copied, setCopied] = useState(false);
+  // Nothing logged yet: there is nothing true to tell anyone.
+  if (facts.daysThisMonth === 0) return null;
 
   const copy = async () => {
     try {

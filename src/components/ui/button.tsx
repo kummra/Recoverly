@@ -7,7 +7,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  // A label may wrap onto a second line (the heights are minimums): a long Tamil or Malayalam label on a 360px
+  // screen otherwise stays on one line and pushes the whole page wider than the screen. Icons never shrink.
+  "inline-flex items-center justify-center whitespace-normal text-center rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -19,9 +21,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline"
       },
       size: {
-        default: "h-11 px-4 py-2",
-        sm: "h-9 rounded-xl px-3",
-        lg: "h-12 rounded-2xl px-8",
+        default: "min-h-11 px-4 py-2",
+        sm: "min-h-9 rounded-xl px-3 py-1.5",
+        lg: "min-h-12 rounded-2xl px-8 py-2",
         icon: "h-10 w-10"
       }
     },

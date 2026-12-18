@@ -42,16 +42,29 @@ describe("buildAnalytics", () => {
     expect(a.currentMonthTotal).toBe(500);
   });
 
-  it("computes improvement when intake drops vs last month", () => {
-    const a = buildAnalytics([rec(100, lastMonth), rec(50, thisMonth)]);
-    expect(a.previousMonthTotal).toBe(100);
-    expect(a.currentMonthTotal).toBe(50);
-    expect(a.improvementPercent).toBe(50); // (100-50)/100 * 100
+  const midMonth = new Date(2026, 5, 10, 12); // 10 June: ten days counted
+  const may = new Date(2026, 4, 1, 12); // May tracked from its first day: 31 days
+
+  it("compares daily averages, not ten days against a whole month", () => {
+    const a = buildAnalytics([rec(310, may), rec(50, new Date(2026, 5, 2, 12))], [], midMonth);
+    expect(a.previousDailyAverage).toBe(10);
+    expect(a.improvementPercent).toBe(50); // 5 a day against 10 a day
   });
 
   it("reports a negative improvement when intake rises", () => {
-    const a = buildAnalytics([rec(50, lastMonth), rec(100, thisMonth)]);
-    expect(a.improvementPercent).toBeLessThan(0);
+    expect(buildAnalytics([rec(31, may), rec(500, new Date(2026, 5, 2, 12))], [], midMonth).improvementPercent).toBeLessThan(0);
+  });
+
+  it("says nothing about change before there is a week to compare", () => {
+    const a = buildAnalytics([rec(310, may)], [], new Date(2026, 5, 3, 12));
+    expect(a.comparison).toBe("too-early");
+    expect(a.improvementPercent).toBeNull();
+  });
+
+  it("counts only days since the first log, and keeps drink-free days on the chart", () => {
+    const a = buildAnalytics([rec(300, new Date(2026, 5, 8, 12))], [], midMonth);
+    expect(a.dailyAverage).toBe(100);
+    expect(a.dailyLineData.map((d) => d.quantity)).toEqual([300, 0, 0]);
   });
 
   it("gives no six-month projection from a single log", () => {
@@ -67,7 +80,10 @@ describe("suggestInsight", () => {
     improvementPercent: 0,
     projectionSixMonths: 0,
     dailyLineData: [],
-    monthlyBarData: []
+    monthlyBarData: [],
+    previousDailyAverage: 10,
+    daysThisMonth: 10,
+    comparison: "ok" as const
   };
 
   it("encourages when there are no drinks logged", () => {
@@ -101,14 +117,14 @@ describe("buildProgress (streaks)", () => {
     createdAt
   });
 
-  it("new user: no history, no streak, whole month alcohol-free", () => {
+  it("new user: no history, no streak, and no days claimed as alcohol-free", () => {
     const p = buildProgress([], fixedNow);
     expect(p.hasHistory).toBe(false);
     expect(p.currentStreakDays).toBe(0);
     expect(p.longestStreakDays).toBe(0);
     expect(p.totalCheckIns).toBe(0);
-    expect(p.daysElapsedThisMonth).toBe(27);
-    expect(p.alcoholFreeDaysThisMonth).toBe(27);
+    expect(p.daysElapsedThisMonth).toBe(0);
+    expect(p.alcoholFreeDaysThisMonth).toBe(0);
   });
 
   it("a drink logged today resets the current streak to 0", () => {
@@ -140,7 +156,8 @@ describe("buildProgress (streaks)", () => {
     );
     expect(p.totalCheckIns).toBe(3);
     expect(p.currentStreakDays).toBe(7); // Jun 20 -> Jun 27
-    expect(p.alcoholFreeDaysThisMonth).toBe(26); // 27 elapsed - 1 drink day
+    expect(p.daysElapsedThisMonth).toBe(8); // counted from the first log (Jun 20), not from the 1st
+    expect(p.alcoholFreeDaysThisMonth).toBe(7);
   });
 });
 
@@ -230,7 +247,7 @@ describe("buildSavings", () => {
   it("compares against the heaviest previous month", () => {
     const s = buildSavings([rec(1000, at(1)), rec(200, at(2)), rec(100, at(0))], now);
     expect(s.hasBaseline).toBe(true);
-    expect(s.baselineMonth).toBe("Jul");
+    expect(s.baselineMonth?.getMonth()).toBe(6); // July
     expect(s.rupeesSaved).toBeGreaterThan(0);
     expect(s.kcalAvoided).toBeGreaterThan(0);
   });
@@ -361,6 +378,8 @@ describe("buildCravingSummary", () => {
   it("times only episodes that actually passed", () => {
     // A craving that ended in a drink says nothing about how long riding one out takes.
     const s = buildCravingSummary([
+      { intensity: 3, outcome: "passed", secondsElapsed: 90 },
+      { intensity: 3, outcome: "passed", secondsElapsed: 90 },
       { intensity: 3, outcome: "passed", secondsElapsed: 90 },
       { intensity: 5, outcome: "drank", secondsElapsed: 5 }
     ]);

@@ -73,6 +73,8 @@ export type ShareProgress = {
   freeDaysThisMonth: number;
   daysThisMonth: number;
   weeklyGoalMl: number | null;
+  /** Aiming to stop entirely. Optional and only ever true, so links made before it still open (`v` stays 1). */
+  goalQuit?: true;
 };
 export type ShareAudit = { score: number; max: number; date: string; assessments: number };
 export type ShareCravings = { total: number; passed: number; avgIntensity: number };
@@ -195,6 +197,7 @@ export function sanitiseSnapshot(input: unknown): ShareSnapshot | null {
       daysThisMonth: int(progress.daysThisMonth, 0, 31),
       weeklyGoalMl: progress.weeklyGoalMl === null || progress.weeklyGoalMl === undefined ? null : int(progress.weeklyGoalMl, 0, 100_000)
     };
+    if (progress.goalQuit === true) out.progress.goalQuit = true;
   }
 
   const audit = record(raw.audit);
@@ -284,6 +287,7 @@ export type ShareFacts = {
   freeDaysThisMonth: number;
   daysThisMonth: number;
   weeklyGoalMl: number | null;
+  goalQuit?: boolean;
   audit: { score: number; date: Date; assessments: number } | null;
   cravings: { total: number; passed: number; avgIntensity: number } | null;
   patterns: Array<{ labelKey: string; mood?: string; share: number }>;
@@ -319,7 +323,8 @@ export function buildSnapshot(facts: ShareFacts, sections: readonly ShareSection
       longestStreakDays: facts.longestStreakDays,
       freeDaysThisMonth: facts.freeDaysThisMonth,
       daysThisMonth: facts.daysThisMonth,
-      weeklyGoalMl: facts.weeklyGoalMl
+      weeklyGoalMl: facts.weeklyGoalMl,
+      goalQuit: facts.goalQuit
     };
   }
   if (picked.has("audit") && facts.audit) {

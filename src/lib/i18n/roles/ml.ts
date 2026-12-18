@@ -6,6 +6,7 @@ export const rolesMl: Record<string, string> = {
   "nav.supporterPage": "എന്റെ പേജ്",
   "nav.portal": "സ്ഥാപന പോർട്ടൽ",
   "nav.toolkit": "ടൂൾകിറ്റ്",
+  "nav.myDashboard": "എന്റെ ഡാഷ്‌ബോർഡ്",
 
   "roles.memberOnlyTitle": "ഈ പേജ് നിങ്ങളുടെ സ്വന്തം മദ്യപാനം രേഖപ്പെടുത്താനുള്ളതാണ്",
   "roles.memberOnlyCircle":

@@ -9,7 +9,7 @@ export const winsEn: Record<string, string> = {
   "wins.placeholder": "For example: said no at the party",
   "wins.add": "Add",
   "wins.empty": "No wins written yet. The first one can be today.",
-  "wins.count": "{total} wins so far, {week} in the last 7 days",
+  "wins.count": "Wins so far: {total}. In the last 7 days: {week}",
   "wins.remove": "Remove this win",
   "wins.showAll": "Show all",
   "wins.showFewer": "Show fewer",

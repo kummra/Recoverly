@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatDistanceToNow } from "date-fns";
 import { Bot, LifeBuoy, MessageSquarePlus, Send, User, Waves } from "lucide-react";
 import Link from "next/link";
 
@@ -9,7 +8,7 @@ import { CircleChatsNotice } from "@/components/circle-chats-notice";
 import { ListenButton } from "@/components/listen-button";
 import { ProtectedRoute } from "@/components/protected-route";
 import { CrisisHelpline } from "@/components/safety-notice";
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { VoiceInput } from "@/components/voice-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +16,9 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { type AiFailureDisplay, failureFromResponse } from "@/lib/ai-errors";
 import { type ChatMessage, type ChatSession, createChatSession, listChatMessages, listChatSessions } from "@/lib/firestore";
-import { AI_CONTEXT_WINDOW } from "@/lib/schemas";
+import { clipText } from "@/lib/ai-context";
+import { formatTimeAgo } from "@/lib/dates";
+import { AI_CONTEXT_WINDOW, AI_MESSAGE_ABSOLUTE_MAX, AI_USER_MESSAGE_MAX } from "@/lib/schemas";
 
 export default function AIPage() {
   return (
@@ -41,7 +42,7 @@ function TypingIndicator() {
 }
 
 function AIContent() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const { user, getIdToken } = useAuth();
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [chatId, setChatId] = useState<string | null>(null);
@@ -174,7 +175,7 @@ function AIContent() {
           // rejection and control token usage on the AI provider.
           messages: nextMessages
             .slice(-AI_CONTEXT_WINDOW)
-            .map((item) => ({ role: item.role, content: item.content }))
+            .map((item) => ({ role: item.role, content: clipText(item.content, AI_MESSAGE_ABSOLUTE_MAX) }))
         })
       });
 
@@ -259,7 +260,7 @@ function AIContent() {
                 >
                   <p className="line-clamp-1 font-medium">{session.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {formatDistanceToNow(session.updatedAt, { addSuffix: true })}
+                    {formatTimeAgo(session.updatedAt, locale)}
                   </p>
                 </button>
               ))}
@@ -357,6 +358,7 @@ function AIContent() {
             <div className="flex gap-2">
               <Input
                 value={input}
+                maxLength={AI_USER_MESSAGE_MAX}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("ai.inputPlaceholder")}
                 className="flex-1"
@@ -368,13 +370,19 @@ function AIContent() {
                 }}
               />
               <VoiceInput
-                onTranscript={(text) => setInput((prev) => (prev ? `${prev} ${text}` : text))}
+                onTranscript={(text) => setInput((prev) => clipText(prev ? `${prev} ${text}` : text, AI_USER_MESSAGE_MAX))}
               />
               <Button onClick={send} disabled={sending || !input.trim()} size="icon" className="h-10 w-10 shrink-0">
                 <Send className="h-4 w-4" />
                 <span className="sr-only">{t("ai.send")}</span>
               </Button>
             </div>
+            {/* Numbers only, so it needs no translation: typing stops at the limit and this says why. */}
+            {input.length > AI_USER_MESSAGE_MAX - 400 ? (
+              <p className="mt-1 text-right text-xs text-subtle">
+                {input.length} / {AI_USER_MESSAGE_MAX}
+              </p>
+            ) : null}
             {/* Shown unconditionally rather than on first use: someone should
                 know the audio may leave their device before they tap, not after. */}
             <p className="mt-1.5 text-xs text-subtle">{t("voice.notice")}</p>

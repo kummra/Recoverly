@@ -3,6 +3,7 @@ import {
   endOfMonth,
   format,
   parseISO,
+  startOfDay,
   startOfMonth,
   subMonths
 } from "date-fns";
@@ -13,21 +14,48 @@ import { type QuietHours, isQuiet, outsideQuiet } from "@/lib/quiet-hours";
 export type AnalyticsSummary = {
   currentMonthTotal: number;
   previousMonthTotal: number;
+  /** This month so far, per counted day. */
   dailyAverage: number;
-  /** null when last month has nothing logged: there is no percentage of zero. */
+  /** Last month, per counted day. */
+  previousDailyAverage: number;
+  /** Days of this month that count: from the first thing logged, to today. */
+  daysThisMonth: number;
+  /** Whether the two months can honestly be compared yet. */
+  comparison: "ok" | "no-baseline" | "too-early";
+  /** Change in the daily average against last month; null unless `comparison` is "ok". */
   improvementPercent: number | null;
   /** null until there is enough history for a projection to mean anything. */
   projectionSixMonths: number | null;
-  dailyLineData: Array<{ day: string; quantity: number }>;
-  monthlyBarData: Array<{ month: string; total: number }>;
+  /** Every counted day of this month, drink-free ones included. */
+  dailyLineData: Array<{ date: Date; quantity: number }>;
+  monthlyBarData: Array<{ date: Date; total: number }>;
 };
 
 function sumQuantities(records: DrinkRecord[]) {
   return records.reduce((total, record) => total + record.quantity, 0);
 }
 
-export function buildAnalytics(records: DrinkRecord[]): AnalyticsSummary {
-  const now = new Date();
+/**
+ * The first day we know anything about: the earliest drink or craving logged. Days
+ * before it are never counted as alcohol-free and never dilute an average (the
+ * weekly look-back and the shared progress figures use the same rule).
+ */
+export function trackingStart(records: ReadonlyArray<{ createdAt: Date }>, otherDates: readonly Date[] = []): Date | null {
+  const times = [...records.map((item) => item.createdAt.getTime()), ...otherDates.map((date) => date.getTime())];
+  return times.length ? startOfDay(new Date(Math.min(...times))) : null;
+}
+
+/** How many days from `monthStart` to `lastDay` fall on or after the tracking start. */
+function countedDays(monthStart: Date, lastDay: Date, start: Date | null): number {
+  if (!start) return 0;
+  const first = start > monthStart ? start : monthStart;
+  return first > lastDay ? 0 : differenceInCalendarDays(lastDay, first) + 1;
+}
+
+/** Two months are compared only once each has this many counted days. */
+export const MIN_DAYS_TO_COMPARE = 7;
+
+export function buildAnalytics(records: DrinkRecord[], cravingDates: readonly Date[] = [], now: Date = new Date()): AnalyticsSummary {
   const currentStart = startOfMonth(now);
   const currentEnd = endOfMonth(now);
   const previousStart = startOfMonth(subMonths(now, 1));
@@ -39,8 +67,11 @@ export function buildAnalytics(records: DrinkRecord[]): AnalyticsSummary {
   const currentMonthTotal = sumQuantities(currentMonthRecords);
   const previousMonthTotal = sumQuantities(previousMonthRecords);
 
-  const daysElapsed = Math.max(differenceInCalendarDays(now, currentStart) + 1, 1);
-  const dailyAverage = currentMonthTotal / daysElapsed;
+  const start = trackingStart(records, cravingDates);
+  const daysThisMonth = countedDays(currentStart, now, start);
+  const dailyAverage = daysThisMonth ? currentMonthTotal / daysThisMonth : 0;
+  const previousDays = countedDays(previousStart, previousEnd, start);
+  const previousDailyAverage = previousDays ? previousMonthTotal / previousDays : 0;
   // From the last 30 days, not the month so far (one drink on the 1st would be
   // multiplied by 180), and only with two weeks of history and three logs.
   const historyDays = records.length
@@ -50,33 +81,38 @@ export function buildAnalytics(records: DrinkRecord[]): AnalyticsSummary {
   const projectionSixMonths =
     historyDays >= 14 && recent.length >= 3 ? Math.round((sumQuantities(recent) / Math.min(historyDays, 30)) * 30 * 6) : null;
 
+  // Per day, not totals: a few days of this month against the whole of last month
+  // would say "down 90%" on the 3rd of every month.
+  const comparison: AnalyticsSummary["comparison"] =
+    previousMonthTotal === 0 ? "no-baseline" : daysThisMonth < MIN_DAYS_TO_COMPARE || previousDays < MIN_DAYS_TO_COMPARE ? "too-early" : "ok";
   const improvementPercent =
-    previousMonthTotal > 0
-      ? Number((((previousMonthTotal - currentMonthTotal) / previousMonthTotal) * 100).toFixed(1))
-      : null;
+    comparison === "ok" ? Number((((previousDailyAverage - dailyAverage) / previousDailyAverage) * 100).toFixed(1)) : null;
 
   const dayMap = new Map<string, number>();
   for (const record of currentMonthRecords) {
-    const key = format(record.createdAt, "MMM dd");
+    const key = format(record.createdAt, "yyyy-MM-dd");
     dayMap.set(key, (dayMap.get(key) ?? 0) + record.quantity);
   }
-  const dailyLineData = Array.from(dayMap.entries()).map(([day, quantity]) => ({ day, quantity }));
+  const dailyLineData = Array.from({ length: daysThisMonth }).map((_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (daysThisMonth - 1 - index));
+    return { date, quantity: dayMap.get(format(date, "yyyy-MM-dd")) ?? 0 };
+  });
 
   const monthlyBarData = Array.from({ length: 6 }).map((_, index) => {
     const monthDate = subMonths(now, 5 - index);
     const start = startOfMonth(monthDate);
     const end = endOfMonth(monthDate);
     const total = sumQuantities(records.filter((record) => record.createdAt >= start && record.createdAt <= end));
-    return {
-      month: format(monthDate, "MMM"),
-      total
-    };
+    return { date: start, total };
   });
 
   return {
     currentMonthTotal,
     previousMonthTotal,
     dailyAverage: Number(dailyAverage.toFixed(1)),
+    previousDailyAverage,
+    daysThisMonth,
+    comparison,
     improvementPercent,
     projectionSixMonths,
     dailyLineData,
@@ -99,9 +135,9 @@ export type ProgressSummary = {
   currentStreakDays: number;
   /** Best alcohol-free run, ever — a personal best that can only go up. */
   longestStreakDays: number;
-  /** Alcohol-free calendar days so far this month. */
+  /** Alcohol-free days among this month's counted days. */
   alcoholFreeDaysThisMonth: number;
-  /** Calendar days elapsed this month (the denominator for "X of Y"). */
+  /** Days counted this month, from the first thing logged (the denominator for "X of Y"). */
   daysElapsedThisMonth: number;
   /** Total logs — reframed as "mindful check-ins", never failures. */
   totalCheckIns: number;
@@ -114,10 +150,10 @@ export type ProgressSummary = {
  * "drink day" is any day with at least one logged drink. Pure + deterministic;
  * pass `now` in tests.
  */
-export function buildProgress(records: DrinkRecord[], now: Date = new Date()): ProgressSummary {
+export function buildProgress(records: DrinkRecord[], now: Date = new Date(), cravingDates: readonly Date[] = []): ProgressSummary {
   const totalCheckIns = records.length;
   const startMonth = startOfMonth(now);
-  const daysElapsedThisMonth = differenceInCalendarDays(now, startMonth) + 1;
+  const daysElapsedThisMonth = countedDays(startMonth, now, trackingStart(records, cravingDates));
 
   if (records.length === 0) {
     return {
@@ -170,11 +206,11 @@ const DRINK_FACTS: Record<string, { rupeesPerMl: number; kcalPerMl: number }> = 
 };
 
 export type SavingsSummary = {
-  /** Rupees not spent this month versus the busiest earlier month. */
+  /** Rupees not spent so far this month, against the daily average of the busiest earlier month. */
   rupeesSaved: number;
   kcalAvoided: number;
-  /** The month we're comparing against, e.g. "Jun". */
-  baselineMonth: string | null;
+  /** The month we're comparing against (its first day). */
+  baselineMonth: Date | null;
   /** False when there's no earlier month to compare with yet. */
   hasBaseline: boolean;
 };
@@ -192,23 +228,27 @@ function costOf(records: DrinkRecord[]) {
 }
 
 /**
- * Compare this month against the user's heaviest previous month. Framing it
- * against their own worst month (not an arbitrary target) keeps it truthful and
- * personal — and it can only ever show a gain, never a scolding deficit.
+ * Compare this month against the user's heaviest previous month, day for day: so
+ * many days at that month's daily average, less what was logged. Framing it
+ * against their own worst month (not an arbitrary target) keeps it personal, and
+ * it can only ever show a gain, never a scolding deficit. Nothing is shown until
+ * this month has a week to compare.
  */
-export function buildSavings(records: DrinkRecord[], now: Date = new Date()): SavingsSummary {
+export function buildSavings(records: DrinkRecord[], now: Date = new Date(), cravingDates: readonly Date[] = []): SavingsSummary {
   const currentStart = startOfMonth(now);
   const current = costOf(records.filter((r) => r.createdAt >= currentStart));
+  const started = trackingStart(records, cravingDates);
+  const days = countedDays(currentStart, now, started);
 
-  let best: { month: string; rupees: number; kcal: number } | null = null;
-  for (let i = 1; i <= 6; i++) {
-    const d = subMonths(now, i);
-    const start = startOfMonth(d);
-    const end = endOfMonth(d);
+  let best: { month: Date; rupees: number; kcal: number } | null = null;
+  for (let i = 1; i <= 6 && days >= MIN_DAYS_TO_COMPARE; i++) {
+    const start = startOfMonth(subMonths(now, i));
+    const end = endOfMonth(start);
+    const monthDays = countedDays(start, end, started);
+    if (monthDays < MIN_DAYS_TO_COMPARE) continue;
     const c = costOf(records.filter((r) => r.createdAt >= start && r.createdAt <= end));
-    if (c.rupees > 0 && (!best || c.rupees > best.rupees)) {
-      best = { month: format(d, "MMM"), rupees: c.rupees, kcal: c.kcal };
-    }
+    const perDay = { month: start, rupees: c.rupees / monthDays, kcal: c.kcal / monthDays };
+    if (perDay.rupees > 0 && (!best || perDay.rupees > best.rupees)) best = perDay;
   }
 
   if (!best) {
@@ -216,8 +256,8 @@ export function buildSavings(records: DrinkRecord[], now: Date = new Date()): Sa
   }
 
   return {
-    rupeesSaved: Math.max(0, Math.round(best.rupees - current.rupees)),
-    kcalAvoided: Math.max(0, Math.round(best.kcal - current.kcal)),
+    rupeesSaved: Math.max(0, Math.round(best.rupees * days - current.rupees)),
+    kcalAvoided: Math.max(0, Math.round(best.kcal * days - current.kcal)),
     baselineMonth: best.month,
     hasBaseline: true
   };
@@ -416,8 +456,8 @@ export function suggestInsight(summary: AnalyticsSummary): {
   params?: Record<string, string | number>;
 } {
   if (summary.currentMonthTotal === 0) return { key: "insight.none" };
-  if (summary.improvementPercent === null)
-    return { key: "insight.noBaseline", params: { ml: summary.currentMonthTotal } };
+  if (summary.comparison === "no-baseline") return { key: "insight.noBaseline", params: { ml: summary.currentMonthTotal } };
+  if (summary.improvementPercent === null) return { key: "insight.tooEarly" };
   if (summary.improvementPercent > 0)
     return { key: "insight.down", params: { percent: summary.improvementPercent } };
   if (summary.improvementPercent < 0) return { key: "insight.up" };
@@ -499,12 +539,13 @@ export function buildCravingSummary(
 
   const passed = events.filter((e) => e.outcome === "passed").length;
 
-  // Only episodes that actually passed tell us how long riding one out takes.
+  // Only episodes that actually passed tell us how long riding one out takes, and
+  // "typically" needs a few of them: one nine-second tap is not a pattern.
   const durations = events
     .filter((e) => e.outcome === "passed" && typeof e.secondsElapsed === "number")
     .map((e) => e.secondsElapsed as number)
     .sort((a, b) => a - b);
-  const medianSeconds = durations.length
+  const medianSeconds = durations.length >= 3
     ? durations.length % 2
       ? durations[(durations.length - 1) / 2]
       : Math.round((durations[durations.length / 2 - 1] + durations[durations.length / 2]) / 2)

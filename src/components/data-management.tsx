@@ -10,13 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { deleteAllChatSessions, getDrinkRecords } from "@/lib/firestore";
+import { localFileDate, recordsCsv } from "@/lib/records-csv";
 
 type Status = { type: "success" | "error"; text: string };
-
-/** RFC-4180 escaping: wrap in quotes and double any embedded quote. */
-function csvCell(value: string): string {
-  return `"${value.replace(/"/g, '""')}"`;
-}
 
 /**
  * Export and bulk-delete controls. This is the lighter-weight counterpart to
@@ -40,22 +36,14 @@ export function DataManagement() {
         setStatus({ type: "error", text: t("account.noRecordsToExport") });
         return;
       }
-      const header = "Date,Type,Details,Quantity (ml),Mood\n";
-      const rows = records.map((r) =>
-        [
-          csvCell(r.createdAt.toISOString()),
-          csvCell(r.type),
-          csvCell(r.otherType ?? ""),
-          r.quantity,
-          csvCell(r.mood ?? "")
-        ].join(",")
-      );
-      const blob = new Blob([header + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const blob = new Blob([recordsCsv(records)], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `recoverly-records-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `recoverly-records-${localFileDate()}.csv`;
+      document.body.appendChild(a);
       a.click();
+      a.remove();
       URL.revokeObjectURL(url);
       setStatus({ type: "success", text: `Exported ${records.length} record${records.length === 1 ? "" : "s"}.` });
     } catch {

@@ -59,9 +59,18 @@ export const cravingEventSchema = z.object({
   createdAt: z.date().optional()
 });
 
+/** The most a person can type in one coach message. The box stops there and shows a count near the end. */
+export const AI_USER_MESSAGE_MAX = 4000;
+/**
+ * The most any one message in a request may be. Deliberately far above what the app produces: the history
+ * includes the coach's own replies, and when this was 2000 a long reply made every later message in that
+ * chat fail. What is actually sent to the model is clipped and trimmed separately (lib/ai-context.ts).
+ */
+export const AI_MESSAGE_ABSOLUTE_MAX = 20_000;
+
 export const aiMessageSchema = z.object({
   role: z.enum(MESSAGE_ROLES),
-  content: z.string().trim().min(1).max(2000)
+  content: z.string().trim().min(1).max(AI_MESSAGE_ABSOLUTE_MAX)
 });
 
 /** Maximum messages sent per API request (sliding context window). */

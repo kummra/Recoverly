@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { type AccountType, HOME_FOR, loadAccountType, saveAccountType } from "@/lib/account-type";
+import { type AccountType, HOME_FOR, saveAccountType } from "@/lib/account-type";
 import { MIN_NEW_PASSWORD_LENGTH, authErrorKey } from "@/lib/auth-errors";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { safeNextPath } from "@/lib/safe-next";
@@ -88,14 +88,12 @@ export function LoginContent() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") === "signup") setMode("signUp");
-    // A link may say who it is for (`?as=family`); otherwise this browser's last choice, if any.
+    // A link may say who it is for (`?as=family`). Otherwise it starts on "me", never on what an
+    // earlier visitor to this browser chose: on a shared phone, the next person to sign in would
+    // be sent to the wrong pages. A supporter or an organisation who signs in as "me" still
+    // opens on their own page, because with no choice kept the account decides (`lib/account-kind.ts`).
     const asked = params.get("as");
     if (isWho(asked)) setWho(asked);
-    else {
-      const saved = loadAccountType();
-      if (saved === "circle") setWho("family");
-      else if (saved === "organisation") setWho("organisation");
-    }
   }, []);
 
   // One place decides when to leave this page: as soon as there is a user,

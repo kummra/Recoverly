@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, BellOff, Check } from "lucide-react";
+import { Bell, BellOff, CalendarPlus, Check } from "lucide-react";
 
 import { useT } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
+import { buildDailyReminderIcs, downloadIcs } from "@/lib/ics";
 import {
   type NotificationSupport,
   getNotificationSupport,
   requestNotificationPermission,
   scheduleDailyReminder
 } from "@/lib/notifications";
+import { outsideQuiet, readQuietHours } from "@/lib/quiet-hours";
 
 /**
  * Opt-in for OS-level check-in reminders. Shown next to the reminder time so
@@ -25,7 +27,7 @@ export function NotificationOptIn({ reminderTime }: { reminderTime?: string }) {
   const enable = async () => {
     const next = await requestNotificationPermission();
     setState(next);
-    if (next === "granted" && reminderTime) await scheduleDailyReminder(reminderTime);
+    if (next === "granted" && reminderTime) await scheduleDailyReminder(reminderTime, { title: t("nudge.title"), body: t("nudge.body") });
   };
 
   if (state === "unsupported") return null;
@@ -58,6 +60,31 @@ export function NotificationOptIn({ reminderTime }: { reminderTime?: string }) {
       <p className="text-xs text-subtle">
         {t("notify.enableHint")}
       </p>
+    </div>
+  );
+}
+
+/**
+ * A daily alarm for the person's own calendar app, at their reminder time. A web page cannot wake a closed
+ * browser, but a calendar can, so this is the reminder to rely on. The file is made here from the time they
+ * chose (moved out of their quiet hours, like the notification) and saved to the device; nothing is sent.
+ */
+export function ReminderCalendar({ reminderTime }: { reminderTime?: string }) {
+  const t = useT();
+  if (!reminderTime) return null;
+
+  const save = () => {
+    const ics = buildDailyReminderIcs({ time: outsideQuiet(reminderTime, readQuietHours()), title: t("nudge.title") });
+    if (ics) downloadIcs(ics, "daily-check-in.ics");
+  };
+
+  return (
+    <div className="space-y-1.5">
+      <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={save}>
+        <CalendarPlus className="h-3.5 w-3.5" />
+        {t("notify.calendar")}
+      </Button>
+      <p className="text-xs text-subtle">{t("notify.calendarHint")}</p>
     </div>
   );
 }

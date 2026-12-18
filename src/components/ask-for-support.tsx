@@ -1,20 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { format } from "date-fns";
 import { HandHeart } from "lucide-react";
 
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
+import { datesFor } from "@/lib/dates";
 import { ASKS, ASK_HOURS, type Ask } from "@/lib/circle";
 import { askSupporters, clearSupportAsk, listMySupporters } from "@/lib/circle-client";
 import { HELPLINES } from "@/lib/safety";
 
 export const ASK_KEYS: Record<Ask, string> = { call: "ask.call", company: "ask.company", checkIn: "ask.checkIn" };
 
-const time = (ms: number) => format(new Date(ms), "h:mm a");
 
 type State = { status: "loading" } | { status: "none" } | { status: "ready"; count: number; ask: { key: Ask; at: number } | null };
 
@@ -25,7 +24,8 @@ type State = { status: "loading" } | { status: "none" } | { status: "ready"; cou
  * because a person in danger must never wait on someone opening an app.
  */
 export function AskForSupport({ compact }: { compact?: boolean }) {
-  const t = useT();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   const { user, getIdToken } = useAuth();
   const [state, setState] = useState<State>({ status: "loading" });
   const [busy, setBusy] = useState(false);
@@ -76,7 +76,7 @@ export function AskForSupport({ compact }: { compact?: boolean }) {
     <div className="space-y-3">
       {state.ask ? (
         <div className="space-y-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3" role="status">
-          <p className="text-sm font-medium text-body">{t("ask.sent", { count: state.count, time: time(state.ask.at) })}</p>
+          <p className="text-sm font-medium text-body">{t("ask.sent", { count: state.count, time: dates.clock(state.ask.at) })}</p>
           <p className="text-sm text-body">&ldquo;{t(ASK_KEYS[state.ask.key])}&rdquo;</p>
           <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void takeBack()}>
             {t("ask.takeBack")}

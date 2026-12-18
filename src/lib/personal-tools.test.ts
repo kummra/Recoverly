@@ -15,12 +15,15 @@ describe("milestoneFor", () => {
   });
 });
 
+/** Ten days into a month, with `expected` ml due at last month's daily average. */
+const soFar = (expected: number, logged: number) => ({ comparison: "ok" as const, previousDailyAverage: expected / 10, daysThisMonth: 10, currentMonthTotal: logged });
+
 describe("estimateSaving", () => {
   it("is shown only when less was logged than last month and a price was given", () => {
-    expect(estimateSaving(2000, 500, 80)).toEqual({ lessMl: 1500, amount: 1200 });
-    expect(estimateSaving(500, 500, 80)).toBeNull();
-    expect(estimateSaving(500, 900, 80)).toBeNull();
-    expect(estimateSaving(2000, 500, 0)).toBeNull();
+    expect(estimateSaving(soFar(2000, 500), 80)).toEqual({ lessMl: 1500, amount: 1200 });
+    expect(estimateSaving(soFar(500, 500), 80)).toBeNull();
+    expect(estimateSaving(soFar(500, 900), 80)).toBeNull();
+    expect(estimateSaving(soFar(2000, 500), 0)).toBeNull();
   });
   it("reads a price defensively", () => {
     expect(parsePrice("  75.5 ")).toBe(75.5);

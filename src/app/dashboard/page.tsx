@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Clock, Droplets, Flame, Heart, Sparkles, Target } from "lucide-react";
-import { format } from "date-fns";
 
 import { CircleAutoUpdate } from "@/components/circle-auto-update";
 import { AskForSupport } from "@/components/ask-for-support";
@@ -16,7 +15,7 @@ import { HardMomentNote, WinsCard } from "@/components/wins";
 import { ChallengeCard, GroundingCard } from "@/components/challenge";
 import { BalanceCard, PlayItForwardCard } from "@/components/balance";
 import { LookingAhead } from "@/components/looking-ahead";
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { LogDrinkModal } from "@/components/log-drink-modal";
 import { Onboarding } from "@/components/onboarding";
 import { ProgrammeCard, ProgrammePrompt } from "@/components/programme-card";
@@ -28,6 +27,8 @@ import { WeeklyReviewCard } from "@/components/weekly-review-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { type SlipMoment, buildAnalytics, buildProgress, buildSlipMoment } from "@/lib/analytics";
+import { formatDayTime, formatMonthLong } from "@/lib/dates";
+import { drinkName, firstLetter } from "@/lib/drink-names";
 import { type CravingEvent, type DrinkRecord, getCravingEvents, getDrinkRecords, getUserProfile } from "@/lib/firestore";
 import { buildWeeklyReview } from "@/lib/weekly-review";
 
@@ -40,7 +41,7 @@ export default function DashboardPage() {
 }
 
 function DashboardContent() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const { user } = useAuth();
   const [records, setRecords] = useState<DrinkRecord[]>([]);
   const [cravings, setCravings] = useState<CravingEvent[]>([]);
@@ -58,7 +59,8 @@ function DashboardContent() {
   // can never desync across a month boundary. Recomputes whenever records change.
   const { monthName, monthRecords, monthlyTotal } = useMemo(() => {
     const now = new Date();
-    const name = now.toLocaleDateString(undefined, { month: "long" });
+    // The app's language, not the browser's: a Hindi page should not say "December".
+    const name = formatMonthLong(now, locale);
     const filtered = records.filter(
       (r) => r.createdAt.getMonth() === now.getMonth() && r.createdAt.getFullYear() === now.getFullYear()
     );
@@ -67,7 +69,7 @@ function DashboardContent() {
       monthRecords: filtered,
       monthlyTotal: filtered.reduce((s, r) => s + r.quantity, 0)
     };
-  }, [records]);
+  }, [records, locale]);
 
   // Calculate this week's total (Mon-Sun)
   const weeklyTotal = useMemo(() => {
@@ -81,8 +83,9 @@ function DashboardContent() {
 
   const weeklyProgress = weeklyGoal > 0 ? Math.min((weeklyTotal / weeklyGoal) * 100, 100) : 0;
   const recentRecords = useMemo(() => [...records].reverse().slice(0, 5), [records]);
-  const progress = useMemo(() => buildProgress(records), [records]);
-  const analytics = useMemo(() => buildAnalytics(records), [records]);
+  const cravingDates = useMemo(() => cravings.map((item) => item.createdAt), [cravings]);
+  const progress = useMemo(() => buildProgress(records, new Date(), cravingDates), [records, cravingDates]);
+  const analytics = useMemo(() => buildAnalytics(records, cravingDates), [records, cravingDates]);
   const weeklyReview = useMemo(() => buildWeeklyReview(records, cravings), [records, cravings]);
 
   // Runs when a drink has just been saved. `records` has not been re-read yet,
@@ -284,30 +287,6 @@ function DashboardContent() {
 
       {weeklyReview && !loadFailed && <WeeklyReviewCard review={weeklyReview} />}
 
-      {user && <MorningCheckIn userId={user.uid} records={records} />}
-      {user && <ChallengeCard userId={user.uid} records={records} />}
-      {user && goalType !== "quit" && <DrinkFreeDaysCard userId={user.uid} records={records} />}
-      {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
-      <HaltCheck />
-      <GroundingCard />
-      <PlayItForwardCard />
-      {user && <HardMomentNote userId={user.uid} />}
-      {user && <SayingNoCard userId={user.uid} />}
-      <SwapsCard />
-      {user && <WinsCard userId={user.uid} />}
-      {user && <BalanceCard userId={user.uid} />}
-
-      {user && <RiskDatesCard userId={user.uid} />}
-      {user && <PocketCardLink />}
-      {user && progress.hasHistory && <SavingsCard userId={user.uid} monthMl={analytics.currentMonthTotal} previousMonthMl={analytics.previousMonthTotal} />}
-
-      {/* The organisation's name and support contacts, for someone who joined its programme. */}
-      {user && <ProgrammeCard userId={user.uid} />}
-
-      <MedicalDisclaimer />
-
-      <SlipMomentDialog moment={slip} onClose={() => setSlip(null)} />
-
       {/* Stats grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="border-sky-500/20 bg-sky-50 dark:bg-sky-950/10">
@@ -379,7 +358,7 @@ function DashboardContent() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{monthRecords.length} <span className="text-sm font-normal text-muted-foreground">{t("dashboard.checkIns")}</span></p>
+            <p className="text-2xl font-bold">{monthRecords.length} <span className="text-sm font-normal text-muted-foreground">{t(monthRecords.length === 1 ? "dashboard.checkIn" : "dashboard.checkIns")}</span></p>
           </CardContent>
         </Card>
       </div>
@@ -401,17 +380,17 @@ function DashboardContent() {
                   className="flex items-center justify-between rounded-xl border border-border bg-surface-muted px-3 py-2.5 text-sm"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface text-xs font-medium capitalize text-body">
-                      {record.type.slice(0, 2)}
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface text-xs font-medium text-body">
+                      {firstLetter(drinkName(record.type, record.otherType, t))}
                     </div>
                     <div>
-                      <span className="font-medium capitalize">{record.otherType || record.type}</span>
+                      <span className="font-medium capitalize">{drinkName(record.type, record.otherType, t)}</span>
                       {record.mood && <span className="ml-2 text-xs text-subtle">{record.mood}</span>}
                     </div>
                   </div>
                   <div className="text-right">
                     <span className="font-semibold">{record.quantity} ml</span>
-                    <p className="text-xs text-subtle">{format(record.createdAt, "MMM d, h:mm a")}</p>
+                    <p className="text-xs text-subtle">{formatDayTime(record.createdAt, locale)}</p>
                   </div>
                 </div>
               ))}
@@ -419,6 +398,37 @@ function DashboardContent() {
           )}
         </CardContent>
       </Card>
+
+      {/* The tools. They sit below the figures and the recent log, which are what someone opens the page for. */}
+      <section aria-labelledby="dashboard-tools-title" className="space-y-6">
+        <div>
+          <h3 id="dashboard-tools-title" className="text-lg font-semibold">{t("dashboard.toolsTitle")}</h3>
+          <p className="text-sm text-muted-foreground">{t("dashboard.toolsBody")}</p>
+        </div>
+        {user && <MorningCheckIn userId={user.uid} records={records} />}
+        {user && <ChallengeCard userId={user.uid} records={records} />}
+        {user && goalType !== "quit" && <DrinkFreeDaysCard userId={user.uid} records={records} />}
+        {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
+        <HaltCheck />
+        <GroundingCard />
+        <PlayItForwardCard />
+        {user && <HardMomentNote userId={user.uid} />}
+        {user && <SayingNoCard userId={user.uid} />}
+        <SwapsCard />
+        {user && <WinsCard userId={user.uid} />}
+        {user && <BalanceCard userId={user.uid} />}
+
+        {user && <RiskDatesCard userId={user.uid} />}
+        {user && <PocketCardLink />}
+        {user && progress.hasHistory && <SavingsCard userId={user.uid} month={analytics} />}
+      </section>
+
+      {/* The organisation's name and support contacts, for someone who joined its programme. */}
+      {user && <ProgrammeCard userId={user.uid} />}
+
+      <MedicalDisclaimer />
+
+      <SlipMomentDialog moment={slip} onClose={() => setSlip(null)} />
     </div>
   );
 }

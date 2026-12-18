@@ -103,4 +103,21 @@ describe("circleAlerts and dailyTotals", () => {
     expect(totals.reduce((sum, d) => sum + d.ml, 0)).toBe(400);
     expect(totals[6].ml).toBe(0);
   });
+
+  it("leaves out the days before the person started, so they are not counted as days with nothing logged", () => {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const day = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const records = [{ at: daysAgo(1).toISOString(), ml: 330, type: "beer" as const }];
+    // Started two days ago: today, yesterday and the day before, not thirty.
+    const totals = dailyTotals(records, 30, now, day(daysAgo(2)));
+    expect(totals).toHaveLength(3);
+    expect(totals[0].day).toBe(day(daysAgo(2)));
+    expect(totals.filter((d) => d.ml === 0)).toHaveLength(2);
+    // Started today: one day, with nothing logged on it.
+    expect(dailyTotals([], 30, now, day(now))).toEqual([{ day: day(now), ml: 0 }]);
+    // Started long before the window: the whole window counts.
+    expect(dailyTotals(records, 30, now, "2020-01-01")).toHaveLength(30);
+    // Not told when they started: every day is kept, as before.
+    expect(dailyTotals(records, 30, now)).toHaveLength(30);
+  });
 });

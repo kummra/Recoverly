@@ -72,7 +72,7 @@ export const en: Dictionary = {
   "save.title": "Money not spent (an estimate)",
   "save.price": "What do you usually pay for 100 ml of what you drink? (₹)",
   "save.result":
-    "So far this month you have logged {ml} ml less than in all of last month: about ₹{amount} not spent. This is a rough estimate from your own logs, kept on this device.",
+    "Compared with your daily average last month, you have logged {ml} ml less so far this month: about ₹{amount} not spent. This is a rough estimate from your own logs, kept on this device.",
   "risk.title": "Dates I want to be ready for",
   "risk.intro":
     "Add a wedding, a festival or pay day. A few days before, Recoverly shows your own plan. Saved on this device only.",
@@ -90,7 +90,10 @@ export const en: Dictionary = {
   "dashboard.weeklyVsGoal": "Weekly vs goal",
   "dashboard.noGoal": "no goal",
   "dashboard.thisMonth": "This month",
+  "dashboard.toolsTitle": "Your tools",
+  "dashboard.toolsBody": "Small tools for any day, and for a hard one. Use what helps and skip what does not.",
   "dashboard.checkIns": "check-ins",
+  "dashboard.checkIn": "check-in",
   "dashboard.recentActivity": "Recent activity",
   "dashboard.recentActivityBody": "Your last check-ins at a glance.",
   "dashboard.noRecords": "No records yet. Your first log will appear here.",
@@ -209,7 +212,7 @@ export const en: Dictionary = {
   "cravings.empty": "When you use the SOS button, what happens will show up here.",
   "week.title": "Your last 7 days",
   "week.freeDays": "{n} of {total} days alcohol-free",
-  "week.checkIns": "{n} check-ins logged",
+  "week.checkIns": "Check-ins logged: {n}",
   "week.msgAll": "A whole week alcohol-free. That took real effort.",
   "week.msgSome": "Every alcohol-free day is a day you chose awareness.",
   "week.msgNone":
@@ -337,7 +340,7 @@ export const en: Dictionary = {
   // Generated insight copy (keys come from src/lib/analytics.ts)
   "insight.none":
     "You have no logged drinks this month. Keep reinforcing the routines helping you stay steady.",
-  "insight.down": "Your monthly intake is down by {percent}%. Consistent effort is clearly working.",
+  "insight.down": "On average you are logging {percent}% less per day than last month. Consistent effort is clearly working.",
   "insight.up":
     "Your current trend is higher than last month. A small pause and support check-in can help reset momentum.",
   "insight.stable":
@@ -537,6 +540,7 @@ export const en: Dictionary = {
   "support.emergencyDetail": "If you or someone else is in immediate danger",
   "support.deaddictionName": "National de-addiction helpline",
   "support.deaddictionDetail": "Government of India. Toll-free counselling and referral, for the person who drinks and for the family.",
+  "insight.tooEarly": "There are not enough days yet for a fair comparison with last month.",
   "insight.noBaseline": "You have logged {ml} ml this month and nothing last month, so there is no percentage to compare yet. Noticing it is a useful first step.",
   "support.outsideIndia": "Outside India",
   "support.outsideIndiaBefore": "You can find a free, confidential helpline in your country at",
@@ -677,7 +681,7 @@ export const en: Dictionary = {
     "Self-administered WHO AUDIT screening questionnaire. Screening only — not a diagnosis.",
   "report.cravingsHeading": "Cravings",
   "report.cravingsLine":
-    "{total} craving episodes logged. {passed} passed without drinking. Average self-rated intensity {avg} of 5.",
+    "Craving episodes logged: {total}. Passed without drinking: {passed}. Average self-rated intensity {avg} of 5.",
   "report.patternsHeading": "Self-reported patterns",
   "report.clusterLine": "Drinking clusters around {pattern} ({percent}% of logs)",
   "report.motivationHeading": "Stated motivation",
@@ -694,7 +698,7 @@ export const en: Dictionary = {
   "report.supporterIntro":
     "A short update you can edit, copy and send yourself. Nothing is sent by Recoverly.",
   "report.supporterTemplate":
-    "Hi, a quick update from me. This month I have logged {month} ml, compared with {previous} ml last month. I have had {free} alcohol-free days out of {days} so far, and my current alcohol-free streak is {streak}. Thank you for being there.",
+    "Hi, a quick update from me. So far this month I have logged {month} ml; the whole of last month was {previous} ml. I have had {free} alcohol-free days out of {days}, and my current alcohol-free streak is {streak}. Thank you for being there.",
   "report.supporterCopy": "Copy message",
   "report.supporterCopied": "Copied",
   "report.plansHeading": "My plans for hard moments (written by me)",
@@ -784,6 +788,9 @@ export const en: Dictionary = {
   "settings.languageDesc": "Choose the language for the app. Your choice is remembered on this device.",
 
   // Reminder notifications
+  "notify.calendar": "Add a daily alarm to my calendar",
+  "notify.calendarHint":
+    "Saves a calendar file with a daily alarm at your reminder time. Your calendar app does the reminding, so it works even when your browser is closed. The file is made on this device and nothing is sent.",
   "notify.on": "Reminders are on.",
   "notify.onWithTime": "You'll get a notification at your chosen time.",
   "notify.onNoTime": "Set a time above to start getting them.",

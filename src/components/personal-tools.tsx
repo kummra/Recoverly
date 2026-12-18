@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { format, parseISO } from "date-fns";
+import { parseISO } from "date-fns";
 import { CalendarClock, PiggyBank, Trophy } from "lucide-react";
 
-import { useT } from "@/components/i18n-provider";
+import { useI18n, useT } from "@/components/i18n-provider";
 import { PlanList } from "@/components/plan-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +13,8 @@ import { Label } from "@/components/ui/label";
 import { usePlans } from "@/hooks/use-plans";
 import { milestoneFor } from "@/lib/milestones";
 import { type RiskDate, addRiskDate, loadRiskDates, saveRiskDates, upcomingRiskDates } from "@/lib/risk-dates";
-import { estimateSaving, loadPrice, parsePrice, savePrice } from "@/lib/savings";
+import { formatDate, formatDayMonth } from "@/lib/dates";
+import { type MonthSoFar, estimateSaving, loadPrice, parsePrice, savePrice } from "@/lib/savings";
 
 /** A quiet line for a run of alcohol-free days. Shown only when a milestone has been reached; never counts down or warns. */
 export function MilestoneNote({ streakDays }: { streakDays: number }) {
@@ -29,14 +30,14 @@ export function MilestoneNote({ streakDays }: { streakDays: number }) {
 }
 
 /** What the person may have saved, from their own logs and a price they type, kept on this device only. */
-export function SavingsCard({ userId, monthMl, previousMonthMl }: { userId: string; monthMl: number; previousMonthMl: number }) {
+export function SavingsCard({ userId, month }: { userId: string; month: MonthSoFar }) {
   const t = useT();
   const [price, setPrice] = useState("");
   useEffect(() => {
     const saved = loadPrice(userId);
     setPrice(saved > 0 ? String(saved) : "");
   }, [userId]);
-  const saving = estimateSaving(previousMonthMl, monthMl, parsePrice(price));
+  const saving = estimateSaving(month, parsePrice(price));
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -70,7 +71,7 @@ const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? c
 
 /** Dates the person wants to be ready for. A few days before one, their own plan is shown. Device only. */
 export function RiskDatesCard({ userId }: { userId: string }) {
-  const t = useT();
+  const { t, locale } = useI18n();
   const [plans] = usePlans(userId);
   const [dates, setDates] = useState<RiskDate[]>([]);
   const [label, setLabel] = useState("");
@@ -96,7 +97,7 @@ export function RiskDatesCard({ userId }: { userId: string }) {
           <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3" role="status">
             {soon.map((item) => (
               <p key={item.id} className="text-sm font-medium text-body">
-                {t("risk.soon", { label: item.label, date: format(parseISO(item.date), "d MMM") })}
+                {t("risk.soon", { label: item.label, date: formatDayMonth(parseISO(item.date), locale) })}
               </p>
             ))}
             <PlanList plans={plans} />
@@ -107,7 +108,7 @@ export function RiskDatesCard({ userId }: { userId: string }) {
             {dates.map((item) => (
               <li key={item.id} className="flex items-center justify-between gap-2">
                 <span>
-                  {item.label} <span className="text-subtle">· {format(parseISO(item.date), "d MMM yyyy")}</span>
+                  {item.label} <span className="text-subtle">· {formatDate(parseISO(item.date), locale)}</span>
                 </span>
                 <Button type="button" variant="outline" size="sm" onClick={() => commit(dates.filter((d) => d.id !== item.id))}>
                   {t("risk.remove")}
