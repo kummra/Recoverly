@@ -89,3 +89,27 @@ describe("the alcohol-free challenge and grounding exercise", () => {
     for (const text of ["5-4-3-2-1 grounding", "about two minutes", "Start"]) expect(html).toContain(text);
   });
 });
+
+import { BalanceCard, PlayItForwardCard } from "@/components/balance";
+
+describe("pros and cons and play it forward", () => {
+  it("shows the four pros and cons lists, kept on this device", () => {
+    const html = renderToStaticMarkup(<BalanceCard userId="u1" />);
+    for (const text of [
+      "Pros and cons",
+      "Good things about drinking",
+      "Not-so-good things about drinking",
+      "Good things about changing",
+      "Hard things about changing",
+      "Kept on this device only and not shared with anyone."
+    ]) {
+      expect(html).toContain(text);
+    }
+  });
+
+  it("starts play it forward with a button and says nothing is saved", () => {
+    const html = renderToStaticMarkup(<PlayItForwardCard />);
+    for (const text of ["Play it forward", "Start", "Nothing you type here is saved."]) expect(html).toContain(text);
+    expect(html).not.toContain("The first drink");
+  });
+});
