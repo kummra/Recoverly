@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Bot, Heart, LifeBuoy, LifeBuoy as Ring, Waves, X, MessageCircle, Phone } from "lucide-react";
+import { Bot, Heart, LifeBuoy, LifeBuoy as Ring, Waves, MessageCircle, Phone } from "lucide-react";
 
 import { useT } from "@/components/i18n-provider";
 import { AskForSupport } from "@/components/ask-for-support";
@@ -75,6 +75,23 @@ function OpenFromLink({ onOpen }: { onOpen: () => void }) {
   }, [wanted]);
 
   return null;
+}
+
+/** Tele-MANAS and the emergency number, one tap each. Shown before and during the craving timer. */
+function CrisisLine() {
+  const t = useT();
+  return (
+    <p className="text-center text-xs text-subtle">
+      {t("sos.crisisPrefix")} Tele-MANAS{" "}
+      <a href={`tel:${HELPLINES.india.teleManas}`} className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">
+        {HELPLINES.india.teleManas}
+      </a>{" "}
+      · {t("common.emergency")}{" "}
+      <a href={`tel:${HELPLINES.india.emergency}`} className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">
+        {HELPLINES.india.emergency}
+      </a>
+    </p>
+  );
 }
 
 export function CravingSos({ userId, motivation }: { userId: string; motivation?: string }) {
@@ -184,6 +201,9 @@ export function CravingSos({ userId, motivation }: { userId: string; motivation?
                 <Button type="button" className="w-full" onClick={() => setPhase("surfing")}>
                   {t("sos.start")}
                 </Button>
+
+                {/* Real help is on screen from the first moment, not only once the timer has started. */}
+                <CrisisLine />
               </div>
             </>
           )}
@@ -282,16 +302,7 @@ export function CravingSos({ userId, motivation }: { userId: string; motivation?
                   </Button>
                 </div>
 
-                <p className="text-xs text-subtle">
-                  {t("sos.crisisPrefix")} Tele-MANAS{" "}
-                  <a href={`tel:${HELPLINES.india.teleManas}`} className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">
-                    {HELPLINES.india.teleManas}
-                  </a>{" "}
-                  · {t("common.emergency")}{" "}
-                  <a href={`tel:${HELPLINES.india.emergency}`} className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">
-                    {HELPLINES.india.emergency}
-                  </a>
-                </p>
+                <CrisisLine />
 
                 <Button type="button" className="w-full" onClick={() => setPhase("outcome")}>
                   {t("sos.done")}
@@ -335,16 +346,6 @@ export function CravingSos({ userId, motivation }: { userId: string; motivation?
             </>
           )}
 
-          {phase !== "done" && (
-            <button
-              type="button"
-              onClick={close}
-              className="absolute right-4 top-4 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-surface"
-              aria-label={t("common.close")}
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
         </DialogContent>
       </Dialog>
     </>
