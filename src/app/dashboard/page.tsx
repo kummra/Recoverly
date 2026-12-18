@@ -14,6 +14,7 @@ import { MorningCheckIn, SwapsCard } from "@/components/morning-check-in";
 import { HaltCheck, PocketCardLink } from "@/components/halt-check";
 import { HardMomentNote, WinsCard } from "@/components/wins";
 import { ChallengeCard, GroundingCard } from "@/components/challenge";
+import { BalanceCard, PlayItForwardCard } from "@/components/balance";
 import { LookingAhead } from "@/components/looking-ahead";
 import { useT } from "@/components/i18n-provider";
 import { LogDrinkModal } from "@/components/log-drink-modal";
@@ -289,10 +290,12 @@ function DashboardContent() {
       {user && goalType !== "quit" && records.length > 0 && <AlcoholWeekCard records={records} />}
       <HaltCheck />
       <GroundingCard />
+      <PlayItForwardCard />
       {user && <HardMomentNote userId={user.uid} />}
       {user && <SayingNoCard userId={user.uid} />}
       <SwapsCard />
       {user && <WinsCard userId={user.uid} />}
+      {user && <BalanceCard userId={user.uid} />}
 
       {user && <RiskDatesCard userId={user.uid} />}
       {user && <PocketCardLink />}
