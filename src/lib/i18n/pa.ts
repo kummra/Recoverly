@@ -4,6 +4,7 @@ import { morningPa } from "@/lib/i18n/morning/pa";
 import { pocketPa } from "@/lib/i18n/pocket/pa";
 import { winsPa } from "@/lib/i18n/wins/pa";
 import { challengePa } from "@/lib/i18n/challenge/pa";
+import { balancePa } from "@/lib/i18n/balance/pa";
 import { bandPa } from "@/lib/i18n/band/pa";
 import { circlePa } from "@/lib/i18n/circle/pa";
 import { rolesPa } from "@/lib/i18n/roles/pa";
@@ -917,6 +918,7 @@ export const pa: Dictionary = {
   ...pocketPa,
   ...winsPa,
   ...challengePa,
+  ...balancePa,
   ...bandPa,
   ...rolesPa
 };
