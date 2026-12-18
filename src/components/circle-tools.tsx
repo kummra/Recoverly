@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { format } from "date-fns";
 import { BookOpen, CalendarClock, CalendarPlus, ChevronDown, ChevronUp, HandHeart, HeartPulse, Lightbulb, MessageCircle, NotebookPen, PartyPopper, Printer, Sparkles, UserMinus } from "lucide-react";
 
 import { ASK_KEYS } from "@/components/ask-for-support";
@@ -15,13 +14,12 @@ import { useAuth } from "@/hooks/use-auth";
 import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, checkInPlan, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
 import { careKeys } from "@/lib/care";
 import { circleHeadingName, circleName } from "@/lib/circle-name";
+import { datesFor, formatWeekdayDayTime } from "@/lib/dates";
 import { buildAppointmentIcs, downloadIcs } from "@/lib/ics";
 import { HELPLINES } from "@/lib/safety";
 import { learnPath } from "@/lib/seo/alternates";
 import type { ShareSnapshot } from "@/lib/share";
 
-const dateTime = (ms: number) => format(new Date(ms), "d MMM yyyy, h:mm a");
-const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
 
 const CHANGE_KEYS = { less: "circle.change.less", more: "circle.change.more", same: "circle.change.same" } as const;
 
@@ -154,21 +152,21 @@ export function MilestoneLine({ person, withHint }: { person: SupportedPerson; w
   );
 }
 
-const askTime = (ms: number) => format(new Date(ms), "d MMM, h:mm a");
 
 /**
  * A person's ask for support (`ASKS`), on the supporter's page while it is showing. The words are
  * one of our fixed messages. The hint says how to answer and that it is not an emergency service.
  */
 export function AskLine({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   if (!person.ask) return null;
   const name = circleName(person.snapshot.label, t);
   return (
     <div className="space-y-1 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3" role="status">
       <p className="flex items-start gap-2 text-sm font-semibold text-body">
         <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden />
-        {t("circle.askLine", { name, time: askTime(person.ask.at) })}
+        {t("circle.askLine", { name, time: dates.dayTime(person.ask.at) })}
       </p>
       <p className="pl-6 text-sm text-body">&ldquo;{t(ASK_KEYS[person.ask.key])}&rdquo;</p>
       <p className="pl-6 text-xs leading-relaxed text-subtle">{t("circle.askHint", { emergency: HELPLINES.india.emergency })}</p>
@@ -194,7 +192,7 @@ export function AskBanner({ people }: { people: SupportedPerson[] }) {
  * the supporter's own calendar. Only a file on their device; nothing is sent.
  */
 export function CheckInSuggestion({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   // Read once per visit, so the suggestion does not move while they read.
   const [now] = useState(() => new Date());
   const plan = checkInPlan(person.snapshot.patterns, now);
@@ -208,7 +206,7 @@ export function CheckInSuggestion({ person }: { person: SupportedPerson }) {
         <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
         {t("circle.harderTimes", { name, times })}
       </p>
-      <p className="pl-6 text-sm text-body">{t("circle.checkInAt", { when: format(plan.at, "EEE d MMM, h:mm a") })}</p>
+      <p className="pl-6 text-sm text-body">{t("circle.checkInAt", { when: formatWeekdayDayTime(plan.at, locale) })}</p>
       <div className="pl-6">
         <Button type="button" size="sm" variant="outline" className="gap-1.5" onClick={save}>
           <CalendarPlus className="h-4 w-4" aria-hidden />
@@ -460,7 +458,8 @@ export function FriendTools({ people }: { people: SupportedPerson[] }) {
  * into the doctor's own calendar as a file. Nothing here is sent anywhere.
  */
 export function DoctorBoard({ people, busy, onRemove, fresh }: { people: SupportedPerson[]; busy: boolean; onRemove: (id: string) => void; fresh: ReadonlySet<string> }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   const [open, setOpen] = useState<string | null>(null);
   const [appt, setAppt] = useState<Record<string, string>>({});
   // The board's clock, read once per visit, so the counts are the same on every render.
@@ -514,7 +513,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
                         {circleHeadingName(person.snapshot.label, t)}
                         {fresh.has(person.id) && <NewBadge />}
                       </p>
-                      <p className="text-xs text-muted-foreground">{t("circle.boardLine", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })}</p>
+                      <p className="text-xs text-muted-foreground">{t("circle.boardLine", { updated: dates.dateOnly(person.updatedAt), expires: dates.dateTime(person.expiresAt) })}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button type="button" size="sm" variant="outline" className="gap-1.5" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : person.id)}>
@@ -553,7 +552,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
                     </div>
                   )}
                 </div>
-                {isOpen && <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })} />}
+                {isOpen && <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dates.dateOnly(person.updatedAt), expires: dates.dateTime(person.expiresAt) })} />}
                 {isOpen && <DoctorNotes person={person} />}
                 {isOpen && <CircleExtrasView person={person} />}
               </li>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { format } from "date-fns";
 import { AlertTriangle, Bot, ChevronDown, ChevronUp, ListChecks, Phone, Watch } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -10,6 +9,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { bandEventKey } from "@/lib/band";
+import { formatDayMonth, formatDateTime } from "@/lib/dates";
 import type { SupportedPerson } from "@/lib/circle";
 import { type DrinkType, EXTRAS_LIMITS, circleAlerts, dailyTotals } from "@/lib/circle-extras";
 import { circleHeadingName, circleName } from "@/lib/circle-name";
@@ -23,8 +23,6 @@ const DRINK_KEYS: Record<DrinkType, string> = {
   other: "log.typeOther"
 };
 
-const when = (iso: string) => format(new Date(iso), "d MMM yyyy, h:mm a");
-const dayLabel = (day: string) => format(new Date(`${day}T12:00:00`), "d MMM");
 
 /**
  * Band events from the last 3 days that a supporter should act on first: SOS, a request for
@@ -32,7 +30,8 @@ const dayLabel = (day: string) => format(new Date(`${day}T12:00:00`), "d MMM");
  * with what to do. It is not an emergency service: it is only as new as the person's last update.
  */
 export function CircleAlerts({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const when = (iso: string) => formatDateTime(new Date(iso), locale);
   const [now] = useState(() => new Date());
   const alerts = circleAlerts(person.extras, now);
   if (!alerts.length) return null;
@@ -51,7 +50,7 @@ export function CircleAlerts({ person }: { person: SupportedPerson }) {
         ))}
       </ul>
       <p className="leading-relaxed">{t("circle.alertWhat", { emergency: HELPLINES.india.emergency, line: HELPLINES.india.teleManas })}</p>
-      <p className="text-xs leading-relaxed">{t("circle.alertAge", { updated: format(new Date(person.updatedAt), "d MMM yyyy, h:mm a") })}</p>
+      <p className="text-xs leading-relaxed">{t("circle.alertAge", { updated: formatDateTime(new Date(person.updatedAt), locale) })}</p>
     </div>
   );
 }
@@ -79,7 +78,9 @@ function Fold({ title, icon: Icon, children, defaultOpen = false }: { title: str
  * their band's events. Each part shows only if the person ticked it. Read-only.
  */
 export function CircleExtrasView({ person }: { person: SupportedPerson }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const when = (iso: string) => formatDateTime(new Date(iso), locale);
+  const dayLabel = (day: string) => formatDayMonth(new Date(`${day}T12:00:00`), locale);
   const theme = useChartTheme();
   const [now] = useState(() => new Date());
   const extras = person.extras;

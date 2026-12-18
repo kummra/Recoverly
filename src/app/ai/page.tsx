@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatDistanceToNow } from "date-fns";
 import { Bot, LifeBuoy, MessageSquarePlus, Send, User, Waves } from "lucide-react";
 import Link from "next/link";
 
@@ -9,7 +8,7 @@ import { CircleChatsNotice } from "@/components/circle-chats-notice";
 import { ListenButton } from "@/components/listen-button";
 import { ProtectedRoute } from "@/components/protected-route";
 import { CrisisHelpline } from "@/components/safety-notice";
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { VoiceInput } from "@/components/voice-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,6 +17,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { type AiFailureDisplay, failureFromResponse } from "@/lib/ai-errors";
 import { type ChatMessage, type ChatSession, createChatSession, listChatMessages, listChatSessions } from "@/lib/firestore";
 import { clipText } from "@/lib/ai-context";
+import { formatTimeAgo } from "@/lib/dates";
 import { AI_CONTEXT_WINDOW, AI_MESSAGE_ABSOLUTE_MAX, AI_USER_MESSAGE_MAX } from "@/lib/schemas";
 
 export default function AIPage() {
@@ -42,7 +42,7 @@ function TypingIndicator() {
 }
 
 function AIContent() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const { user, getIdToken } = useAuth();
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [chatId, setChatId] = useState<string | null>(null);
@@ -260,7 +260,7 @@ function AIContent() {
                 >
                   <p className="line-clamp-1 font-medium">{session.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {formatDistanceToNow(session.updatedAt, { addSuffix: true })}
+                    {formatTimeAgo(session.updatedAt, locale)}
                   </p>
                 </button>
               ))}

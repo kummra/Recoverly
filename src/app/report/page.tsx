@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { format } from "date-fns";
 import { CalendarPlus, Printer } from "lucide-react";
 
 import { PlanItem } from "@/components/plan-list";
 import { ProtectedRoute } from "@/components/protected-route";
-import { useT } from "@/components/i18n-provider";
+import { useI18n } from "@/components/i18n-provider";
 import { CircleShare } from "@/components/circle-share";
 import { ShareSummary } from "@/components/share-summary";
+import { formatDate } from "@/lib/dates";
 import { buildAppointmentIcs } from "@/lib/ics";
 import { SupporterMessage } from "@/components/supporter-message";
 import { WorkspaceShare } from "@/components/workspace-share";
@@ -62,7 +62,7 @@ export default function ReportPage() {
 }
 
 function ReportContent() {
-  const t = useT();
+  const { t, locale } = useI18n();
   // Streaks read as "3 days" / "1 day"; the unit keys already exist for the dashboard.
   const days = (n: number) =>
     `${n} ${t(n === 1 ? "dashboard.dayUnit" : "dashboard.daysUnit")}`;
@@ -136,7 +136,7 @@ function ReportContent() {
   if (loading) return <p className="text-sm text-muted-foreground">{t("report.preparing")}</p>;
 
   const rows: Array<[string, string]> = [
-    [t("report.recordsSince"), records.length ? format(records[0].createdAt, "d MMM yyyy") : "—"],
+    [t("report.recordsSince"), records.length ? formatDate(records[0].createdAt, locale) : "—"],
     [t("report.totalLogged"), String(records.length)],
     [t("report.thisMonth"), `${summary.currentMonthTotal} ml`],
     [t("report.previousMonth"), `${summary.previousMonthTotal} ml`],
@@ -219,7 +219,7 @@ function ReportContent() {
             {profile?.displayName ? `${profile.displayName} · ` : ""}
             {user?.email ?? ""}
           </p>
-          <p className="text-sm text-muted-foreground">{t("report.generated", { date: format(new Date(), "d MMM yyyy") })}</p>
+          <p className="text-sm text-muted-foreground">{t("report.generated", { date: formatDate(new Date(), locale) })}</p>
         </header>
 
         <section>
@@ -248,7 +248,7 @@ function ReportContent() {
                 score: latestAudit.score,
                 max: AUDIT_MAX_SCORE,
                 label: t(interpretAudit(latestAudit.score).labelKey),
-                date: format(latestAudit.createdAt, "d MMM yyyy"),
+                date: formatDate(latestAudit.createdAt, locale),
                 extra: audits.length > 1 ? t("report.auditExtra", { n: audits.length }) : ""
               })}
             </p>

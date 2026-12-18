@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { format } from "date-fns";
 import { AlertCircle, Check, HeartHandshake, RefreshCw } from "lucide-react";
 
 import { useI18n } from "@/components/i18n-provider";
@@ -10,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
+import { datesFor } from "@/lib/dates";
 import { CIRCLE_LIMITS, CIRCLE_PRESETS, type Cheer, type CircleProfile, type CircleRole, type OwnCircleLink, normaliseCircleCode } from "@/lib/circle";
 import { type Failure, listMySupporters, lookupSupporter, sendUpdateTo, startSharingWith, stopSharingWith } from "@/lib/circle-client";
 import { CIRCLE_SECTIONS, type CircleSection, buildCircleExtras } from "@/lib/circle-extras";
@@ -67,8 +67,6 @@ const FAILURE_KEYS: Record<Failure, string> = {
   invalid: "circle.errFailed"
 };
 
-const dateTime = (ms: number) => format(new Date(ms), "d MMM yyyy, h:mm a");
-const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
 
 /**
  * "People who support me": share progress with a family member, guardian, friend, doctor or
@@ -81,7 +79,8 @@ const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
  * Nothing is ever sent without a press here.
  */
 export function CircleShare({ facts, records }: { facts: ShareFacts; records: DrinkRecord[] }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   const { user, getIdToken } = useAuth();
   const tokenRef = useRef(getIdToken);
   useEffect(() => {
@@ -205,7 +204,7 @@ export function CircleShare({ facts, records }: { facts: ShareFacts; records: Dr
       setErrorKey(FAILURE_KEYS[result.reason]);
       return;
     }
-    setStatus(t("circle.sent", { name: found.name, expires: dateTime(result.value.expiresAt) }));
+    setStatus(t("circle.sent", { name: found.name, expires: dates.dateTime(result.value.expiresAt) }));
     cancel();
     await refresh();
   };
@@ -226,7 +225,7 @@ export function CircleShare({ facts, records }: { facts: ShareFacts; records: Dr
       setErrorKey(FAILURE_KEYS[result.reason]);
       return;
     }
-    setStatus(t("circle.sent", { name: link.name, expires: dateTime(result.value.expiresAt) }));
+    setStatus(t("circle.sent", { name: link.name, expires: dates.dateTime(result.value.expiresAt) }));
     await refresh();
   };
 
@@ -353,7 +352,7 @@ export function CircleShare({ facts, records }: { facts: ShareFacts; records: Dr
                   <p className="font-medium">
                     {link.name} · {roleName(link.role)}
                   </p>
-                  <p className="text-xs text-body">{t("circle.lastSent", { updated: dateOnly(link.updatedAt), expires: dateTime(link.expiresAt) })}</p>
+                  <p className="text-xs text-body">{t("circle.lastSent", { updated: dates.dateOnly(link.updatedAt), expires: dates.dateTime(link.expiresAt) })}</p>
                   <p className="text-xs text-body">
                     {t("circle.sharingCount", { count: link.sections.length })}
                     {link.sections.includes("aiChats") ? ` ${t("circle.includesChats")}` : ""}
@@ -366,7 +365,7 @@ export function CircleShare({ facts, records }: { facts: ShareFacts; records: Dr
                   )}
                   {link.cheer && (
                     <p className="text-xs text-emerald-800 dark:text-emerald-200">
-                      {t("circle.cheerFrom", { name: link.name, message: t(CHEER_KEYS[link.cheer.key]), date: dateOnly(link.cheer.at) })}
+                      {t("circle.cheerFrom", { name: link.name, message: t(CHEER_KEYS[link.cheer.key]), date: dates.dateOnly(link.cheer.at) })}
                     </p>
                   )}
                   <div className="flex flex-wrap gap-2">

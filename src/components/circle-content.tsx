@@ -3,7 +3,6 @@
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { format } from "date-fns";
 import { AlertCircle, BookOpen, Check, Copy, HeartHandshake, KeyRound, Stethoscope, UserMinus, Users } from "lucide-react";
 
 import { CHEER_KEYS, ROLE_KEYS } from "@/components/circle-share";
@@ -18,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
+import { datesFor } from "@/lib/dates";
 import { loadAccountChoice, notifyAccountChanged, saveAccountType } from "@/lib/account-type";
 import {
   CHEERS,
@@ -61,8 +61,6 @@ const PAGE_INTRO_KEYS: Record<CirclePage, string> = {
   doctor: "circle.pageIntro.doctor"
 };
 
-const dateTime = (ms: number) => format(new Date(ms), "d MMM yyyy, h:mm a");
-const dateOnly = (ms: number) => format(new Date(ms), "d MMM yyyy");
 
 type State = { status: "loading" } | { status: "failed" } | { status: "ready"; view: SupporterView };
 
@@ -238,12 +236,13 @@ export function CircleHub() {
 
 /** The person's summary with what a family member or friend can do about it: a gentle line, kind messages, and stop. */
 export function PersonCard({ person, busy, onCheer, onRemove, extra, isNew }: { person: SupportedPerson; busy: boolean; onCheer: (cheer: Cheer) => void; onRemove: () => void; extra?: ReactNode; isNew?: boolean }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   return (
     <div className="space-y-3">
       {isNew && <NewBadge />}
       <CircleAlerts person={person} />
-      <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })} />
+      <SnapshotArticle snapshot={person.snapshot} meta={t("circle.readUntil", { updated: dates.dateOnly(person.updatedAt), expires: dates.dateTime(person.expiresAt) })} />
       <CircleExtrasView person={person} />
       <div className="space-y-3 rounded-xl border border-border p-3 print:hidden">
         <MonthChangeLine snapshot={person.snapshot} />
@@ -302,6 +301,7 @@ function OwnToolsLink({ page }: { page: CirclePage }) {
 
 export function CircleRolePage({ page }: { page: CirclePage }) {
   const { t, locale } = useI18n();
+  const dates = datesFor(locale);
   const router = useRouter();
   const { state, load, run, busy, errorKey, setErrorKey, notice } = useSupporter();
   // Who sent something new since this supporter last looked, worked out once per visit.
@@ -397,7 +397,7 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
                   {copied ? t("share.copied") : t("share.copy")}
                 </Button>
               </div>
-              <p className="text-xs text-subtle">{t("circle.codeUntil", { date: dateTime(code.expiresAt) })}</p>
+              <p className="text-xs text-subtle">{t("circle.codeUntil", { date: dates.dateTime(code.expiresAt) })}</p>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void run((token) => makeLinkCode(token))}>
                   {t("circle.newCode")}
