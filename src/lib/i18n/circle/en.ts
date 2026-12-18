@@ -106,7 +106,7 @@ export const circleEn: Record<string, string> = {
   "circle.pageIntro.friend": "Follow how your friend is doing, if they choose to share it, and find ways to spend time together without alcohol.",
   "circle.pageIntro.doctor": "See the progress that people you help choose to share with you between appointments.",
   "circle.codeIntroDoctor": "Give this code to a person you help, for example on a card at your clinic. They type it in Recoverly and choose what to share. A code cannot be used to see anything. It works for {hours} hours, and several people can use the same code while it lasts.",
-  "circle.anon": "They",
+  "circle.anon": "this person",
   "circle.change.less": "{name} logged less this month than last month. A good moment to say you noticed.",
   "circle.change.same": "{name} logged about the same this month as last month. Steady is still progress.",
   "circle.change.more": "{name} logged more this month than last month. A hard month is a reason for kindness, not blame.",

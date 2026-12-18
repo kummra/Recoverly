@@ -35,7 +35,13 @@ export function translate(
 ): string {
   const template = dict[key] ?? en[key] ?? key;
   if (!vars) return template;
-  return template.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+  return template.replace(/\{(\w+)\}/g, (match, name: string, offset: number) => {
+    if (!(name in vars)) return match;
+    const value = String(vars[name]);
+    // A name that opens the sentence starts with a capital, whether it is "ravi" or the fallback
+    // "this person" (`circle.anon`). Scripts without capitals are unaffected.
+    return name === "name" && offset === 0 ? value.charAt(0).toLocaleUpperCase() + value.slice(1) : value;
+  });
 }
 
 /** Bind a dictionary so server components get the same `t(key, vars)` shape

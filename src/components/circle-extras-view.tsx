@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { bandEventKey } from "@/lib/band";
 import type { SupportedPerson } from "@/lib/circle";
 import { type DrinkType, EXTRAS_LIMITS, circleAlerts, dailyTotals } from "@/lib/circle-extras";
+import { circleHeadingName, circleName } from "@/lib/circle-name";
 import { HELPLINES } from "@/lib/safety";
 
 const DRINK_KEYS: Record<DrinkType, string> = {
@@ -35,7 +36,7 @@ export function CircleAlerts({ person }: { person: SupportedPerson }) {
   const [now] = useState(() => new Date());
   const alerts = circleAlerts(person.extras, now);
   if (!alerts.length) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   return (
     <div role="alert" className="space-y-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-800 dark:text-red-200">
       <p className="flex items-center gap-2 font-semibold">
@@ -83,7 +84,7 @@ export function CircleExtrasView({ person }: { person: SupportedPerson }) {
   const [now] = useState(() => new Date());
   const extras = person.extras;
   if (!extras) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
 
   const totals = extras.records ? dailyTotals(extras.records, EXTRAS_LIMITS.days, now) : [];
   const freeDays = totals.filter((d) => d.ml === 0).length;
@@ -138,7 +139,7 @@ export function CircleExtrasView({ person }: { person: SupportedPerson }) {
             {extras.aiChats.map((m, i) => (
               <li key={`${m.at}-${i}`} className={m.role === "user" ? "rounded-xl bg-emerald-500/10 p-2 text-sm" : "rounded-xl bg-surface-muted p-2 text-sm"}>
                 <p className="text-xs font-medium text-muted-foreground">
-                  {m.role === "user" ? name : t("circle.coach")} · {when(m.at)}
+                  {m.role === "user" ? circleHeadingName(person.snapshot.label, t) : t("circle.coach")} · {when(m.at)}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap break-words">{m.text}</p>
               </li>

@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { HELP_STEPS, type HelpStep, type SupportedPerson, boardCounts, checkInPlan, milestoneFor, monthChange, newSinceLastVisit } from "@/lib/circle";
 import { careKeys } from "@/lib/care";
+import { circleHeadingName, circleName } from "@/lib/circle-name";
 import { buildAppointmentIcs } from "@/lib/ics";
 import { HELPLINES } from "@/lib/safety";
 import { learnPath } from "@/lib/seo/alternates";
@@ -60,7 +61,7 @@ export function MonthChangeLine({ snapshot }: { snapshot: ShareSnapshot }) {
   return (
     <p className="flex items-start gap-2 text-sm leading-relaxed text-body">
       <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
-      {t(CHANGE_KEYS[change], { name: snapshot.label || t("circle.anon") })}
+      {t(CHANGE_KEYS[change], { name: circleName(snapshot.label, t) })}
     </p>
   );
 }
@@ -153,7 +154,7 @@ export function MilestoneLine({ person, withHint }: { person: SupportedPerson; w
   const { t } = useI18n();
   const days = milestoneFor(person.snapshot);
   if (!days) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   return (
     <div className="space-y-1 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
       <p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-body">
@@ -174,7 +175,7 @@ const askTime = (ms: number) => format(new Date(ms), "d MMM, h:mm a");
 export function AskLine({ person }: { person: SupportedPerson }) {
   const { t } = useI18n();
   if (!person.ask) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   return (
     <div className="space-y-1 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3" role="status">
       <p className="flex items-start gap-2 text-sm font-semibold text-body">
@@ -210,7 +211,7 @@ export function CheckInSuggestion({ person }: { person: SupportedPerson }) {
   const [now] = useState(() => new Date());
   const plan = checkInPlan(person.snapshot.patterns, now);
   if (!plan) return null;
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
   const times = [plan.dayKey, plan.timeKey].filter((key): key is string => key !== null).map((key) => t(key)).join(", ");
   const save = () => downloadIcs(buildAppointmentIcs({ start: plan.at, title: t("circle.reminderEvent", { name }), minutes: 15 }), "check-in.ics");
   return (
@@ -260,7 +261,7 @@ function DoctorNotes({ person }: { person: SupportedPerson }) {
   const uid = user?.uid;
   const [text, setText] = useState("");
   const [saved, setSaved] = useState(false);
-  const name = person.snapshot.label || t("circle.anon");
+  const name = circleName(person.snapshot.label, t);
 
   useEffect(() => {
     if (!uid) return;
@@ -484,7 +485,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
   const saveAppointment = (person: SupportedPerson) => {
     const start = new Date(appt[person.id] ?? "");
     if (Number.isNaN(start.getTime())) return;
-    const name = person.snapshot.label || t("circle.anon");
+    const name = circleName(person.snapshot.label, t);
     downloadIcs(buildAppointmentIcs({ start, title: t("circle.apptEvent", { name }) }), "appointment.ics");
   };
 
@@ -522,7 +523,7 @@ export function DoctorBoard({ people, busy, onRemove, fresh }: { people: Support
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                        {person.snapshot.label || t("circle.anon")}
+                        {circleHeadingName(person.snapshot.label, t)}
                         {fresh.has(person.id) && <NewBadge />}
                       </p>
                       <p className="text-xs text-muted-foreground">{t("circle.boardLine", { updated: dateOnly(person.updatedAt), expires: dateTime(person.expiresAt) })}</p>
