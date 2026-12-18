@@ -11,6 +11,7 @@ export const rolesEn: Record<string, string> = {
   "nav.supporterPage": "My page",
   "nav.portal": "Organisation portal",
   "nav.toolkit": "Toolkit",
+  "nav.myDashboard": "My dashboard",
 
   "roles.memberOnlyTitle": "This page is for tracking your own drinking",
   "roles.memberOnlyCircle":

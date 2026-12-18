@@ -14,7 +14,7 @@ type AccountKindValue = AccountKind & {
   ready: boolean;
 };
 
-const DEFAULT: AccountKindValue = { type: "member", circleRole: null, hasSupporterPage: false, runsOrganisation: false, chosen: false, ready: false };
+const DEFAULT: AccountKindValue = { type: "member", circleRole: null, hasSupporterPage: false, runsOrganisation: false, tracksOwnDrinking: false, chosen: false, ready: false };
 
 const AccountKindContext = createContext<AccountKindValue>(DEFAULT);
 

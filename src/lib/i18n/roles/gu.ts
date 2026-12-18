@@ -6,6 +6,7 @@ export const rolesGu: Record<string, string> = {
   "nav.supporterPage": "મારું પેજ",
   "nav.portal": "સંસ્થા પોર્ટલ",
   "nav.toolkit": "ટૂલકિટ",
+  "nav.myDashboard": "મારું ડેશબોર્ડ",
 
   "roles.memberOnlyTitle": "આ પેજ તમારા પોતાના દારૂ પીવાનો હિસાબ રાખવા માટે છે",
   "roles.memberOnlyCircle":

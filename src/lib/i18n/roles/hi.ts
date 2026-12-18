@@ -6,6 +6,7 @@ export const rolesHi: Record<string, string> = {
   "nav.supporterPage": "मेरा पेज",
   "nav.portal": "संस्था पोर्टल",
   "nav.toolkit": "टूलकिट",
+  "nav.myDashboard": "मेरा डैशबोर्ड",
 
   "roles.memberOnlyTitle": "यह पेज अपनी खुद की शराब पर नज़र रखने के लिए है",
   "roles.memberOnlyCircle":

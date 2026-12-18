@@ -28,6 +28,17 @@ describe("resolveAccountKind", () => {
   it("never hides someone's own tracking from them", () => {
     expect(resolveAccountKind(null, { circleRole: "family", runsOrganisation: true, tracksOwnDrinking: true }).type).toBe("member");
   });
+
+  it("says whether the account has its own tracking, even when a leftover choice opens the supporter pages", () => {
+    // Someone else on a shared phone chose "family"; this person has a goal and drinks logged.
+    const stale = resolveAccountKind("circle", { ...none, tracksOwnDrinking: true });
+    expect(stale.type).toBe("circle");
+    expect(stale.tracksOwnDrinking).toBe(true);
+    expect(resolveAccountKind("organisation", { ...none, tracksOwnDrinking: true }).tracksOwnDrinking).toBe(true);
+    // A supporter with nothing of their own, or an account that has not been read yet, is not offered it.
+    expect(resolveAccountKind("circle", { ...none, circleRole: "family" }).tracksOwnDrinking).toBe(false);
+    expect(resolveAccountKind("circle", null).tracksOwnDrinking).toBe(false);
+  });
 });
 
 describe("homeForKind", () => {

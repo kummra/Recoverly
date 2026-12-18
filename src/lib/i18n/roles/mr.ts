@@ -6,6 +6,7 @@ export const rolesMr: Record<string, string> = {
   "nav.supporterPage": "माझे पान",
   "nav.portal": "संस्था पोर्टल",
   "nav.toolkit": "टूलकिट",
+  "nav.myDashboard": "माझा डॅशबोर्ड",
 
   "roles.memberOnlyTitle": "हे पान स्वतःच्या मद्यपानाची नोंद ठेवण्यासाठी आहे",
   "roles.memberOnlyCircle":

@@ -6,6 +6,7 @@ export const rolesKn: Record<string, string> = {
   "nav.supporterPage": "ನನ್ನ ಪುಟ",
   "nav.portal": "ಸಂಸ್ಥೆಯ ಪೋರ್ಟಲ್",
   "nav.toolkit": "ಟೂಲ್‌ಕಿಟ್",
+  "nav.myDashboard": "ನನ್ನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
 
   "roles.memberOnlyTitle": "ಈ ಪುಟ ನಿಮ್ಮ ಸ್ವಂತ ಮದ್ಯಪಾನವನ್ನು ಗಮನಿಸಲು",
   "roles.memberOnlyCircle":

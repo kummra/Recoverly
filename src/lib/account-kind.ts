@@ -29,6 +29,12 @@ export type AccountKind = {
   circleRole: CircleRole | null;
   hasSupporterPage: boolean;
   runsOrganisation: boolean;
+  /**
+   * Whether the account has logged anything of its own (or this could not be read). A supporter
+   * or organisation menu then keeps a way back to the person's own tracking, whatever the
+   * browser's choice says: a choice left by someone else who used this browser must not hide it.
+   */
+  tracksOwnDrinking: boolean;
   /** Whether the browser's choice decided, rather than the account. */
   chosen: boolean;
 };
@@ -36,7 +42,7 @@ export type AccountKind = {
 export function resolveAccountKind(choice: AccountType | null, facts: AccountFacts | null): AccountKind {
   const circleRole = facts?.circleRole ?? null;
   const runsOrganisation = facts?.runsOrganisation ?? false;
-  const base = { circleRole, hasSupporterPage: circleRole !== null, runsOrganisation };
+  const base = { circleRole, hasSupporterPage: circleRole !== null, runsOrganisation, tracksOwnDrinking: facts?.tracksOwnDrinking ?? false };
   if (choice) return { ...base, type: choice, chosen: true };
   if (!facts || facts.tracksOwnDrinking) return { ...base, type: "member", chosen: false };
   if (runsOrganisation) return { ...base, type: "organisation", chosen: false };

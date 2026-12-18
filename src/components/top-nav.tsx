@@ -13,10 +13,19 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useT } from "@/components/i18n-provider";
 import { type AccountKind, homeForKind } from "@/lib/account-kind";
+import { chooseOwnTracking } from "@/lib/account-type";
 import type { CircleRole } from "@/lib/circle";
 import { cn } from "@/lib/utils";
 
-type NavItem = { href: string; labelKey: string; icon: LucideIcon; /** Also current on the pages under it. */ section?: boolean };
+type NavItem = {
+  href: string;
+  labelKey: string;
+  icon: LucideIcon;
+  /** Also current on the pages under it. */
+  section?: boolean;
+  /** Opens the person's own tracking: pressing it makes "member" the browser's choice first (`chooseOwnTracking`). */
+  own?: boolean;
+};
 
 /** For someone cutting down or stopping: their own tracking. */
 const navItems: NavItem[] = [
@@ -42,20 +51,27 @@ const ROLE_TOOLS: Record<CircleRole, { href: string; labelKey: string; icon: Luc
 };
 const CIRCLE_TOOL_PATHS = ["/circle/me", "/circle/clinic"];
 
+/** The way back to someone's own tracking, kept in a supporter's or an organisation's menu for an account that has logged anything of its own. */
+const OWN_TRACKING: NavItem = { href: "/dashboard", labelKey: "nav.myDashboard", icon: LayoutDashboard, own: true };
+
 /**
  * Each kind of account gets its own menu (`lib/account-kind.ts`). A supporter (family or a
  * guardian, a friend, a doctor or counsellor) gets the page for their role, the guides, the
  * helplines and their settings; an organisation (an employer, a college, a clinic) gets the
  * portal, the toolkit, the guides and their settings. The tracking pages are for the person in
- * recovery, so they are not offered to either.
+ * recovery, so they are not offered to either, unless the account has logged something of its
+ * own: then "My dashboard" is there too, because a choice left in this browser by someone else
+ * (a shared phone) must never shut a person out of their own tracking.
  */
-function itemsFor(kind: AccountKind): NavItem[] {
+export function itemsFor(kind: AccountKind): NavItem[] {
+  const own = kind.tracksOwnDrinking ? [OWN_TRACKING] : [];
   if (kind.type === "circle") {
     const page = kind.circleRole ? ROLE_PAGE[kind.circleRole] : { labelKey: "nav.circle", icon: Users };
     const tools = kind.circleRole ? ROLE_TOOLS[kind.circleRole] : null;
     return [
       { href: homeForKind(kind), labelKey: page.labelKey, icon: page.icon, section: true },
       ...(tools ? [{ href: tools.href, labelKey: tools.labelKey, icon: tools.icon }] : []),
+      ...own,
       { href: "/learn", labelKey: "nav.learn", icon: BookOpen, section: true },
       { href: "/support", labelKey: "nav.support", icon: LifeBuoy },
       { href: "/settings", labelKey: "nav.settings", icon: Settings }
@@ -65,6 +81,7 @@ function itemsFor(kind: AccountKind): NavItem[] {
     return [
       { href: "/portal", labelKey: "nav.portal", icon: Building2 },
       { href: "/partners/toolkit", labelKey: "nav.toolkit", icon: Wrench, section: true },
+      ...own,
       { href: "/learn", labelKey: "nav.learn", icon: BookOpen, section: true },
       { href: "/support", labelKey: "nav.support", icon: LifeBuoy },
       { href: "/settings", labelKey: "nav.settings", icon: Settings }
@@ -109,6 +126,7 @@ export function TopNav() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={item.own ? chooseOwnTracking : undefined}
                 aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-1.5 rounded-xl px-3 py-2 transition-all hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -172,7 +190,10 @@ export function TopNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  if (item.own) chooseOwnTracking();
+                  setMobileOpen(false);
+                }}
                 aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-all hover:bg-surface",
