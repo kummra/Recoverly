@@ -1,3 +1,5 @@
+import { saveFile } from "@/lib/download";
+
 /**
  * A single calendar event as an .ics file, built on the device from what the person typed.
  * Nothing is sent anywhere: the browser saves the file and the person opens it in their own
@@ -98,12 +100,5 @@ export function buildDailyReminderIcs(options: { time: string; title: string; no
 
 /** Save a calendar file from the browser. The event lives in the person's own calendar; nothing is sent to us. */
 export function downloadIcs(ics: string, filename: string): void {
-  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  saveFile(ics, filename, "text/calendar;charset=utf-8");
 }
