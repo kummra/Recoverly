@@ -264,6 +264,10 @@ export const en: Dictionary = {
   "account.exporting": "Preparing…",
   "account.exportCsv": "Export my records (CSV)",
   "account.noRecordsToExport": "You have no records to export yet.",
+  "account.exported": "Drink records exported: {n}.",
+  "account.exportFailed": "The export didn't work.",
+  "account.chatsDeleted": "Conversations deleted: {n}.",
+  "account.chatsDeleteFailed": "The conversations couldn't be deleted.",
   "account.deleteTitle": "Delete your account?",
   "account.deleteBody":
     "This permanently deletes your account and every record tied to it. There is no way to recover it. Type {word} to confirm.",
@@ -778,6 +782,7 @@ export const en: Dictionary = {
     "Could not load your current preferences. Refresh before saving, so you don't overwrite them.",
   "settings.saved": "Preferences saved successfully.",
   "settings.saveFailed": "Could not save preferences. Try again.",
+  "settings.goalInvalid": "The weekly goal must be a whole number from 0 to {max} ml, and the reminder time must be like 08:30.",
   "settings.appSafety": "App & Safety",
   "settings.appSafetyDesc": "Use this app as support, not as medical replacement.",
   "settings.importantNotice": "Important notice",
