@@ -9,7 +9,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { CircleShare } from "@/components/circle-share";
 import { ShareSummary } from "@/components/share-summary";
 import { formatDate } from "@/lib/dates";
-import { buildAppointmentIcs } from "@/lib/ics";
+import { buildAppointmentIcs, downloadIcs } from "@/lib/ics";
 import { SupporterMessage } from "@/components/supporter-message";
 import { WorkspaceShare } from "@/components/workspace-share";
 import { Button } from "@/components/ui/button";
@@ -81,15 +81,7 @@ function ReportContent() {
   const saveAppointment = () => {
     const start = new Date(apptAt);
     if (Number.isNaN(start.getTime())) return;
-    const ics = buildAppointmentIcs({ start, title: t("report.apptTitle") });
-    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "appointment.ics";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    downloadIcs(buildAppointmentIcs({ start, title: t("report.apptTitle") }), "appointment.ics");
   };
 
   // Plans live only in this browser; read them after mount.
