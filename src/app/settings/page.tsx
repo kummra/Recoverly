@@ -88,7 +88,7 @@ function SettingsContent() {
       displayName: displayName.trim() || undefined
     });
     if (!parsed.success) {
-      setMessage({ type: "error", text: `Goal must be a whole number between 0 and ${MAX_WEEKLY_GOAL_ML} ml, and reminder must be HH:MM.` });
+      setMessage({ type: "error", text: t("settings.goalInvalid", { max: MAX_WEEKLY_GOAL_ML }) });
       return;
     }
 
