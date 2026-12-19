@@ -53,13 +53,16 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: [
-          // The app needs none of these. Denying them means a compromised
-          // dependency still can't reach a user's camera, mic or location.
+          // Denying these means a compromised dependency still can't reach a
+          // user's camera or location. The microphone is allowed for this site
+          // only: the AI coach's "speak instead of typing" button uses the
+          // browser's speech recognition, which needs it. With "microphone=()"
+          // the button showed but did nothing (fixed 19 Dec 2026).
           {
             key: "Permissions-Policy",
             value: [
               "camera=()",
-              "microphone=()",
+              "microphone=(self)",
               "geolocation=()",
               "payment=()",
               "usb=()",

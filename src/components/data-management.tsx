@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useAuth } from "@/hooks/use-auth";
 import { deleteAllChatSessions, getDrinkRecords } from "@/lib/firestore";
 import { localFileDate, recordsCsv } from "@/lib/records-csv";
+import { saveFile } from "@/lib/download";
 
 type Status = { type: "success" | "error"; text: string };
 
@@ -36,18 +37,10 @@ export function DataManagement() {
         setStatus({ type: "error", text: t("account.noRecordsToExport") });
         return;
       }
-      const blob = new Blob([recordsCsv(records)], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `recoverly-records-${localFileDate()}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      setStatus({ type: "success", text: `Exported ${records.length} record${records.length === 1 ? "" : "s"}.` });
+      saveFile(recordsCsv(records), `recoverly-records-${localFileDate()}.csv`, "text/csv;charset=utf-8");
+      setStatus({ type: "success", text: t("account.exported", { n: records.length }) });
     } catch {
-      setStatus({ type: "error", text: `Export failed. ${t("common.tryAgain")}` });
+      setStatus({ type: "error", text: `${t("account.exportFailed")} ${t("common.tryAgain")}` });
     } finally {
       setBusy(null);
     }
@@ -60,9 +53,9 @@ export function DataManagement() {
     try {
       const n = await deleteAllChatSessions(user.uid);
       setConfirmChats(false);
-      setStatus({ type: "success", text: `Deleted ${n} conversation${n === 1 ? "" : "s"}.` });
+      setStatus({ type: "success", text: t("account.chatsDeleted", { n }) });
     } catch {
-      setStatus({ type: "error", text: `Could not delete. ${t("common.tryAgain")}` });
+      setStatus({ type: "error", text: `${t("account.chatsDeleteFailed")} ${t("common.tryAgain")}` });
     } finally {
       setBusy(null);
     }

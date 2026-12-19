@@ -25,6 +25,7 @@ import {
   workspaceCryptoAvailable
 } from "@/lib/workspace-crypto";
 import { clearProtectedKey, keyFilePublicKey, keyFileText, loadProtectedKey, loadStoredPublicKey, parseKeyFile, saveProtectedKey, saveStoredPublicKey } from "@/lib/workspace-keystore";
+import { saveFile } from "@/lib/download";
 
 const PANEL = "space-y-4 rounded-2xl border border-border bg-card p-6";
 const NOTE = "flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm";
@@ -180,14 +181,7 @@ function SetupPanel({ code, name, onMade }: { code: string; name: string; onMade
 }
 
 function download(filename: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  saveFile(text, filename, "application/json");
 }
 
 function AwaitingPanel({ code, name, locked, publicKey, onStartOver }: { code: string; name: string; locked: ProtectedKey; publicKey: JsonWebKey; onStartOver: () => void }) {
