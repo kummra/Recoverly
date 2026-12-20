@@ -5,6 +5,7 @@ import { pocketKn } from "@/lib/i18n/pocket/kn";
 import { winsKn } from "@/lib/i18n/wins/kn";
 import { challengeKn } from "@/lib/i18n/challenge/kn";
 import { balanceKn } from "@/lib/i18n/balance/kn";
+import { doctorQKn } from "@/lib/i18n/doctorq/kn";
 import { bandKn } from "@/lib/i18n/band/kn";
 import { circleKn } from "@/lib/i18n/circle/kn";
 import { rolesKn } from "@/lib/i18n/roles/kn";
@@ -930,6 +931,7 @@ export const kn: Dictionary = {
   ...winsKn,
   ...challengeKn,
   ...balanceKn,
+  ...doctorQKn,
   ...bandKn,
   ...rolesKn
 };
