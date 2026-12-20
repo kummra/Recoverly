@@ -5,6 +5,7 @@ import { pocketGu } from "@/lib/i18n/pocket/gu";
 import { winsGu } from "@/lib/i18n/wins/gu";
 import { challengeGu } from "@/lib/i18n/challenge/gu";
 import { balanceGu } from "@/lib/i18n/balance/gu";
+import { doctorQGu } from "@/lib/i18n/doctorq/gu";
 import { bandGu } from "@/lib/i18n/band/gu";
 import { circleGu } from "@/lib/i18n/circle/gu";
 import { rolesGu } from "@/lib/i18n/roles/gu";
@@ -929,6 +930,7 @@ export const gu: Dictionary = {
   ...winsGu,
   ...challengeGu,
   ...balanceGu,
+  ...doctorQGu,
   ...bandGu,
   ...rolesGu
 };
