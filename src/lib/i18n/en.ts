@@ -5,6 +5,7 @@ import { pocketEn } from "@/lib/i18n/pocket/en";
 import { winsEn } from "@/lib/i18n/wins/en";
 import { challengeEn } from "@/lib/i18n/challenge/en";
 import { balanceEn } from "@/lib/i18n/balance/en";
+import { doctorQEn } from "@/lib/i18n/doctorq/en";
 import { bandEn } from "@/lib/i18n/band/en";
 import { circleEn } from "@/lib/i18n/circle/en";
 import { rolesEn } from "@/lib/i18n/roles/en";
@@ -1073,6 +1074,7 @@ export const en: Dictionary = {
   ...winsEn,
   ...challengeEn,
   ...balanceEn,
+  ...doctorQEn,
   ...bandEn,
   ...rolesEn
 };

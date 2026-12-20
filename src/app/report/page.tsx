@@ -33,6 +33,7 @@ import {
 import { type Plan, loadPlans } from "@/lib/plans";
 import type { ShareFacts } from "@/lib/share";
 import { computeShareFacts } from "@/lib/share-facts";
+import { DoctorQuestionsCard } from "@/components/doctor-questions";
 
 /** What someone may write for their appointment. A page of notes is not a summary. */
 const MAX_NOTES = 1000;
@@ -198,6 +199,12 @@ function ReportContent() {
           </label>
         )}
       </section>
+
+      {user && (
+        <div className="print:hidden">
+          <DoctorQuestionsCard key={user.uid} userId={user.uid} />
+        </div>
+      )}
 
       <ShareSummary facts={facts} />
       <WorkspaceShare facts={facts} />
