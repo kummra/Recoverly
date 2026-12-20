@@ -36,3 +36,23 @@ describe("a supporter's own pages", () => {
     expect(html).toContain("/partners/toolkit/session-outline");
   });
 });
+
+import { DoctorQuestionsCard, StoppingSafelyCard } from "@/components/doctor-questions";
+
+describe("withdrawal signs and questions for the doctor", () => {
+  it("puts the emergency number first, then when to see a doctor today", () => {
+    const html = renderToStaticMarkup(<StoppingSafelyCard />);
+    for (const text of ["If they are stopping drinking", "Call 112 straight away if they:", "have a fit (seizure)", "Speak to a doctor today if they:", 'href="tel:112"', 'href="tel:14446"']) {
+      expect(html).toContain(text);
+    }
+    expect(html.indexOf("Call 112 straight away")).toBeLessThan(html.indexOf("Speak to a doctor today"));
+  });
+
+  it("offers suggested questions to tick before any are chosen", () => {
+    const html = renderToStaticMarkup(<DoctorQuestionsCard />);
+    for (const text of ["Questions for the doctor", "Is it safe to stop drinking suddenly", "When should the next appointment be?", "Tick a question or add your own.", "Kept on this device only"]) {
+      expect(html).toContain(text);
+    }
+    expect(html).not.toContain("Copy my questions");
+  });
+});

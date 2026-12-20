@@ -35,6 +35,7 @@ import {
 import { cancelLinkCode, fetchSupporterView, makeLinkCode, removeSupportedPerson, saveSupporterProfile, sendCheer } from "@/lib/circle-client";
 import type { SupporterView } from "@/lib/circle-service";
 import { HELPLINES } from "@/lib/safety";
+import { DoctorQuestionsCard, StoppingSafelyCard } from "@/components/doctor-questions";
 import { learnPath } from "@/lib/seo/alternates";
 
 const ROLE_HINT_KEYS: Record<CircleRole, string> = {
@@ -304,6 +305,7 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
   const dates = datesFor(locale);
   const router = useRouter();
   const { state, load, run, busy, errorKey, setErrorKey, notice } = useSupporter();
+  const { user } = useAuth();
   // Who sent something new since this supporter last looked, worked out once per visit.
   const fresh = useNewSinceLastVisit(state.status === "ready" ? state.view.people : null);
   const [editing, setEditing] = useState(false);
@@ -435,6 +437,8 @@ export function CircleRolePage({ page }: { page: CirclePage }) {
       {page === "family" && <FamilyTools people={people} />}
       {page === "friend" && <FriendTools people={people} />}
       {page !== "doctor" && <TooMuchCard />}
+      {page !== "doctor" && <StoppingSafelyCard />}
+      {page !== "doctor" && <DoctorQuestionsCard key={user?.uid ?? "none"} userId={user?.uid} />}
 
       <Card aria-labelledby="circle-guide-title" className="print:hidden">
         <CardHeader>
