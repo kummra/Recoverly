@@ -85,7 +85,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "understanding-audit-score",
       "helping-someone-who-drinks",
-      "after-a-drinking-slip"
+      "after-a-drinking-slip",
+      "alcohol-and-sleep"
     ]
   },
   "understanding-audit-score": {
@@ -141,7 +142,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "standard-drink-india",
       "stopping-alcohol-safely",
-      "coping-with-alcohol-cravings"
+      "coping-with-alcohol-cravings",
+      "how-to-cut-down-on-drinking"
     ]
   },
   "standard-drink-india": {
@@ -247,7 +249,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "understanding-audit-score",
       "coping-with-alcohol-cravings",
-      "stopping-alcohol-safely"
+      "stopping-alcohol-safely",
+      "how-to-cut-down-on-drinking"
     ]
   },
   "coping-with-alcohol-cravings": {
@@ -313,7 +316,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "after-a-drinking-slip",
       "stopping-alcohol-safely",
-      "standard-drink-india"
+      "standard-drink-india",
+      "how-to-cut-down-on-drinking"
     ]
   },
   "after-a-drinking-slip": {
@@ -511,6 +515,68 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "stopping-alcohol-safely",
       "understanding-audit-score",
       "after-a-drinking-slip"
+    ]
+  },
+  "how-to-cut-down-on-drinking": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Tips on cutting down on alcohol",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/"
+      },
+      {
+        "title": "Tips to try",
+        "publisher": "Rethinking Drinking, National Institute on Alcohol Abuse and Alcoholism (NIAAA), U.S. National Institutes of Health",
+        "url": "https://rethinkingdrinking.niaaa.nih.gov/thinking-about-change/tips-try"
+      },
+      {
+        "title": "Should you cut down or quit?",
+        "publisher": "Rethinking Drinking, National Institute on Alcohol Abuse and Alcoholism (NIAAA), U.S. National Institutes of Health",
+        "url": "https://rethinkingdrinking.niaaa.nih.gov/thinking-about-change/cut-down-or-quit"
+      },
+      {
+        "title": "Building your drink refusal skills",
+        "publisher": "Rethinking Drinking, National Institute on Alcohol Abuse and Alcoholism (NIAAA), U.S. National Institutes of Health",
+        "url": "https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/building-your-drink-refusal-skills"
+      }
+    ],
+    "related": [
+      "standard-drink-india",
+      "coping-with-alcohol-cravings",
+      "stopping-alcohol-safely"
+    ]
+  },
+  "alcohol-and-sleep": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Alcohol and Sleep-Related Problems (He S, Hasler BP, Chakravorty S. Current Opinion in Psychology. 2019;30:117-122)",
+        "publisher": "Archived in PubMed Central (U.S. National Library of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6801009/"
+      },
+      {
+        "title": "Alcohol and the Sleeping Brain (Colrain IM, Nicholas CL, Baker FC. Handbook of Clinical Neurology. 2014;125:415-431)",
+        "publisher": "Archived in PubMed Central (U.S. National Library of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821259/"
+      },
+      {
+        "title": "Insomnia",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/insomnia/"
+      },
+      {
+        "title": "Tips on cutting down on alcohol",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/"
+      }
+    ],
+    "related": [
+      "how-to-cut-down-on-drinking",
+      "stopping-alcohol-safely",
+      "coping-with-alcohol-cravings"
     ]
   }
 };

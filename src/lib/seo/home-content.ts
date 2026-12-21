@@ -20,7 +20,7 @@ export const HOME_FEATURES = [
 ] as const;
 
 /**
- * The six guides, by address and title. A test checks each title against the
+ * The guides, by address and title. A test checks each title against the
  * real guide, so this cannot drift. It is a short list here, not an import of
  * the guides themselves, so the home page does not carry their full text.
  */
@@ -30,7 +30,9 @@ export const HOME_GUIDES = [
   { slug: "standard-drink-india", title: "How much alcohol is in a peg, a beer or a glass of wine?" },
   { slug: "coping-with-alcohol-cravings", title: "What to do when you feel a strong urge to drink alcohol" },
   { slug: "after-a-drinking-slip", title: "I drank after trying to stop. What should I do now?" },
-  { slug: "helping-someone-who-drinks", title: "How to help a family member who drinks too much" }
+  { slug: "helping-someone-who-drinks", title: "How to help a family member who drinks too much" },
+  { slug: "how-to-cut-down-on-drinking", title: "How to cut down on drinking: practical tips that help" },
+  { slug: "alcohol-and-sleep", title: "Does alcohol help you sleep? What drinking does to sleep" }
 ] as const;
 
 /** Questions people actually type into a search box, answered plainly. */
