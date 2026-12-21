@@ -1053,5 +1053,245 @@ export const en: LearnCatalog = {
         ]
       }
     ]
+  },
+  "tele-manas-14416": {
+    "title": "Tele-MANAS 14416: India's free mental-health helpline",
+    "description": "Tele-MANAS is India's free, 24-hour mental-health helpline. Learn how to call 14416, what happens on the call, and when to call 112 instead.",
+    "summary": "Tele-MANAS is a free government helpline for mental health. You can call 14416 at any time of day or night to talk to a trained counsellor in your language, including about worries over drinking.",
+    "keyPoints": [
+      "Call 14416 or 1-800-891-4416. The call is free and the line is open 24 hours a day, every day.",
+      "Trained counsellors answer, and they can connect you to a psychiatrist or psychologist if you need more help.",
+      "You can talk about stress, anxiety, low mood, sleep problems or worries about drinking.",
+      "The service is offered in many Indian languages.",
+      "If someone is in immediate danger, call 112 first."
+    ],
+    "sections": [
+      {
+        "heading": "What Tele-MANAS is",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tele-MANAS is India's national tele-mental-health programme, run by the Ministry of Health and Family Welfare. It started in October 2022. It gives free counselling over the phone to anyone in India who wants support with their mental health."
+          },
+          {
+            "type": "p",
+            "text": "You do not need to be in a crisis to call. Many people call because they feel stressed, anxious or low, cannot sleep, or are worried about their own drinking or someone else's."
+          }
+        ]
+      },
+      {
+        "heading": "How to call",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Dial 14416 from any phone. You can also dial 1-800-891-4416.",
+              "The call is toll-free, so it costs you nothing.",
+              "The line is open 24 hours a day, 7 days a week.",
+              "Choose your language when the call connects. The government says the service is available in 20 Indian languages."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What happens on the call",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A trained counsellor listens and talks with you about what is happening. If you need more specialised help, they can pass your call to a mental-health professional, such as a psychiatrist or a clinical psychologist. They can also tell you where to find in-person care near you."
+          },
+          {
+            "type": "p",
+            "text": "It can help to think beforehand about what you want to say, for example how much you have been drinking and how you have been feeling. You do not need to have the right words. It is fine to say that you do not know where to start."
+          }
+        ]
+      },
+      {
+        "heading": "Other ways to reach Tele-MANAS",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "There is also a Tele-MANAS app, and video consultations have been offered across India since June 2025. The phone line is the quickest way to reach someone."
+          }
+        ]
+      },
+      {
+        "heading": "When to call 112 instead",
+        "blocks": [
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "In an emergency, call 112",
+            "text": "Call 112 if someone has a seizure (fit), is severely confused, or may harm themselves or someone else. Stay with them until help arrives."
+          },
+          {
+            "type": "p",
+            "text": "If you drink heavily or every day, do not stop suddenly on your own. It can be dangerous. Tele-MANAS can talk this through with you, but see a doctor before you stop."
+          }
+        ]
+      }
+    ]
+  },
+  "how-to-say-no-to-a-drink": {
+    "title": "How to say no to a drink at parties, weddings and work",
+    "description": "Being offered a drink is hard when you are cutting down or stopping. Simple phrases and plans to say no politely at parties, weddings and work events.",
+    "summary": "When you are cutting down or have stopped, saying no to a drink gets easier with a few ready phrases and a plan. Keep it short, friendly and firm, and remember that it is your choice.",
+    "keyPoints": [
+      "Keep your answer short, clear and friendly. You do not owe anyone a long reason.",
+      "Have two or three phrases ready, and practise saying them out loud.",
+      "Hold an alcohol-free drink, so fewer people offer you one.",
+      "If the pressure gets too strong, it is fine to leave.",
+      "If you drink heavily or every day, see a doctor before you stop. For support, call Tele-MANAS on 14416."
+    ],
+    "sections": [
+      {
+        "heading": "Why it can feel hard",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pressure can be direct, when someone offers you a drink or keeps insisting. It can also be indirect, when you feel the pull to drink just because everyone around you is drinking. At weddings, festivals and office parties, both kinds are common."
+          }
+        ]
+      },
+      {
+        "heading": "Phrases you can use",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Look at the person, keep it short, and do not hesitate. Start simple and add more only if you need to:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "No, thank you.",
+              "No, thanks, I don't want one.",
+              "I'm not drinking tonight. I'll have a nimbu pani or a soft drink.",
+              "I'm cutting down for my health. It would really help if you didn't offer."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "If someone keeps pushing, repeat yourself calmly: I hear you, but no, thanks. You do not have to explain again."
+          }
+        ]
+      },
+      {
+        "heading": "Plan before you go",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Decide before you arrive whether you will drink at all, and if so how much.",
+              "Practise your words out loud, or with a friend who plays the person offering.",
+              "Ask a friend or family member to support you, and tell them your plan.",
+              "Eat before you go, and get an alcohol-free drink as soon as you arrive.",
+              "Plan how you will get home, so you can leave when you want to."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "If the pressure gets too much",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It is fine to step outside, take a break, or leave early. In the first weeks, you may choose to skip some events where people drink heavily. You can go back later, when saying no feels easier. Suggest meeting friends for food, a film or a walk instead."
+          }
+        ]
+      },
+      {
+        "heading": "Remember, it is your choice",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You are not saying no because you are not allowed. You are saying no because you have decided how you want to live. That decision deserves respect, from others and from you."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "If you drink heavily, do not stop suddenly",
+            "text": "If you drink heavily or every day, stopping suddenly can cause dangerous withdrawal, including seizures (fits). Speak to a doctor before you stop. For support, call Tele-MANAS on 14416. In an emergency, call 112."
+          }
+        ]
+      }
+    ]
+  },
+  "alcohol-anxiety-and-low-mood": {
+    "title": "Does alcohol help with stress and anxiety? Drinking and mood",
+    "description": "A drink can seem to ease stress, but regular heavy drinking is linked to anxiety and low mood. Learn how the cycle works and what can help you break it.",
+    "summary": "Many people drink to feel calmer, but the relief does not last. Heavy drinking is linked to more anxiety and low mood, and drinking to escape those feelings can become a cycle. Mood often improves when people drink less.",
+    "keyPoints": [
+      "Alcohol can give short relief, but heavy drinking is linked to anxiety and depression.",
+      "Hangovers often bring anxiety and low mood the next day.",
+      "Drinking to escape bad feelings can turn into a cycle that makes those feelings worse.",
+      "Many people find their mood improves when they cut down, though it can take weeks or months.",
+      "If you feel low or anxious, call Tele-MANAS on 14416. If someone may harm themselves, call 112."
+    ],
+    "sections": [
+      {
+        "heading": "Why a drink can seem to help",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alcohol slows the brain down, so a drink can make you feel more relaxed for a while. That is why many people reach for one after a hard day, or to feel less nervous with others. The relief is real, but it is short."
+          }
+        ]
+      },
+      {
+        "heading": "How heavy drinking affects mood",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "The NHS says regular heavy drinking is strongly linked to depression, and that hangovers often cause anxiety and low mood.",
+              "Long-term heavy drinking raises the risk of anxiety and depression.",
+              "When a person who drinks heavily stops or cuts down suddenly, anxiety and poor sleep can be signs of withdrawal."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "The cycle",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Researchers at NIAAA, a United States government health institute, describe how this can turn into a cycle. A person drinks to escape stress or sadness. When the alcohol wears off, the bad feelings come back stronger, along with irritability and anxiety. Over time, it takes more alcohol to get the same relief, and drinking becomes a solution that makes the problem worse."
+          }
+        ]
+      },
+      {
+        "heading": "What can help",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Notice when you drink to change how you feel, and what you feel just before.",
+              "Try another way to cope at those times: a walk, a call to a friend, slow breathing, or writing down what is worrying you.",
+              "Cut down step by step, and plan days with no alcohol.",
+              "Talk to someone. Tele-MANAS on 14416 is free, open 24 hours a day, and you can talk about both your mood and your drinking."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Many people find that drinking less helps them feel calmer and more like themselves. Research suggests the brain can recover over months without alcohol. Be patient with yourself if it takes time."
+          }
+        ]
+      },
+      {
+        "heading": "When to get help now",
+        "blocks": [
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Get help straight away",
+            "text": "If you or someone else may be in danger of self-harm, call 112 now. If you drink heavily or every day, do not stop suddenly on your own, because it can cause dangerous withdrawal. Speak to a doctor first."
+          },
+          {
+            "type": "p",
+            "text": "See a doctor if low mood or anxiety does not go away, or makes daily life hard. Talking therapy can help with both mood and drinking."
+          }
+        ]
+      }
+    ]
   }
 };

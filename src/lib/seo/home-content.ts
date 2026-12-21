@@ -32,7 +32,10 @@ export const HOME_GUIDES = [
   { slug: "after-a-drinking-slip", title: "I drank after trying to stop. What should I do now?" },
   { slug: "helping-someone-who-drinks", title: "How to help a family member who drinks too much" },
   { slug: "how-to-cut-down-on-drinking", title: "How to cut down on drinking: practical tips that help" },
-  { slug: "alcohol-and-sleep", title: "Does alcohol help you sleep? What drinking does to sleep" }
+  { slug: "alcohol-and-sleep", title: "Does alcohol help you sleep? What drinking does to sleep" },
+  { slug: "tele-manas-14416", title: "Tele-MANAS 14416: India's free mental-health helpline" },
+  { slug: "how-to-say-no-to-a-drink", title: "How to say no to a drink at parties, weddings and work" },
+  { slug: "alcohol-anxiety-and-low-mood", title: "Does alcohol help with stress and anxiety? Drinking and mood" }
 ] as const;
 
 /** Questions people actually type into a search box, answered plainly. */
