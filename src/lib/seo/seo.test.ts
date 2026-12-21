@@ -88,7 +88,7 @@ describe("the sitemap", () => {
 });
 
 describe("the home page's own words", () => {
-  it("lists the six guides with their real titles", () => {
+  it("lists every guide with its real title", () => {
     expect(HOME_GUIDES.map((g) => g.slug).sort()).toEqual([...LEARN_SLUGS].sort());
     for (const guide of HOME_GUIDES) expect(guide.title).toBe(getLearnArticle("en", guide.slug).title);
   });
