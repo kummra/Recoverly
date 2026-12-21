@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { useI18n } from "@/components/i18n-provider";
 import { useAuth } from "@/hooks/use-auth";
-import { HOME_FAQ, HOME_FEATURES, HOME_GUIDES } from "@/lib/seo/home-content";
+import { HOME_APPS, HOME_FAQ, HOME_FEATURES, HOME_GUIDES } from "@/lib/seo/home-content";
 
 const LINK =
   "rounded underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -52,6 +52,19 @@ export function HomeAbout() {
         <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body sm:text-base">
           {HOME_FEATURES.map((feature) => (
             <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="text-xl font-semibold">What people use Recoverly for</h2>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body sm:text-base">
+          {HOME_APPS.map((app) => (
+            <li key={app.slug}>
+              <Link href={`/apps/${app.slug}`} className={LINK}>
+                {app.heading}
+              </Link>
+            </li>
           ))}
         </ul>
       </div>
