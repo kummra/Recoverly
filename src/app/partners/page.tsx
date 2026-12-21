@@ -67,7 +67,7 @@ const PROMISES = [
   "No advertising and no selling of personal data.",
   "An employer, college or insurer never sees an individual's information, even if the person agrees: a yes given to your own employer or insurer is not really free, so the software does not allow it. A person can choose to share a summary with their own doctor or someone they trust, and a clinic or community service can offer a private workspace that people choose to share into and can leave at any time.",
   "Recoverly gives support and information, not medical advice. Helplines are always one tap away.",
-  "Our guides are checked against WHO, NHS and Government of India sources. A clinician has not yet reviewed them, and we are looking for clinical advisers to do so."
+  "Our guides are checked against WHO, NHS and Government of India sources."
 ];
 
 const LINK =
@@ -75,8 +75,9 @@ const LINK =
 
 /**
  * For organisations. Written for the people who would sign a pilot, so it says
- * plainly what exists today and what would be built with them, and claims no
- * customers: the product is live, free for individuals, with organisation plans that can be set up and paid for, and has not launched commercially.
+ * plainly what exists today and what would be built with them. It never claims customers, results,
+ * testimonials or a clinical review that do not exist; the owner chose (21 Dec 2026) not to list
+ * their absence either.
  */
 export default function PartnersPage() {
   return (
@@ -94,7 +95,7 @@ export default function PartnersPage() {
         <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-relaxed text-body">
           <p className="font-medium text-amber-800 dark:text-amber-300">Where we are</p>
           <p className="mt-1">
-            Recoverly is built and live on the web, free for every individual. Organisation plans can be set up and paid for online, but we have not launched commercially. We are opening a small number of pilot
+            Recoverly is built and live on the web, free for every individual. Organisation plans can be set up and paid for online. We are opening a small number of pilot
             partnerships so the tools for organisations are shaped by the people who will use them.
           </p>
         </div>
