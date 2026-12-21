@@ -1,4 +1,5 @@
 import { getLearnArticle, getLearnMeta, learnLastModified, listLearnArticles, type LearnSlug } from "@/content/learn";
+import { getAppPage, type AppSlug } from "@/content/apps";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { createTranslator } from "@/lib/i18n/dictionaries";
 import { en } from "@/lib/i18n/en";
@@ -230,6 +231,41 @@ export function ArticleStructuredData({ locale, slug }: { locale: Locale; slug: 
         }}
       />
       <Ld data={learnBreadcrumb(locale, slug)} />
+    </>
+  );
+}
+
+/** A "what Recoverly is for" page: its questions as FAQPage, built from the
+ *  same strings the page shows, and a WebPage naming the app it describes. */
+export function AppLandingStructuredData({ locale, slug }: { locale: Locale; slug: AppSlug }) {
+  const page = getAppPage(locale, slug);
+  const url = absoluteUrl(locale, `apps/${slug}`);
+  return (
+    <>
+      <Ld
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: page.title,
+          description: page.description,
+          url,
+          inLanguage: locale,
+          isAccessibleForFree: true,
+          about: { "@type": "SoftwareApplication", name: "Recoverly", applicationCategory: "HealthApplication", url: BASE_URL }
+        }}
+      />
+      <Ld
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: locale,
+          mainEntity: page.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer }
+          }))
+        }}
+      />
     </>
   );
 }

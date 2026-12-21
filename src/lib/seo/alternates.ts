@@ -1,3 +1,4 @@
+import { APP_LOCALES, isAppSlug } from "@/content/apps/types";
 import { LEARN_LOCALES, isLearnLocale, isLearnSlug } from "@/content/learn/types";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
 
@@ -17,6 +18,11 @@ function isLearnRoute(route: string): boolean {
   return section === "learn" && rest.length === 0 && isLearnSlug(slug);
 }
 
+function isAppRoute(route: string): boolean {
+  const [section, slug, ...rest] = route.split("/");
+  return section === "apps" && rest.length === 0 && isAppSlug(slug);
+}
+
 /**
  * The languages a route (no leading slash, no locale prefix) exists in. Empty
  * for English-only pages. The Learn guides have their own, possibly shorter,
@@ -26,6 +32,7 @@ function isLearnRoute(route: string): boolean {
 export function localesForRoute(route: string): readonly Locale[] {
   if ((TRANSLATED_PAGES as readonly string[]).includes(route)) return LOCALES;
   if (isLearnRoute(route)) return LEARN_LOCALES;
+  if (isAppRoute(route)) return APP_LOCALES;
   return [];
 }
 

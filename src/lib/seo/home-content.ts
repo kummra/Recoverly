@@ -38,6 +38,18 @@ export const HOME_GUIDES = [
   { slug: "alcohol-anxiety-and-low-mood", title: "Does alcohol help with stress and anxiety? Drinking and mood" }
 ] as const;
 
+/** The "what Recoverly is for" pages, by address and heading. A test checks
+ *  each heading against the real page (`content/apps`), so this cannot drift,
+ *  and the home page does not carry the pages' text in all nine languages. */
+export const HOME_APPS = [
+  { slug: "sobriety-app", heading: "A free sobriety app that counts your alcohol-free days" },
+  { slug: "quit-drinking-app", heading: "A free app to help you quit drinking" },
+  { slug: "drink-tracker-app", heading: "A free drink tracker to help you cut down" },
+  { slug: "de-addiction-app", heading: "Alcohol de-addiction support in your own language" },
+  { slug: "family-support-app", heading: "Support for families and friends of someone who drinks" },
+  { slug: "craving-help-app", heading: "Help to get through a craving, right when it hits" }
+] as const;
+
 /** Questions people actually type into a search box, answered plainly. */
 export const HOME_FAQ = [
   {
