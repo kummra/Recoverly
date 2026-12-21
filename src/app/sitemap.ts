@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { APP_SLUGS, APPS_UPDATED } from "@/content/apps";
 import { LEARN_SLUGS, learnLastModified } from "@/content/learn";
 import { BASE_URL, absoluteUrl, localesForRoute } from "@/lib/seo/alternates";
 
@@ -55,6 +56,10 @@ const TRANSLATED: Route[] = [
       changeFrequency: "monthly",
       lastModified: learnLastModified(slug)
     })
+  ),
+  // What Recoverly is for, one search intent per page.
+  ...APP_SLUGS.map(
+    (slug): Route => ({ path: `apps/${slug}`, priority: 0.8, changeFrequency: "monthly", lastModified: APPS_UPDATED })
   )
 ];
 
