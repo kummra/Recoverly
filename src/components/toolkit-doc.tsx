@@ -81,7 +81,7 @@ export function ToolkitDoc({
         {children}
         <footer className="border-t border-border pt-4 text-xs leading-relaxed text-subtle">
           {footerNote ??
-            "From Recoverly\u2019s organisation toolkit (recoverly.co.in/partners/toolkit). General guidance for people who run sessions. It is not medical, clinical or legal advice, and a clinician has not reviewed it. Recoverly is a support companion, not treatment."}
+            "From Recoverly\u2019s organisation toolkit (recoverly.co.in/partners/toolkit). General guidance for people who run sessions. It is not medical, clinical or legal advice. Recoverly is a support companion, not treatment."}
         </footer>
       </article>
     </div>

@@ -39,8 +39,7 @@ export function ProgrammeReport({
     <div lang="en" className="mx-auto max-w-3xl space-y-8">
       {example && (
         <p role="note" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed text-body">
-          <strong>Example.</strong> The figures below are invented to show how a report looks. Recoverly is built and live and has not launched commercially, so this is not a real
-          organisation.
+          <strong>Example.</strong> The figures below are invented to show how a report looks. This is not a real organisation.
         </p>
       )}
 
