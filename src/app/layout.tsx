@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { AccountKindProvider } from "@/components/account-kind-provider";
 import { AppLockProvider } from "@/components/app-lock-provider";
 import { AuthProvider } from "@/components/auth-provider";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { I18nProvider } from "@/components/i18n-provider";
 import { ServiceWorkerRegistrar } from "@/components/service-worker";
 import { SiteFooter } from "@/components/site-footer";
@@ -164,6 +165,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={fontVars} suppressHydrationWarning>
       <body>
         <AppStructuredData />
+        <GoogleAnalytics />
         <ThemeProvider>
         <I18nProvider>
         <ServiceWorkerRegistrar />
