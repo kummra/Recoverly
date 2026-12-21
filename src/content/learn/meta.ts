@@ -317,7 +317,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "after-a-drinking-slip",
       "stopping-alcohol-safely",
       "standard-drink-india",
-      "how-to-cut-down-on-drinking"
+      "how-to-cut-down-on-drinking",
+      "how-to-say-no-to-a-drink"
     ]
   },
   "after-a-drinking-slip": {
@@ -408,7 +409,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "coping-with-alcohol-cravings",
       "stopping-alcohol-safely",
-      "helping-someone-who-drinks"
+      "helping-someone-who-drinks",
+      "how-to-say-no-to-a-drink"
     ]
   },
   "helping-someone-who-drinks": {
@@ -514,7 +516,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "stopping-alcohol-safely",
       "understanding-audit-score",
-      "after-a-drinking-slip"
+      "after-a-drinking-slip",
+      "tele-manas-14416"
     ]
   },
   "how-to-cut-down-on-drinking": {
@@ -545,7 +548,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "standard-drink-india",
       "coping-with-alcohol-cravings",
-      "stopping-alcohol-safely"
+      "stopping-alcohol-safely",
+      "how-to-say-no-to-a-drink"
     ]
   },
   "alcohol-and-sleep": {
@@ -576,7 +580,91 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
     "related": [
       "how-to-cut-down-on-drinking",
       "stopping-alcohol-safely",
-      "coping-with-alcohol-cravings"
+      "coping-with-alcohol-cravings",
+      "alcohol-anxiety-and-low-mood"
+    ]
+  },
+  "tele-manas-14416": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Advancing India's Mental Healthcare and Well-Being (11 February 2026)",
+        "publisher": "Press Information Bureau, Government of India",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226319&reg=3&lang=1"
+      },
+      {
+        "title": "Tele Mental Health Assistance and Networking Across States (Tele-MANAS) initiative launched on occasion of World Mental Health Day (10 October 2022)",
+        "publisher": "Press Information Bureau, Ministry of Health and Family Welfare, Government of India",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1866498&reg=48&lang=2"
+      },
+      {
+        "title": "Dial 14416 for free mental health support across India in multiple languages",
+        "publisher": "Administration of Union Territory of Ladakh",
+        "url": "https://ladakh.gov.in/dial-14416-for-free-mental-health-support-across-india-in-multiple-language/"
+      },
+      {
+        "title": "National Mental Health Programme",
+        "publisher": "Directorate General of Health Services, Ministry of Health and Family Welfare, Government of India",
+        "url": "https://dghs.mohfw.gov.in/national-mental-health-programme.php"
+      }
+    ],
+    "related": [
+      "alcohol-anxiety-and-low-mood",
+      "stopping-alcohol-safely",
+      "helping-someone-who-drinks"
+    ]
+  },
+  "how-to-say-no-to-a-drink": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Building your drink refusal skills",
+        "publisher": "Rethinking Drinking, National Institute on Alcohol Abuse and Alcoholism (NIH)",
+        "url": "https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/building-your-drink-refusal-skills"
+      },
+      {
+        "title": "Tips to try",
+        "publisher": "Rethinking Drinking, National Institute on Alcohol Abuse and Alcoholism (NIH)",
+        "url": "https://rethinkingdrinking.niaaa.nih.gov/thinking-about-change/tips-try"
+      },
+      {
+        "title": "Tips on cutting down on alcohol",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/"
+      }
+    ],
+    "related": [
+      "how-to-cut-down-on-drinking",
+      "coping-with-alcohol-cravings",
+      "after-a-drinking-slip"
+    ]
+  },
+  "alcohol-anxiety-and-low-mood": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Neuroscience: The Brain in Addiction and Recovery",
+        "publisher": "Core Resource on Alcohol, National Institute on Alcohol Abuse and Alcoholism (NIH)",
+        "url": "https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/neuroscience-brain-addiction-and-recovery"
+      },
+      {
+        "title": "Tips on cutting down on alcohol",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/"
+      },
+      {
+        "title": "Alcohol-use disorder",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/alcohol-use-disorder/"
+      }
+    ],
+    "related": [
+      "tele-manas-14416",
+      "alcohol-and-sleep",
+      "how-to-cut-down-on-drinking"
     ]
   }
 };
