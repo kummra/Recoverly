@@ -86,7 +86,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "understanding-audit-score",
       "helping-someone-who-drinks",
       "after-a-drinking-slip",
-      "alcohol-and-sleep"
+      "alcohol-and-sleep",
+      "what-happens-when-you-stop-drinking"
     ]
   },
   "understanding-audit-score": {
@@ -250,7 +251,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "understanding-audit-score",
       "coping-with-alcohol-cravings",
       "stopping-alcohol-safely",
-      "how-to-cut-down-on-drinking"
+      "how-to-cut-down-on-drinking",
+      "alcohol-and-your-liver"
     ]
   },
   "coping-with-alcohol-cravings": {
@@ -549,7 +551,8 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "standard-drink-india",
       "coping-with-alcohol-cravings",
       "stopping-alcohol-safely",
-      "how-to-say-no-to-a-drink"
+      "how-to-say-no-to-a-drink",
+      "alcohol-and-blood-pressure"
     ]
   },
   "alcohol-and-sleep": {
@@ -665,6 +668,99 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "tele-manas-14416",
       "alcohol-and-sleep",
       "how-to-cut-down-on-drinking"
+    ]
+  },
+  "what-happens-when-you-stop-drinking": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Alcohol withdrawal",
+        "publisher": "MedlinePlus, US National Library of Medicine (NIH)",
+        "url": "https://medlineplus.gov/ency/article/000764.htm"
+      },
+      {
+        "title": "Drink less",
+        "publisher": "Better Health, NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/better-health/drink-less/"
+      },
+      {
+        "title": "Alcohol intake reduction for controlling hypertension (Cochrane protocol, 2012)",
+        "publisher": "PubMed Central, US National Library of Medicine (NIH)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478138/"
+      },
+      {
+        "title": "Alcohol-related liver disease",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/"
+      }
+    ],
+    "related": [
+      "stopping-alcohol-safely",
+      "alcohol-and-your-liver",
+      "alcohol-and-blood-pressure"
+    ]
+  },
+  "alcohol-and-your-liver": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "Alcohol-related liver disease",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/"
+      },
+      {
+        "title": "Symptoms of alcohol-related liver disease",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/symptoms/"
+      },
+      {
+        "title": "Alcohol's effects on the body",
+        "publisher": "National Institute on Alcohol Abuse and Alcoholism (NIH)",
+        "url": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohols-effects-body"
+      }
+    ],
+    "related": [
+      "what-happens-when-you-stop-drinking",
+      "stopping-alcohol-safely",
+      "how-to-cut-down-on-drinking"
+    ]
+  },
+  "alcohol-and-blood-pressure": {
+    "published": "2026-12-21",
+    "reviewed": "2026-12-21",
+    "sources": [
+      {
+        "title": "High blood pressure (hypertension)",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/high-blood-pressure/"
+      },
+      {
+        "title": "Preventing high blood pressure",
+        "publisher": "NHS (UK National Health Service)",
+        "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/prevention/"
+      },
+      {
+        "title": "The effect of a reduction in alcohol consumption on blood pressure: a systematic review and meta-analysis (Lancet Public Health, 2017)",
+        "publisher": "PubMed Central, US National Library of Medicine (NIH)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6118407/"
+      },
+      {
+        "title": "Alcohol intake reduction for controlling hypertension (Cochrane protocol, 2012)",
+        "publisher": "PubMed Central, US National Library of Medicine (NIH)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478138/"
+      },
+      {
+        "title": "Alcohol's effects on the body",
+        "publisher": "National Institute on Alcohol Abuse and Alcoholism (NIH)",
+        "url": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohols-effects-body"
+      }
+    ],
+    "related": [
+      "what-happens-when-you-stop-drinking",
+      "how-to-cut-down-on-drinking",
+      "standard-drink-india"
     ]
   }
 };

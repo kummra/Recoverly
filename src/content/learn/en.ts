@@ -1293,5 +1293,261 @@ export const en: LearnCatalog = {
         ]
       }
     ]
+  },
+  "what-happens-when-you-stop-drinking": {
+    "title": "What happens when you stop drinking: a simple timeline",
+    "description": "What changes in your body and mind when you stop drinking, from the first hours of withdrawal to more energy, lower blood pressure and a healthier liver.",
+    "summary": "The first days after stopping can be hard, and for heavy drinkers they can be dangerous without a doctor. After that, many people feel more energy, and blood pressure and liver health can start to improve.",
+    "keyPoints": [
+      "If you drink heavily or every day, speak to a doctor before you stop. Stopping suddenly can cause seizures (fits).",
+      "Withdrawal symptoms usually start within 8 hours of the last drink and are often worst between 24 and 72 hours.",
+      "The rise in blood pressure caused by alcohol is largely reversible within 2 to 4 weeks of stopping or cutting down a lot.",
+      "A fatty liver, the first stage of alcohol damage, can usually recover if you stop drinking.",
+      "For support, call Tele-MANAS on 14416. In an emergency, call 112."
+    ],
+    "sections": [
+      {
+        "heading": "Before you stop: check if you need a doctor",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Everyone is different. How you feel depends on how much and how long you have been drinking. If you drink heavily or every day, your body may have got used to alcohol, and stopping all at once can be dangerous."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly if you drink heavily",
+            "text": "Stopping suddenly after heavy drinking can cause dangerous withdrawal, including seizures (fits). Speak to a doctor first, so you can stop safely. For support, call Tele-MANAS on 14416. In an emergency, call 112."
+          }
+        ]
+      },
+      {
+        "heading": "The first 3 days",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Withdrawal symptoms usually start within 8 hours of the last drink. They are often worst between 24 and 72 hours, and some can go on for weeks. Common symptoms include:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Feeling anxious, irritable or low",
+              "Shakiness and tiredness",
+              "Mood swings and nightmares",
+              "Finding it hard to think clearly"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "When to call 112",
+            "text": "Call 112 straight away for a seizure (fit), a high fever, severe confusion, seeing or hearing things that are not there, or an irregular heartbeat."
+          }
+        ]
+      },
+      {
+        "heading": "The first weeks",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Many people start to feel less tired and more energetic, and they notice the money they are saving. Drinking raises blood pressure, and this rise is largely reversible within 2 to 4 weeks of stopping or cutting down a lot."
+          },
+          {
+            "type": "p",
+            "text": "Cravings can still come and go. They usually pass if you wait, distract yourself or talk to someone."
+          }
+        ]
+      },
+      {
+        "heading": "The months that follow",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Over time, drinking less lowers your risk of stroke, high blood pressure, liver disease and cancer. Many people also notice better mood, memory and sleep, and find it easier to manage their weight."
+          },
+          {
+            "type": "p",
+            "text": "The liver can heal from early damage. A fatty liver can usually recover if you stop drinking. Later damage, called cirrhosis, usually cannot be reversed, which is why stopping early matters."
+          }
+        ]
+      },
+      {
+        "heading": "If you slip",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A slip does not undo the progress you have made. Notice what led to it, plan for next time, and keep going. Talking to someone you trust can help."
+          }
+        ]
+      }
+    ]
+  },
+  "alcohol-and-your-liver": {
+    "title": "Alcohol and your liver: signs of damage and what helps",
+    "description": "How drinking too much harms the liver, the three stages of alcohol-related liver disease, the warning signs to watch for, and why stopping early matters.",
+    "summary": "Drinking too much over a long time can damage the liver, often with no symptoms at first. Early damage can usually heal if you stop drinking, but later damage usually cannot be reversed.",
+    "keyPoints": [
+      "Alcohol-related liver disease often has no symptoms until the liver is badly damaged.",
+      "There are 3 stages: fatty liver, alcohol-related hepatitis and cirrhosis.",
+      "A fatty liver can usually recover if you stop drinking. Cirrhosis usually cannot be reversed.",
+      "Vomiting blood, black sticky poo or sudden confusion need emergency care. Call 112.",
+      "If you drink heavily, speak to a doctor before you stop. For support, call Tele-MANAS on 14416."
+    ],
+    "sections": [
+      {
+        "heading": "How alcohol harms the liver",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The liver breaks down alcohol. Drinking too much over a long time damages it, and the damage builds up slowly. Many people feel fine until the liver is badly harmed, so do not wait for symptoms."
+          },
+          {
+            "type": "p",
+            "text": "The risk is higher for women, and for people who have hepatitis C, diabetes, extra weight, or a family history of liver disease."
+          }
+        ]
+      },
+      {
+        "heading": "The 3 stages",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Fatty liver: fat builds up in the liver. The liver can usually recover if you stop drinking.",
+              "Alcohol-related hepatitis: the liver becomes swollen and inflamed. You may be able to recover from some of the damage if you stop drinking.",
+              "Cirrhosis: the liver is badly scarred. This damage usually cannot be reversed, but stopping drinking can stop it getting worse."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Early signs",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Feeling very tired",
+              "Not wanting to eat, or losing weight without trying",
+              "Feeling sick or being sick",
+              "Discomfort in the upper right side of your tummy"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Later signs",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Yellow skin or yellow whites of the eyes (jaundice)",
+              "A swollen tummy or swollen legs",
+              "Shaking hands",
+              "Confusion"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Get emergency help",
+            "text": "Call 112 if you vomit blood, have black sticky poo, have bad tummy pain, find it hard to breathe, or become suddenly confused."
+          }
+        ]
+      },
+      {
+        "heading": "What helps",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The most important step is to stop drinking completely. A doctor can check your liver and help you stop safely. Ask about a liver check if you have been drinking heavily, even if you feel well."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly if you drink heavily",
+            "text": "Stopping suddenly after heavy drinking can be very dangerous, including seizures (fits). Get medical help first. For support, call Tele-MANAS on 14416."
+          }
+        ]
+      }
+    ]
+  },
+  "alcohol-and-blood-pressure": {
+    "title": "Alcohol and blood pressure: what cutting down can do",
+    "description": "Drinking too much raises blood pressure, which usually has no symptoms. Learn how cutting down can lower it, and when to get your blood pressure checked.",
+    "summary": "High blood pressure usually has no symptoms, and drinking too much is one of its causes. Cutting down can lower it, often within weeks, especially for people who drink a lot.",
+    "keyPoints": [
+      "High blood pressure usually has no symptoms. The only way to know is to get it checked.",
+      "Untreated, it raises the risk of heart attack, stroke, heart failure and kidney disease.",
+      "The rise caused by alcohol is largely reversible within 2 to 4 weeks of stopping or cutting down a lot.",
+      "Cutting down helps most for people who drink more than 2 drinks a day.",
+      "If you drink heavily, speak to a doctor before you stop. For support, call Tele-MANAS on 14416."
+    ],
+    "sections": [
+      {
+        "heading": "Why blood pressure matters",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "High blood pressure puts extra strain on your heart and blood vessels. If it is not treated, it raises the risk of heart attack, stroke, heart failure, kidney disease and dementia. It usually has no symptoms, so many people do not know they have it."
+          }
+        ]
+      },
+      {
+        "heading": "How alcohol raises it",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Drinking too much can raise blood pressure and speed up the heart. Over many years, heavy drinking can also weaken the heart muscle and raise the risk of stroke."
+          }
+        ]
+      },
+      {
+        "heading": "What cutting down can do",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The rise in blood pressure caused by alcohol is largely reversible within 2 to 4 weeks of stopping or cutting down a lot."
+          },
+          {
+            "type": "p",
+            "text": "A review of 36 trials found that cutting down lowered blood pressure in people who drank more than 2 drinks a day, but not in people who drank 2 or fewer. In that review, 1 drink held 12 grams of alcohol. The biggest drop was in people who drank 6 or more drinks a day and cut down by about half."
+          }
+        ]
+      },
+      {
+        "heading": "Other steps that help",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Eat less salt",
+              "Be active for about 150 minutes a week",
+              "Lose weight if you are overweight",
+              "Do not smoke",
+              "Cut down on tea, coffee and other caffeine drinks"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "If a doctor has given you treatment for blood pressure, keep following their advice, and ask before you change anything."
+          }
+        ]
+      },
+      {
+        "heading": "Get checked",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Ask a doctor, nurse or pharmacist to check your blood pressure, especially if you drink often. Checking it again after a few weeks of drinking less can show you the difference."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly if you drink heavily",
+            "text": "If you drink heavily or every day, stopping suddenly can cause dangerous withdrawal, including seizures (fits). Speak to a doctor before you stop. For support, call Tele-MANAS on 14416. In an emergency, call 112."
+          }
+        ]
+      }
+    ]
   }
 };
