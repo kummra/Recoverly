@@ -44,8 +44,8 @@ const PROMISES = [
  * poster maker and the safety documents are open to everyone; the session documents and
  * programme codes are for organisations with a plan, and the page says so. It says plainly
  * what an organisation does NOT get (any view of its people), because that is both the
- * promise to them and the reason they will use it, and it claims no customers: the
- * product has not launched commercially.
+ * promise to them and the reason they will use it. It never claims customers or a clinical review
+ * that do not exist (and, by the owner's choice of 21 Dec 2026, does not list their absence).
  */
 export default function ToolkitPage() {
   return (
@@ -64,7 +64,7 @@ export default function ToolkitPage() {
           <Link href="/pricing" className={LINK}>
             plans and pricing
           </Link>
-          ). Recoverly is built and live and has not launched commercially, so these are tools offered as they are.
+          ). These are tools offered as they are.
         </p>
       </header>
 
@@ -177,7 +177,7 @@ export default function ToolkitPage() {
         </h2>
         <p className="max-w-3xl leading-relaxed text-body">
           Two printable documents for whoever runs the conversation. Neither adds health facts of its own: where a fact is needed, it comes from the app&rsquo;s safety wording or
-          from our guides, which are checked against WHO, NHS and Government of India sources, and which a clinician has not yet reviewed.
+          from our guides, which are checked against WHO, NHS and Government of India sources.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Card>
