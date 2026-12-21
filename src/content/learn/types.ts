@@ -42,7 +42,10 @@ export const LEARN_SLUGS = [
   "alcohol-and-sleep",
   "tele-manas-14416",
   "how-to-say-no-to-a-drink",
-  "alcohol-anxiety-and-low-mood"
+  "alcohol-anxiety-and-low-mood",
+  "what-happens-when-you-stop-drinking",
+  "alcohol-and-your-liver",
+  "alcohol-and-blood-pressure"
 ] as const;
 
 export type LearnSlug = (typeof LEARN_SLUGS)[number];
