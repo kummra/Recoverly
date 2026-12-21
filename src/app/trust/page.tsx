@@ -53,7 +53,7 @@ export default function TrustPage() {
 
       <DocSection title="Where the data lives">
         <DocPara>
-          {"The app runs on Vercel and stores accounts and records with Google Firebase (Authentication and Firestore). Data is encrypted in transit and at rest by those providers. Browsers cannot read the server-only collections used for sharing and counting, and this was checked against the real security rules. An organisation that pays by card does so on Stripe's own payment page, so card details go to Stripe and never reach us; we keep only the organisation's name, its kind, its plan and the date it renews. We have not yet confirmed India-only data residency, so do not assume it."}
+          {"The app runs on Vercel and stores accounts and records with Google Firebase (Authentication and Firestore). Data is encrypted in transit and at rest by those providers. Browsers cannot read the server-only collections used for sharing and counting, and this was checked against the real security rules. An organisation that pays by card does so on Stripe's own payment page, so card details go to Stripe and never reach us; we keep only the organisation's name, its kind, its plan and the date it renews. Google Analytics counts visits to the site's pages, with Google's advertising features switched off. It is never sent a name, an email address, records or chats, it receives a summary, workspace, report or programme-code link only as the name of its section, and it does not run on the help card that other sites embed. We have not yet confirmed India-only data residency, so do not assume it."}
         </DocPara>
       </DocSection>
 
@@ -76,7 +76,7 @@ export default function TrustPage() {
             "A person on two devices can be counted twice in the headcount, and people who do not tick are not counted. The report says so.",
             "An organisation that made many accounts could pad a small total past 20. The threshold protects people from casual identification, not from a determined insider.",
             "The translations of the privacy text have not been reviewed by native speakers; the English version governs.",
-            "The AI companion is a support tool, not a counsellor, and its guides have not yet had a clinical review.",
+            "The AI companion is a support tool, not a counsellor.",
           ]}
         />
       </DocSection>
