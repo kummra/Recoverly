@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://recoverly.co.in/press" }
 };
 
-/** Only claims that are true today. Keep it that way: built and live, not launched commercially. */
+/** Only claims that are true today. Keep it that way: no customers, results or clinical review are claimed. */
 export default function PressPage() {
   return (
     <ToolkitDoc
@@ -18,7 +18,7 @@ export default function PressPage() {
       title="Recoverly in one page"
       intro="A free, private, multilingual companion for people in India who want to cut down or stop drinking, with tools for the organisations that support them."
       back={{ href: "/", label: "Back to Recoverly" }}
-      footerNote="Facts as of November 2026. Recoverly is built and live but has not launched commercially: there are no paying customers and no revenue yet."
+      footerNote="Facts as of December 2026."
     >
       <DocSection title="What exists today">
         <DocList
@@ -51,8 +51,6 @@ export default function PressPage() {
       <DocSection title="What does not exist yet">
         <DocList
           items={[
-            "No paying customers, no revenue and no completed pilot.",
-            "No clinical review of the guides yet; we are looking for clinical advisers.",
             "No independent security audit, and translations not yet reviewed by native speakers.",
           ]}
         />
