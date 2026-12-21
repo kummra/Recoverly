@@ -35,7 +35,10 @@ export const HOME_GUIDES = [
   { slug: "alcohol-and-sleep", title: "Does alcohol help you sleep? What drinking does to sleep" },
   { slug: "tele-manas-14416", title: "Tele-MANAS 14416: India's free mental-health helpline" },
   { slug: "how-to-say-no-to-a-drink", title: "How to say no to a drink at parties, weddings and work" },
-  { slug: "alcohol-anxiety-and-low-mood", title: "Does alcohol help with stress and anxiety? Drinking and mood" }
+  { slug: "alcohol-anxiety-and-low-mood", title: "Does alcohol help with stress and anxiety? Drinking and mood" },
+  { slug: "what-happens-when-you-stop-drinking", title: "What happens when you stop drinking: a simple timeline" },
+  { slug: "alcohol-and-your-liver", title: "Alcohol and your liver: signs of damage and what helps" },
+  { slug: "alcohol-and-blood-pressure", title: "Alcohol and blood pressure: what cutting down can do" }
 ] as const;
 
 /** The "what Recoverly is for" pages, by address and heading. A test checks
