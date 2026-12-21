@@ -859,5 +859,199 @@ export const en: LearnCatalog = {
         ]
       }
     ]
+  },
+  "how-to-cut-down-on-drinking": {
+    "title": "How to cut down on drinking: practical tips that help",
+    "description": "Simple ways to drink less: track your drinks, set a limit, plan drink-free days and handle urges. And when cutting down is not enough.",
+    "summary": "Drinking less is easier with a plan. Track what you drink, set a limit before you start, choose smaller and weaker drinks, and plan days without alcohol. If you drink heavily every day, see a doctor first.",
+    "keyPoints": [
+      "Write down every drink for one or two weeks, so you know where you are starting from.",
+      "Decide your limit before you start, and plan some days each week with no alcohol.",
+      "Choose smaller and weaker drinks, eat first, and drink water between drinks.",
+      "If you drink heavily or every day, do not stop or cut down suddenly on your own. See a doctor first.",
+      "If you cannot keep to your limits after 2 to 3 months, think about stopping completely and getting help."
+    ],
+    "sections": [
+      {
+        "heading": "Start by knowing how much you drink",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Many people drink more than they think. For one or two weeks, write down every drink: what it was, how much, and when. You can use a notebook, a note on your phone or the Recoverly app. Noting each drink before you have it can help you slow down."
+          },
+          {
+            "type": "p",
+            "text": "At home, measure your drinks. A large peg poured by a friend can hold much more alcohol than a small one. Our guide to standard drinks explains how much alcohol is in a peg, a beer or a glass of wine."
+          }
+        ]
+      },
+      {
+        "heading": "Set a limit you can keep",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Decide before you start how many drinks you will have, and stop when you reach that number.",
+              "Plan some days every week with no alcohol at all.",
+              "Take only a fixed amount of money when you go out.",
+              "Ask the host not to fill your glass again before it is empty."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Tell family or friends what you are doing. People who know it matters to you are more likely to support you."
+          }
+        ]
+      },
+      {
+        "heading": "Make each drink count for less",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Choose a smaller size, such as a small peg or a small glass instead of a large one.",
+              "Choose drinks with less alcohol. The strength is printed on the label as ABV.",
+              "Eat before you drink and while you drink.",
+              "Have a glass of water or another drink without alcohol between drinks."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Plan for the moments that lead to drinking",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Notice the people, places, times and feelings that lead you to drink, and plan something else for those moments."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Keep little or no alcohol at home.",
+              "Have a short, polite answer ready, such as: No, thanks, I am not drinking today.",
+              "When an urge comes, wait, do something else, or call someone you trust. An urge usually passes.",
+              "Find other ways to relax, celebrate or handle stress, such as a walk, a hobby or time with friends."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "When cutting down is not enough",
+        "blocks": [
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly if you drink heavily",
+            "text": "If you drink heavily or every day, stopping or cutting down suddenly can cause dangerous withdrawal, including seizures (fits). Speak to a doctor before you change how much you drink."
+          },
+          {
+            "type": "p",
+            "text": "Stopping completely is usually the better aim if you have tried to cut down but cannot keep to your limits, if drinking causes or worsens a health problem, if you take a medicine that does not mix with alcohol, or if you are or may be pregnant. If you have made no progress after 2 to 3 months, think about stopping completely, getting professional help, or both."
+          },
+          {
+            "type": "p",
+            "text": "For support, call Tele-MANAS on 14416, the free national mental-health helpline. In an emergency, call 112."
+          }
+        ]
+      },
+      {
+        "heading": "What you may notice",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Many people find that drinking less helps them feel better in the morning, have more energy, sleep better and feel calmer. Every day you keep to your plan counts, even if some days are harder than others."
+          }
+        ]
+      }
+    ]
+  },
+  "alcohol-and-sleep": {
+    "title": "Does alcohol help you sleep? What drinking does to sleep",
+    "description": "Alcohol can help you fall asleep, but it breaks up sleep later in the night. Learn how drinking affects sleep and what helps when you cut down.",
+    "summary": "A drink at night may help you fall asleep, but sleep in the second half of the night becomes lighter and broken. Sleep often gets better when you drink less, though it can take time.",
+    "keyPoints": [
+      "Alcohol can make you fall asleep sooner, but you are more likely to wake up later in the night.",
+      "It reduces REM sleep, the stage of sleep when most dreaming happens.",
+      "It can make snoring and pauses in breathing during sleep worse.",
+      "Poor sleep is common after people stop drinking. It often improves, but it can take several months.",
+      "If you drink heavily or every day, see a doctor before you stop. For support, call Tele-MANAS on 14416."
+    ],
+    "sections": [
+      {
+        "heading": "A short answer",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alcohol slows the brain down, so a drink before bed can make you feel sleepy and fall asleep sooner. But as your body clears the alcohol during the night, sleep becomes lighter, you wake up more often, and you may feel less rested in the morning."
+          },
+          {
+            "type": "p",
+            "text": "Many people drink to help them sleep. Using alcohol this way is linked to more sleep problems, not fewer."
+          }
+        ]
+      },
+      {
+        "heading": "What happens during the night",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "In the first half of the night, sleep may be deeper than usual.",
+              "In the second half, as the alcohol wears off, you wake up more often and sleep is lighter.",
+              "REM sleep, the stage linked to dreaming, comes later and is shorter.",
+              "After heavy drinking, it can take longer to fall asleep, and you spend less of the night asleep."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Snoring and breathing during sleep",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alcohol can make snoring and pauses in breathing during sleep (sleep apnoea) worse, and it can lower the level of oxygen in the blood. This is more likely in people who already snore. Researchers advise people with these problems to avoid alcohol, especially before bed."
+          }
+        ]
+      },
+      {
+        "heading": "Sleep when you drink less or stop",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Trouble sleeping is very common in people who drink heavily, both while they drink and in the weeks after they stop. For many people, sleep gets better with time. For some, poor sleep and vivid dreams continue for several months. Poor sleep can also make it harder to stay away from alcohol, so it is worth looking after."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly if you drink heavily",
+            "text": "If you drink heavily or every day, stopping suddenly can cause dangerous withdrawal. Trouble sleeping, shaking, sweating and anxiety can be signs of it. Speak to a doctor before you stop. If someone has a seizure or severe confusion, call 112."
+          }
+        ]
+      },
+      {
+        "heading": "Habits that help you sleep",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Get up at the same time every day, including weekends.",
+              "Avoid alcohol, tea and coffee in the 6 hours before bed.",
+              "Wind down for at least an hour before bed, for example with a bath or a book.",
+              "Keep your bedroom dark and quiet, and put your phone and other screens away before bed.",
+              "Be active during the day, but not in the 4 hours before bed, and avoid naps."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See a doctor if changing your habits has not helped, if you have had trouble sleeping for months, or if poor sleep is making daily life hard. Ask a doctor before you take anything to help you sleep. For support, call Tele-MANAS on 14416, the free national mental-health helpline."
+          }
+        ]
+      }
+    ]
   }
 };
