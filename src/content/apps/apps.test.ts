@@ -123,3 +123,31 @@ describe("app pages: discovery", () => {
     }
   });
 });
+
+describe("apps hub: the page for broad \"alcohol app\" searches", () => {
+  it("has a title that fits a search result and names alcohol", () => {
+    const common = APP_CATALOGS.en.common;
+    expect(common.hubTitle.length).toBeLessThanOrEqual(60);
+    expect(common.hubTitle.toLowerCase()).toContain("alcohol app");
+    expect(common.hubDescription.length).toBeGreaterThanOrEqual(110);
+    expect(common.hubDescription.length).toBeLessThanOrEqual(160);
+  });
+
+  it("exists in all nine languages and is in the sitemap", () => {
+    expect(localesForRoute("apps")).toEqual(APP_LOCALES);
+    expect(alternatesFor("ml", "apps").canonical).toBe("https://recoverly.co.in/ml/apps");
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain("https://recoverly.co.in/apps");
+    expect(urls).toContain("https://recoverly.co.in/gu/apps");
+  });
+
+  it("is linked from every guide through two fitting app pages", async () => {
+    const { GUIDE_APPS } = await import("@/components/learn-article");
+    const { LEARN_SLUGS } = await import("@/content/learn");
+    expect(Object.keys(GUIDE_APPS).sort()).toEqual([...LEARN_SLUGS].sort());
+    for (const apps of Object.values(GUIDE_APPS)) {
+      expect(new Set(apps).size).toBe(2);
+      for (const app of apps) expect(APP_SLUGS).toContain(app);
+    }
+  });
+});

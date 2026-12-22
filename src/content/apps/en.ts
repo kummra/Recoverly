@@ -12,7 +12,12 @@ export const en: AppCatalog = {
     "safetyText": "If you drink heavily or every day, see a doctor before you stop, because stopping suddenly can cause seizures (fits). Recoverly is a support tool, not medical care. To talk to someone, call Tele-MANAS on 14416. In an emergency, call 112.",
     "startCta": "Start free",
     "howItWorks": "See how it works",
-    "guidesLink": "Read the guides"
+    "guidesLink": "Read the guides",
+    "hubTitle": "Free alcohol app for India: quit, cut down or stay sober",
+    "hubDescription": "Recoverly is a free, private alcohol app for India to quit drinking, track drinks, count sober days and get craving help, in 9 languages.",
+    "hubHeading": "Recoverly: a free alcohol app to quit or cut down drinking",
+    "hubIntro": "Recoverly is a free app for anyone who wants to quit alcohol, drink less or stay sober, and for the family and friends who support them. It runs in your phone's browser in English and 8 Indian languages. Choose what you need below.",
+    "hubLink": "See everything the Recoverly app does"
   },
   "pages": {
     "sobriety-app": {
@@ -66,7 +71,7 @@ export const en: AppCatalog = {
       ]
     },
     "quit-drinking-app": {
-      "title": "Quit drinking app: free help to stop alcohol",
+      "title": "Quit alcohol app: free help to stop drinking",
       "description": "Want to quit alcohol? Recoverly is a free app with a quit goal, craving help, a self-check and helplines, in English and 8 Indian languages.",
       "heading": "A free app to help you quit drinking",
       "intro": "Deciding to stop drinking is a big step, and you do not have to do it alone. Recoverly gives you a quit goal, a way to see your progress, help for cravings and the numbers to call when you need a person. Start with the free self-check to see where you are.",
@@ -116,7 +121,7 @@ export const en: AppCatalog = {
       ]
     },
     "drink-tracker-app": {
-      "title": "Drink tracker app: cut down on alcohol for free",
+      "title": "Alcohol tracker app: log drinks and cut down for free",
       "description": "Log every drink in ml, set a weekly limit and see your progress. Recoverly is a free, private drink tracker to cut down on alcohol, in 9 languages.",
       "heading": "A free drink tracker to help you cut down",
       "intro": "Not everyone wants to stop completely. If you want to drink less, Recoverly lets you log drinks as you have them, set a weekly limit and see how this month compares with last month. Your records belong to your account and nobody else can see them.",

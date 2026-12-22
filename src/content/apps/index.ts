@@ -14,7 +14,7 @@ import { APP_SLUGS, type AppCatalog, type AppCommon, type AppPage, type AppSlug 
 export const APP_CATALOGS: Record<Locale, AppCatalog> = { en, hi, mr, pa, ta, te, kn, ml, gu };
 
 /** When the pages were written, for the sitemap. Bump when the copy changes. */
-export const APPS_UPDATED = "2026-12-21";
+export const APPS_UPDATED = "2026-12-22";
 
 export function getAppPage(locale: Locale, slug: AppSlug): AppPage {
   return APP_CATALOGS[locale].pages[slug];
