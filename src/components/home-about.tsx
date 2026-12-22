@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useI18n } from "@/components/i18n-provider";
 import { APP_LOOK } from "@/components/app-icons";
 import { FEATURE_SPOTS } from "@/components/illustrations";
+import { APP_PHOTOS, Photo } from "@/components/photos";
 import { APP_SCENES, TalkScene } from "@/components/scenes";
 import { useAuth } from "@/hooks/use-auth";
 import { ACCENTS, accentAt } from "@/lib/accents";
@@ -110,6 +111,7 @@ export function HomeAbout() {
           {HOME_APPS.map((app) => {
             const { Icon, accent } = APP_LOOK[app.slug];
             const Scene = APP_SCENES[app.slug];
+            const photo = APP_PHOTOS[app.slug];
             return (
               <li key={app.slug}>
                 <Link
@@ -120,7 +122,11 @@ export function HomeAbout() {
                     accent.hover
                   )}
                 >
-                  <Scene className="rounded-lg" />
+                  {photo ? (
+                    <Photo name={photo} sizes="(min-width: 640px) 30rem, 100vw" className="rounded-lg" />
+                  ) : (
+                    <Scene className="rounded-lg" />
+                  )}
                   <span className="flex items-center gap-3">
                     <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", accent.tile)}>
                       <Icon className="h-5 w-5" aria-hidden />
