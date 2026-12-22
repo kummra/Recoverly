@@ -8,6 +8,7 @@ import { ShareButton } from "@/components/share-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { createTranslator } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/types";
+import { ACCENTS } from "@/lib/accents";
 import { localisedPath } from "@/lib/seo/alternates";
 import { cn } from "@/lib/utils";
 
@@ -124,10 +125,10 @@ export function LearnArticleView({ locale, slug }: { locale: Locale; slug: Learn
         </div>
       </header>
 
-      <Card>
+      <Card className={ACCENTS.sky.card}>
         <CardContent className="pt-6">
           <h2 className="flex items-center gap-2 text-base font-semibold">
-            <ListChecks className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            <ListChecks className={cn("h-4 w-4", ACCENTS.sky.text)} aria-hidden />
             {t("learn.inShort")}
           </h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body">
@@ -169,7 +170,7 @@ export function LearnArticleView({ locale, slug }: { locale: Locale; slug: Learn
       {meta.related.length > 0 && (
         <section className="space-y-2">
           <h2 className="flex items-center gap-2 text-base font-semibold">
-            <BookOpen className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            <BookOpen className={cn("h-4 w-4", ACCENTS.amber.text)} aria-hidden />
             {t("learn.related")}
           </h2>
           <ul className="space-y-1.5 text-sm">
@@ -184,7 +185,8 @@ export function LearnArticleView({ locale, slug }: { locale: Locale; slug: Learn
         </section>
       )}
 
-      <Card>
+      <Card className={cn("relative overflow-hidden", ACCENTS.violet.card)}>
+        <div className={cn("absolute inset-x-0 top-0 h-1", ACCENTS.violet.bar)} aria-hidden />
         <CardContent className="space-y-2 pt-6">
           <h2 className="text-base font-semibold">{t("learn.appTitle")}</h2>
           <p className="text-sm leading-relaxed text-body">{t("learn.appBody")}</p>
