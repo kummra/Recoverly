@@ -165,7 +165,7 @@ export const en: LearnCatalog = {
     ]
   },
   "understanding-audit-score": {
-    "title": "What does my AUDIT score mean?",
+    "title": "What does my AUDIT score mean? Score ranges explained",
     "description": "The AUDIT is a 10-question alcohol self-check from the WHO. See what each score range suggests, a safe next step, and why it is not a diagnosis.",
     "summary": "Your AUDIT score is a number from 0 to 40 that suggests a level of risk from drinking. It is a first check, not a diagnosis, and every range has a sensible next step.",
     "keyPoints": [
@@ -703,8 +703,8 @@ export const en: LearnCatalog = {
     ]
   },
   "helping-someone-who-drinks": {
-    "title": "How to help a family member who drinks too much",
-    "description": "Calm, practical steps for families in India: how to talk about drinking, what to avoid, when to see a doctor, and when to call 112 for help.",
+    "title": "How to help a husband or family member who drinks too much",
+    "description": "Calm, practical steps for families in India when a husband, wife or parent drinks too much: what to say, what to avoid, and when to call 112.",
     "summary": "You cannot control another person's drinking, but your support can make a difference. Here is how to talk, what to avoid, and how to keep everyone safe.",
     "keyPoints": [
       "Talk when the person has not been drinking. Speak about your own worry, not their faults.",
