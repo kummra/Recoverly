@@ -7,6 +7,7 @@ import { HeartHandshake, Sparkles, ArrowRight, BookOpen, Building2, TrendingDown
 import { useAccountKind } from "@/components/account-kind-provider";
 import { HomeAbout } from "@/components/home-about";
 import { HeroIllustration } from "@/components/illustrations";
+import { CalmScene, FamilyScene, SunriseScene } from "@/components/scenes";
 import { useI18n } from "@/components/i18n-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { homeForKind } from "@/lib/account-kind";
@@ -173,6 +174,14 @@ export default function HomePage() {
           <HeroIllustration className="mx-auto max-w-sm" />
           </div>
         </section>
+      ) : null}
+      {!user ? (
+        // A fresh start, family beside you and a calm moment: what the app is for, in pictures.
+        <div className="grid gap-4 sm:grid-cols-3" aria-hidden>
+          <SunriseScene className="rounded-2xl shadow-sm ring-1 ring-amber-500/20" />
+          <FamilyScene className="rounded-2xl shadow-sm ring-1 ring-rose-500/20" />
+          <CalmScene className="rounded-2xl shadow-sm ring-1 ring-violet-500/20" />
+        </div>
       ) : (
       <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-100 via-sky-100 to-fuchsia-100 p-6 dark:from-emerald-900/40 dark:via-indigo-950/40 dark:to-fuchsia-900/30 sm:p-8">
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-400/15 blur-3xl" aria-hidden />

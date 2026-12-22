@@ -113,7 +113,7 @@ body {
 
 /* A strip of all six colours: the top of the header and footer. */
 .rainbow-bar {
-  background-image: linear-gradient(90deg, #10b981, #0ea5e9, #8b5cf6, #ec4899, #f43f5e, #f59e0b, #10b981);
+  background-image: linear-gradient(90deg, #10b981, #14b8a6, #06b6d4, #0ea5e9, #6366f1, #8b5cf6, #d946ef, #ec4899, #f43f5e, #f97316, #f59e0b, #84cc16, #10b981);
   background-size: 200% 100%;
   animation: rainbowSlide 12s linear infinite;
 }
