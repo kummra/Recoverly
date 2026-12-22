@@ -1,10 +1,15 @@
 "use client";
 
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { useI18n } from "@/components/i18n-provider";
+import { APP_LOOK } from "@/components/app-icons";
+import { FEATURE_SPOTS } from "@/components/illustrations";
 import { useAuth } from "@/hooks/use-auth";
+import { ACCENTS, accentAt } from "@/lib/accents";
 import { HOME_APPS, HOME_FAQ, HOME_FEATURES, HOME_GUIDES } from "@/lib/seo/home-content";
+import { cn } from "@/lib/utils";
 
 const LINK =
   "rounded underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -49,27 +54,51 @@ export function HomeAbout() {
 
       <div className="space-y-3">
         <h2 className="text-xl font-semibold">What you can do in Recoverly</h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body sm:text-base">
-          {HOME_FEATURES.map((feature) => (
-            <li key={feature}>{feature}</li>
-          ))}
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {HOME_FEATURES.map((feature, index) => {
+            const accent = accentAt(index);
+            const Spot = FEATURE_SPOTS[index % FEATURE_SPOTS.length];
+            return (
+              <li
+                key={feature}
+                className={cn("relative overflow-hidden rounded-2xl border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg", accent.card, accent.hover)}
+              >
+                <div className={cn("absolute inset-x-0 top-0 h-1", accent.bar)} aria-hidden />
+                <Spot className="mb-2" />
+                <p className="text-sm font-medium leading-snug text-foreground sm:text-base">{feature}</p>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
       <div className="space-y-3">
         <h2 className="text-xl font-semibold">What people use Recoverly for</h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body sm:text-base">
-          {HOME_APPS.map((app) => (
-            <li key={app.slug}>
-              <Link href={`/apps/${app.slug}`} className={LINK}>
-                {app.heading}
-              </Link>
-            </li>
-          ))}
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {HOME_APPS.map((app) => {
+            const { Icon, accent } = APP_LOOK[app.slug];
+            return (
+              <li key={app.slug}>
+                <Link
+                  href={`/apps/${app.slug}`}
+                  className={cn(
+                    "group flex h-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
+                    accent.hover
+                  )}
+                >
+                  <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", accent.tile)}>
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="flex-1 group-hover:underline">{app.heading}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <p className="text-sm text-body sm:text-base">
-          <Link href="/apps" className={LINK}>
+          <Link href="/apps" className={cn(LINK, "inline-flex items-center gap-1 font-medium", ACCENTS.violet.text)}>
             Everything the free alcohol app does
+            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </p>
       </div>
@@ -79,9 +108,10 @@ export function HomeAbout() {
         <p className="text-sm leading-relaxed text-body sm:text-base">
           Plain-language guides, each with the public-health sources it was checked against. You do not need an account to read them.
         </p>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body sm:text-base">
-          {HOME_GUIDES.map((guide) => (
-            <li key={guide.slug}>
+        <ul className="grid gap-x-6 gap-y-2 text-sm leading-relaxed text-body sm:grid-cols-2 sm:text-base">
+          {HOME_GUIDES.map((guide, index) => (
+            <li key={guide.slug} className="flex gap-2.5">
+              <span className={cn("mt-2 h-2 w-2 shrink-0 rounded-full", accentAt(index).dot)} aria-hidden />
               <Link href={`/learn/${guide.slug}`} className={LINK}>
                 {guide.title}
               </Link>
@@ -95,8 +125,13 @@ export function HomeAbout() {
         </p>
       </div>
 
-      <div className="space-y-3">
-        <h2 className="text-xl font-semibold">Safe, private and never medical advice</h2>
+      <div className={cn("space-y-3 rounded-2xl border p-5", ACCENTS.amber.card)}>
+        <h2 className="flex items-center gap-3 text-xl font-semibold">
+          <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", ACCENTS.amber.tile)}>
+            <ShieldCheck className="h-5 w-5" aria-hidden />
+          </span>
+          Safe, private and never medical advice
+        </h2>
         <p className="text-sm leading-relaxed text-body sm:text-base">
           Help is always one tap away: Tele-MANAS (14416) and the emergency number 112 are on the{" "}
           <Link href="/support" className={LINK}>
@@ -118,8 +153,8 @@ export function HomeAbout() {
       <div className="space-y-3">
         <h2 className="text-xl font-semibold">Questions people ask</h2>
         <dl className="space-y-4">
-          {HOME_FAQ.map((item) => (
-            <div key={item.question}>
+          {HOME_FAQ.map((item, index) => (
+            <div key={item.question} className={cn("border-l-4 pl-4", ["border-emerald-400", "border-sky-400", "border-violet-400", "border-amber-400", "border-rose-400", "border-indigo-400"][index % 6])}>
               <dt className="text-sm font-semibold sm:text-base">{item.question}</dt>
               <dd className="mt-1 text-sm leading-relaxed text-body sm:text-base">{item.answer}</dd>
             </div>

@@ -6,7 +6,9 @@ const config: Config = {
   content: [
     "./src/pages/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
-    "./src/app/**/*.{ts,tsx}"
+    "./src/app/**/*.{ts,tsx}",
+    // The shared colour palette (src/lib/accents.ts) spells its classes out here.
+    "./src/lib/**/*.{ts,tsx}"
   ],
   theme: {
     extend: {

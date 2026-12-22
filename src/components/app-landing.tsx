@@ -2,7 +2,9 @@ import { CheckCircle2, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 
 import { APP_SLUGS, getAppCommon, getAppPage, type AppSlug } from "@/content/apps";
+import { APP_LOOK } from "@/components/app-icons";
 import { Card, CardContent } from "@/components/ui/card";
+import { accentAt } from "@/lib/accents";
 import type { Locale } from "@/lib/i18n/types";
 import { learnPath, localisedPath } from "@/lib/seo/alternates";
 import { cn } from "@/lib/utils";
@@ -19,10 +21,15 @@ export function AppLandingView({ locale, slug }: { locale: Locale; slug: AppSlug
   const page = getAppPage(locale, slug);
   const common = getAppCommon(locale);
   const others = APP_SLUGS.filter((other) => other !== slug);
+  const { Icon, accent } = APP_LOOK[slug];
 
   return (
     <article lang={locale} className="animate-fade-in-up mx-auto max-w-2xl space-y-6">
-      <header className="space-y-3">
+      <header className={cn("relative space-y-3 overflow-hidden rounded-2xl border p-6", accent.card)}>
+        <div className={cn("absolute inset-x-0 top-0 h-1.5", accent.bar)} aria-hidden />
+        <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", accent.tile)}>
+          <Icon className="h-6 w-6" aria-hidden />
+        </span>
         <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{page.heading}</h1>
         <p className="text-base leading-relaxed text-body">{page.intro}</p>
         <p className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-sm">
@@ -42,9 +49,9 @@ export function AppLandingView({ locale, slug }: { locale: Locale; slug: AppSlug
         <CardContent className="pt-6">
           <h2 className="text-lg font-semibold">{common.featuresHeading}</h2>
           <ul className="mt-3 space-y-2 text-base leading-relaxed text-body">
-            {page.features.map((feature) => (
+            {page.features.map((feature, index) => (
               <li key={feature} className="flex gap-2">
-                <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+                <CheckCircle2 className={cn("mt-1 h-4 w-4 shrink-0", accentAt(index).text)} aria-hidden />
                 <span>{feature}</span>
               </li>
             ))}
@@ -80,13 +87,17 @@ export function AppLandingView({ locale, slug }: { locale: Locale; slug: AppSlug
       <section className="space-y-2">
         <h2 className="text-base font-semibold">{common.moreHeading}</h2>
         <ul className="space-y-1.5 text-sm">
-          {others.map((other) => (
-            <li key={other}>
-              <a href={localisedPath(locale, `apps/${other}`)} className={LINK}>
-                {getAppPage(locale, other).heading}
-              </a>
-            </li>
-          ))}
+          {others.map((other) => {
+            const look = APP_LOOK[other];
+            return (
+              <li key={other} className="flex items-center gap-2">
+                <look.Icon className={cn("h-4 w-4 shrink-0", look.accent.text)} aria-hidden />
+                <a href={localisedPath(locale, `apps/${other}`)} className={LINK}>
+                  {getAppPage(locale, other).heading}
+                </a>
+              </li>
+            );
+          })}
           <li>
             <a href={localisedPath(locale, "apps")} className={LINK}>
               {common.hubLink}

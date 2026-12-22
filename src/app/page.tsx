@@ -6,11 +6,14 @@ import { HeartHandshake, Sparkles, ArrowRight, BookOpen, Building2, TrendingDown
 
 import { useAccountKind } from "@/components/account-kind-provider";
 import { HomeAbout } from "@/components/home-about";
+import { HeroIllustration } from "@/components/illustrations";
 import { useI18n } from "@/components/i18n-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { homeForKind } from "@/lib/account-kind";
+import { ACCENTS } from "@/lib/accents";
 import { getDrinkRecords } from "@/lib/firestore";
 import { learnPath } from "@/lib/seo/alternates";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -89,7 +92,7 @@ export default function HomePage() {
   const quotes = (
     <>
       {/* Daily spotlight quote */}
-      <Card className="relative overflow-hidden border-indigo-500/15 bg-gradient-to-r from-card to-indigo-50 dark:to-indigo-950/20">
+      <Card className="relative overflow-hidden border-violet-500/20 bg-gradient-to-r from-violet-50 via-card to-indigo-50 dark:from-violet-950/30 dark:via-card dark:to-indigo-950/30">
         <div className="absolute right-4 top-4 text-indigo-500/10">
           <Quote className="h-16 w-16" />
         </div>
@@ -109,10 +112,18 @@ export default function HomePage() {
 
       {/* Motivational cards */}
       <div className="grid gap-4 md:grid-cols-3">
-        {QUOTE_KEYS.slice(0, CARD_QUOTE_COUNT).map((quoteKey) => (
-          <Card key={quoteKey} className="group transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-surface-muted hover:shadow-lg hover:shadow-emerald-500/5">
+        {QUOTE_KEYS.slice(0, CARD_QUOTE_COUNT).map((quoteKey, index) => (
+          <Card
+            key={quoteKey}
+            className={cn(
+              "group relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
+              [ACCENTS.amber, ACCENTS.rose, ACCENTS.sky][index].card,
+              [ACCENTS.amber, ACCENTS.rose, ACCENTS.sky][index].hover
+            )}
+          >
+            <div className={cn("absolute inset-x-0 top-0 h-1", [ACCENTS.amber, ACCENTS.rose, ACCENTS.sky][index].bar)} aria-hidden />
             <CardHeader>
-              <CardTitle className="text-sm font-semibold text-body group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
+              <CardTitle className={cn("text-sm font-semibold", [ACCENTS.amber, ACCENTS.rose, ACCENTS.sky][index].text)}>
                 {t("home.recoveryMindset")}
               </CardTitle>
             </CardHeader>
@@ -129,11 +140,19 @@ export default function HomePage() {
           in one heading, before anything else. The greeting and the day's quote are for people who
           already use it. */}
       {!user ? (
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-emerald-50 dark:to-emerald-950/30 p-6 sm:p-8">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/5 blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-sky-500/5 blur-3xl" />
-          <div className="relative">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-100 p-6 dark:from-emerald-950/40 dark:via-card dark:to-violet-950/40 sm:p-8">
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-400/15 blur-3xl" aria-hidden />
+          <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-amber-300/20 blur-3xl" aria-hidden />
+          <div className="relative grid items-center gap-6 md:grid-cols-[1.15fr_1fr]">
+          <div>
             <h1 className="mb-3 text-2xl font-bold leading-tight sm:text-4xl">{t("home.visitorTitle")}</h1>
+            <div className="mb-4 flex gap-1.5" aria-hidden>
+              <span className={cn("h-1.5 w-10 rounded-full", ACCENTS.emerald.dot)} />
+              <span className={cn("h-1.5 w-6 rounded-full", ACCENTS.sky.dot)} />
+              <span className={cn("h-1.5 w-4 rounded-full", ACCENTS.violet.dot)} />
+              <span className={cn("h-1.5 w-3 rounded-full", ACCENTS.amber.dot)} />
+              <span className={cn("h-1.5 w-2 rounded-full", ACCENTS.rose.dot)} />
+            </div>
             <p className="mb-5 max-w-2xl text-sm leading-relaxed text-body sm:text-base">{t("home.visitorBody")}</p>
             <div className="flex flex-wrap gap-2">
               <Button asChild size="lg" className="gap-2">
@@ -151,13 +170,16 @@ export default function HomePage() {
             </div>
             <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted-foreground">{t("home.visitorSafety")}</p>
           </div>
+          <HeroIllustration className="mx-auto max-w-sm" />
+          </div>
         </section>
       ) : (
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-emerald-50 dark:to-emerald-950/30 p-6 sm:p-8">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/5 blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-sky-500/5 blur-3xl" />
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-100 p-6 dark:from-emerald-950/40 dark:via-card dark:to-violet-950/40 sm:p-8">
+        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-400/15 blur-3xl" aria-hidden />
+        <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-amber-300/20 blur-3xl" aria-hidden />
 
-        <div className="relative">
+        <div className="relative grid items-center gap-6 md:grid-cols-[1.4fr_1fr]">
+        <div>
           <div className="mb-2 flex items-center gap-2">
             <HeartHandshake className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
             <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{greetingKey ? t(greetingKey) : "\u00a0"}</span>
@@ -168,7 +190,7 @@ export default function HomePage() {
               return (
                 <>
                   {before}
-                  <span className="bg-gradient-to-r from-emerald-600 to-sky-600 dark:from-emerald-400 dark:to-sky-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-emerald-600 via-sky-600 to-violet-600 dark:from-emerald-400 dark:via-sky-400 dark:to-violet-400 bg-clip-text text-transparent">
                     {t("home.heroIdentity")}
                   </span>
                   {after}
@@ -195,6 +217,8 @@ export default function HomePage() {
             )}
 
           </div>
+        </div>
+        <HeroIllustration className="mx-auto hidden max-w-xs md:block" />
         </div>
       </section>
       )}
@@ -245,9 +269,9 @@ export default function HomePage() {
               <p className="text-2xl font-bold">{recordCount} <span className="text-sm font-normal text-muted-foreground">{t("home.logged")}</span></p>
             </CardContent>
           </Card>
-          <Card className="sm:col-span-2 lg:col-span-1">
+          <Card className={cn("sm:col-span-2 lg:col-span-1", ACCENTS.violet.card)}>
             <CardHeader className="pb-2">
-              <CardDescription>{t("home.quickActions")}</CardDescription>
+              <CardDescription className={ACCENTS.violet.text}>{t("home.quickActions")}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               <Button asChild size="sm" variant="secondary">
@@ -264,11 +288,13 @@ export default function HomePage() {
       {user && quotes}
 
       {/* The guides: useful whether or not someone ever makes an account. */}
-      <Card>
+      <Card className={ACCENTS.amber.card}>
         <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center">
           <div className="flex-1">
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <BookOpen className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            <h3 className="flex items-center gap-3 text-lg font-semibold">
+              <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", ACCENTS.amber.tile)}>
+                <BookOpen className="h-5 w-5" aria-hidden />
+              </span>
               {t("learn.hubTitle")}
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">{t("learn.hubIntro")}</p>
@@ -283,11 +309,13 @@ export default function HomePage() {
       </Card>
 
       {/* Organisations that might run a pilot. Kept below the help, never above it. */}
-      <Card>
+      <Card className={ACCENTS.indigo.card}>
         <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center">
           <div className="flex-1">
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <Building2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            <h3 className="flex items-center gap-3 text-lg font-semibold">
+              <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", ACCENTS.indigo.tile)}>
+                <Building2 className="h-5 w-5" aria-hidden />
+              </span>
               {t("home.orgTitle")}
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">{t("home.orgBody")}</p>
@@ -303,7 +331,7 @@ export default function HomePage() {
 
       {/* CTA for non-logged-in */}
       {!user && (
-        <Card className="border-emerald-500/20 bg-gradient-to-r from-emerald-50 dark:from-emerald-950/30 to-card">
+        <Card className="border-rose-500/20 bg-gradient-to-r from-rose-50 via-amber-50 to-emerald-50 dark:from-rose-950/30 dark:via-card dark:to-emerald-950/30">
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:text-left">
             <div className="flex-1">
               <h3 className="text-lg font-semibold">{t("home.ctaTitle")}</h3>

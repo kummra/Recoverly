@@ -2,6 +2,8 @@ import { ShieldAlert } from "lucide-react";
 import Link from "next/link";
 
 import { APP_SLUGS, getAppCommon, getAppPage } from "@/content/apps";
+import { APP_LOOK } from "@/components/app-icons";
+import { HeroIllustration } from "@/components/illustrations";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Locale } from "@/lib/i18n/types";
 import { learnPath, localisedPath } from "@/lib/seo/alternates";
@@ -20,7 +22,9 @@ export function AppsHubView({ locale }: { locale: Locale }) {
 
   return (
     <article lang={locale} className="animate-fade-in-up mx-auto max-w-2xl space-y-6">
-      <header className="space-y-3">
+      <header className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-100 p-6 dark:from-emerald-950/40 dark:via-card dark:to-violet-950/40">
+        <div className="grid items-center gap-4 sm:grid-cols-[1.4fr_1fr]">
+        <div className="space-y-3">
         <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{common.hubHeading}</h1>
         <p className="text-base leading-relaxed text-body">{common.hubIntro}</p>
         <p className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-sm">
@@ -34,15 +38,23 @@ export function AppsHubView({ locale }: { locale: Locale }) {
             {common.howItWorks}
           </a>
         </p>
+        </div>
+        <HeroIllustration className="mx-auto hidden max-w-[14rem] sm:block" />
+        </div>
       </header>
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {APP_SLUGS.map((slug) => {
           const page = getAppPage(locale, slug);
+          const { Icon, accent } = APP_LOOK[slug];
           return (
             <li key={slug}>
-              <Card className="h-full">
+              <Card className={cn("relative h-full overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg", accent.card, accent.hover)}>
+                <div className={cn("absolute inset-x-0 top-0 h-1", accent.bar)} aria-hidden />
                 <CardContent className="space-y-2 pt-6">
+                  <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl", accent.tile)}>
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
                   <h2 className="text-base font-semibold leading-snug">
                     <a href={localisedPath(locale, `apps/${slug}`)} className={LINK}>
                       {page.heading}
