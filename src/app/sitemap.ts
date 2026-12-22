@@ -57,7 +57,9 @@ const TRANSLATED: Route[] = [
       lastModified: learnLastModified(slug)
     })
   ),
-  // What Recoverly is for, one search intent per page.
+  // What Recoverly is for: the hub for broad "alcohol app" searches, then one
+  // search intent per page.
+  { path: "apps", priority: 0.9, changeFrequency: "monthly", lastModified: APPS_UPDATED },
   ...APP_SLUGS.map(
     (slug): Route => ({ path: `apps/${slug}`, priority: 0.8, changeFrequency: "monthly", lastModified: APPS_UPDATED })
   )
