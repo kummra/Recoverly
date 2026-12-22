@@ -14,7 +14,7 @@ export function LearnHub({ locale }: { locale: Locale }) {
   const t = createTranslator(locale);
   return (
     <div className="animate-fade-in-up mx-auto max-w-2xl space-y-6">
-      <div className="flex items-center gap-4 rounded-2xl border border-amber-500/25 bg-gradient-to-r from-amber-50 via-rose-50 to-violet-50 p-5 dark:from-amber-950/30 dark:via-card dark:to-violet-950/30">
+      <div className="flex items-center gap-4 rounded-2xl border border-amber-500/25 bg-gradient-to-r from-amber-100 via-rose-100 to-violet-100 p-5 dark:from-amber-900/30 dark:via-rose-950/30 dark:to-violet-900/30">
         <div className="flex-1">
           <h1 className="flex items-center gap-2 text-xl font-bold">
             <BookOpen className={cn("h-5 w-5", ACCENTS.amber.text)} aria-hidden />

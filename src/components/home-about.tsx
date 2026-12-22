@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, HeartHandshake, MessageCircleQuestion, ShieldCheck, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 import { useI18n } from "@/components/i18n-provider";
@@ -29,15 +29,25 @@ const LINK =
  * Other languages have their own pages (the guides, support, FAQ and the
  * policy are all translated); this block is not translated yet.
  */
+function SectionIcon({ Icon, tile }: { Icon: LucideIcon; tile: string }) {
+  return (
+    <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", tile)} aria-hidden>
+      <Icon className="h-5 w-5" />
+    </span>
+  );
+}
+
 export function HomeAbout() {
   const { locale } = useI18n();
   const { user } = useAuth();
   if (locale !== "en" || user) return null;
 
   return (
-    <section aria-labelledby="home-about-title" className="space-y-8 rounded-2xl border border-border bg-card p-6 sm:p-8">
+    <section aria-labelledby="home-about-title" className="relative space-y-8 overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <div className="rainbow-bar absolute inset-x-0 top-0 h-1.5" aria-hidden />
       <div className="space-y-3">
-        <h2 id="home-about-title" className="text-xl font-semibold">
+        <h2 id="home-about-title" className="flex items-center gap-3 text-xl font-semibold">
+          <SectionIcon Icon={HeartHandshake} tile={ACCENTS.rose.tile} />
           What Recoverly is: a free sobriety app for India
         </h2>
         <p className="text-sm leading-relaxed text-body sm:text-base">
@@ -53,7 +63,10 @@ export function HomeAbout() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold">What you can do in Recoverly</h2>
+        <h2 className="flex items-center gap-3 text-xl font-semibold">
+          <SectionIcon Icon={Sparkles} tile={ACCENTS.violet.tile} />
+          What you can do in Recoverly
+        </h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {HOME_FEATURES.map((feature, index) => {
             const accent = accentAt(index);
@@ -73,7 +86,10 @@ export function HomeAbout() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold">What people use Recoverly for</h2>
+        <h2 className="flex items-center gap-3 text-xl font-semibold">
+          <SectionIcon Icon={Smartphone} tile={ACCENTS.sky.tile} />
+          What people use Recoverly for
+        </h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {HOME_APPS.map((app) => {
             const { Icon, accent } = APP_LOOK[app.slug];
@@ -82,7 +98,8 @@ export function HomeAbout() {
                 <Link
                   href={`/apps/${app.slug}`}
                   className={cn(
-                    "group flex h-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
+                    "group flex h-full items-center gap-3 rounded-xl border p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
+                    accent.card,
                     accent.hover
                   )}
                 >
@@ -104,7 +121,10 @@ export function HomeAbout() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold">Guides to read first</h2>
+        <h2 className="flex items-center gap-3 text-xl font-semibold">
+          <SectionIcon Icon={BookOpen} tile={ACCENTS.amber.tile} />
+          Guides to read first
+        </h2>
         <p className="text-sm leading-relaxed text-body sm:text-base">
           Plain-language guides, each with the public-health sources it was checked against. You do not need an account to read them.
         </p>
@@ -151,7 +171,10 @@ export function HomeAbout() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold">Questions people ask</h2>
+        <h2 className="flex items-center gap-3 text-xl font-semibold">
+          <SectionIcon Icon={MessageCircleQuestion} tile={ACCENTS.indigo.tile} />
+          Questions people ask
+        </h2>
         <dl className="space-y-4">
           {HOME_FAQ.map((item, index) => (
             <div key={item.question} className={cn("border-l-4 pl-4", ["border-emerald-400", "border-sky-400", "border-violet-400", "border-amber-400", "border-rose-400", "border-indigo-400"][index % 6])}>
