@@ -56,6 +56,9 @@ export function AppStructuredData() {
           email: CONTACT_EMAIL,
           description:
             "A free, private app for people in India who want to cut down or quit alcohol, with tools for the clinics, employers, colleges and NGOs that support them.",
+          // Pages elsewhere that are about this Recoverly, so a search engine can
+          // tell it apart from the unrelated products that share the name.
+          sameAs: ["https://www.producthunt.com/posts/recoverly-2"],
           areaServed: { "@type": "Country", name: "India" },
           knowsLanguage: LANGUAGES,
           // The same sentence the fact sheet (/press) prints, so markup and page agree.
