@@ -88,6 +88,11 @@ export function AppLandingView({ locale, slug }: { locale: Locale; slug: AppSlug
             </li>
           ))}
           <li>
+            <a href={localisedPath(locale, "apps")} className={LINK}>
+              {common.hubLink}
+            </a>
+          </li>
+          <li>
             <a href={learnPath(locale)} className={LINK}>
               {common.guidesLink}
             </a>

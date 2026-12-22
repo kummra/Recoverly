@@ -1,5 +1,5 @@
 import { getLearnArticle, getLearnMeta, learnLastModified, listLearnArticles, type LearnSlug } from "@/content/learn";
-import { getAppPage, type AppSlug } from "@/content/apps";
+import { APP_SLUGS, getAppCommon, getAppPage, type AppSlug } from "@/content/apps";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { createTranslator } from "@/lib/i18n/dictionaries";
 import { en } from "@/lib/i18n/en";
@@ -267,5 +267,43 @@ export function AppLandingStructuredData({ locale, slug }: { locale: Locale; slu
         }}
       />
     </>
+  );
+}
+
+/** The /apps hub: a CollectionPage listing every "what Recoverly is for" page,
+ *  about the one free web app they all describe. No ratings or reviews: the
+ *  app has none to show. */
+export function AppsHubStructuredData({ locale }: { locale: Locale }) {
+  const common = getAppCommon(locale);
+  const url = absoluteUrl(locale, "apps");
+  return (
+    <Ld
+      data={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: common.hubTitle,
+        description: common.hubDescription,
+        url,
+        inLanguage: locale,
+        isAccessibleForFree: true,
+        about: {
+          "@type": "WebApplication",
+          name: "Recoverly",
+          url: BASE_URL,
+          applicationCategory: "HealthApplication",
+          operatingSystem: "Any (web browser)",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" }
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: APP_SLUGS.map((slug, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: getAppPage(locale, slug).heading,
+            url: absoluteUrl(locale, `apps/${slug}`)
+          }))
+        }
+      }}
+    />
   );
 }

@@ -1,5 +1,6 @@
 import { BookOpen, ChevronLeft, ExternalLink, Info, ListChecks, ShieldAlert } from "lucide-react";
 
+import { getAppCommon, getAppPage, type AppSlug } from "@/content/apps";
 import { getLearnArticle, getLearnMeta, type LearnBlock, type LearnSlug } from "@/content/learn";
 import { ListenButton } from "@/components/listen-button";
 import { MedicalDisclaimer } from "@/components/safety-notice";
@@ -59,6 +60,28 @@ function Block({ block }: { block: LearnBlock }) {
     </div>
   );
 }
+
+/** The two app pages that fit what each guide's reader is trying to do, so a
+ *  guide that Google already shows sends readers (and links) to the pages
+ *  that answer "alcohol app" searches. */
+export const GUIDE_APPS: Record<LearnSlug, readonly [AppSlug, AppSlug]> = {
+  "stopping-alcohol-safely": ["quit-drinking-app", "sobriety-app"],
+  "understanding-audit-score": ["drink-tracker-app", "quit-drinking-app"],
+  "standard-drink-india": ["drink-tracker-app", "quit-drinking-app"],
+  "coping-with-alcohol-cravings": ["craving-help-app", "sobriety-app"],
+  "after-a-drinking-slip": ["sobriety-app", "craving-help-app"],
+  "helping-someone-who-drinks": ["family-support-app", "de-addiction-app"],
+  "how-to-cut-down-on-drinking": ["drink-tracker-app", "quit-drinking-app"],
+  "alcohol-and-sleep": ["drink-tracker-app", "quit-drinking-app"],
+  "tele-manas-14416": ["de-addiction-app", "family-support-app"],
+  "how-to-say-no-to-a-drink": ["sobriety-app", "craving-help-app"],
+  "alcohol-anxiety-and-low-mood": ["craving-help-app", "quit-drinking-app"],
+  "what-happens-when-you-stop-drinking": ["sobriety-app", "quit-drinking-app"],
+  "alcohol-and-your-liver": ["quit-drinking-app", "drink-tracker-app"],
+  "alcohol-and-blood-pressure": ["drink-tracker-app", "quit-drinking-app"],
+  "alcohol-bottle-sizes-india": ["drink-tracker-app", "quit-drinking-app"],
+  "alcohol-percentage-in-drinks": ["drink-tracker-app", "quit-drinking-app"]
+};
 
 /**
  * One Learn guide, rendered entirely on the server in the language of its URL.
@@ -165,6 +188,20 @@ export function LearnArticleView({ locale, slug }: { locale: Locale; slug: Learn
         <CardContent className="space-y-2 pt-6">
           <h2 className="text-base font-semibold">{t("learn.appTitle")}</h2>
           <p className="text-sm leading-relaxed text-body">{t("learn.appBody")}</p>
+          <ul className="space-y-1 text-sm">
+            {GUIDE_APPS[slug].map((app) => (
+              <li key={app}>
+                <a href={localisedPath(locale, `apps/${app}`)} className={LINK}>
+                  {getAppPage(locale, app).heading}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={localisedPath(locale, "apps")} className={LINK}>
+                {getAppCommon(locale).hubLink}
+              </a>
+            </li>
+          </ul>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <a href={localisedPath(locale, "guide")} className={LINK}>
               {t("footer.howItWorks")}

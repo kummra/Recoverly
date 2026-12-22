@@ -67,6 +67,11 @@ export function HomeAbout() {
             </li>
           ))}
         </ul>
+        <p className="text-sm text-body sm:text-base">
+          <Link href="/apps" className={LINK}>
+            Everything the free alcohol app does
+          </Link>
+        </p>
       </div>
 
       <div className="space-y-3">
