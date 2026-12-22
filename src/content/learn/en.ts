@@ -287,8 +287,8 @@ export const en: LearnCatalog = {
     ]
   },
   "standard-drink-india": {
-    "title": "How much alcohol is in a peg, a beer or a glass of wine?",
-    "description": "A small peg, a bottle of strong beer and a glass of wine hold different amounts of alcohol. Learn to count Indian drinks in grams and standard drinks.",
+    "title": "How many ml is 1 peg, and how much alcohol is in a beer?",
+    "description": "A small peg is 30 ml and about 1 standard drink. A 650 ml strong beer equals about 4 small pegs. Count pegs, beer and wine in India in grams.",
     "summary": "A 30 ml peg of spirits is about one standard drink. A 650 ml bottle of strong beer is about four. You can calculate any drink from its size and label strength.",
     "keyPoints": [
       "In India, one standard drink is 10 grams of pure alcohol. A 30 ml peg of spirits at 42.8% is about one.",
