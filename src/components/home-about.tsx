@@ -33,7 +33,7 @@ export function HomeAbout() {
     <section aria-labelledby="home-about-title" className="space-y-8 rounded-2xl border border-border bg-card p-6 sm:p-8">
       <div className="space-y-3">
         <h2 id="home-about-title" className="text-xl font-semibold">
-          A free, private sobriety app to quit or cut down alcohol
+          What Recoverly is: a free sobriety app for India
         </h2>
         <p className="text-sm leading-relaxed text-body sm:text-base">
           Recoverly is a free web app for people in India who want to drink less or stop. It is private by design, works in any
