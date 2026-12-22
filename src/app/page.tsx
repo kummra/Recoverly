@@ -7,7 +7,7 @@ import { HeartHandshake, Sparkles, ArrowRight, BookOpen, Building2, TrendingDown
 import { useAccountKind } from "@/components/account-kind-provider";
 import { HomeAbout } from "@/components/home-about";
 import { HeroIllustration } from "@/components/illustrations";
-import { CalmScene, FamilyScene, SunriseScene } from "@/components/scenes";
+import { Photo } from "@/components/photos";
 import { useI18n } from "@/components/i18n-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { homeForKind } from "@/lib/account-kind";
@@ -176,11 +176,11 @@ export default function HomePage() {
         </section>
       ) : null}
       {!user ? (
-        // A fresh start, family beside you and a calm moment: what the app is for, in pictures.
+        // A fresh start, a day ticked off and someone to talk to: what the app is for, in pictures.
         <div className="grid gap-4 sm:grid-cols-3" aria-hidden>
-          <SunriseScene className="rounded-2xl shadow-sm ring-1 ring-amber-500/20" />
-          <FamilyScene className="rounded-2xl shadow-sm ring-1 ring-rose-500/20" />
-          <CalmScene className="rounded-2xl shadow-sm ring-1 ring-violet-500/20" />
+          <Photo name="sunrise-walk" sizes="(min-width: 640px) 22rem, 100vw" className="rounded-2xl shadow-md ring-1 ring-amber-500/30" />
+          <Photo name="calendar-tick" sizes="(min-width: 640px) 22rem, 100vw" className="rounded-2xl shadow-md ring-1 ring-emerald-500/30" />
+          <Photo name="counsellor-talk" sizes="(min-width: 640px) 22rem, 100vw" className="rounded-2xl shadow-md ring-1 ring-violet-500/30" />
         </div>
       ) : (
       <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-100 via-sky-100 to-fuchsia-100 p-6 dark:from-emerald-900/40 dark:via-indigo-950/40 dark:to-fuchsia-900/30 sm:p-8">

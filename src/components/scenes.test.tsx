@@ -43,3 +43,13 @@ describe("colour palette", () => {
     }
   });
 });
+
+describe("photos", () => {
+  it("has a file in /public/photos for every photo an app page uses", async () => {
+    const { existsSync } = await import("fs");
+    const { APP_PHOTOS } = await import("@/components/photos");
+    for (const name of Object.values(APP_PHOTOS)) {
+      expect(existsSync(`public/photos/${name}.jpg`)).toBe(true);
+    }
+  });
+});
