@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Building2, Chrome, Eye, EyeOff, HeartHandshake, Lock, MailCheck, ShieldCheck, Stethoscope, Users } from "lucide-react";
 
 import { useT } from "@/components/i18n-provider";
+import { WelcomeScene } from "@/components/scenes";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -221,6 +222,8 @@ export function LoginContent() {
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("login.heroBody")}</p>
         </div>
+
+        <WelcomeScene className="hidden max-w-md rounded-2xl sm:block" />
 
         <div className="space-y-3">
           <div className="flex items-start gap-3 rounded-xl border border-border bg-surface-muted p-3">

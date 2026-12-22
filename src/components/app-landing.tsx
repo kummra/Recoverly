@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { APP_SLUGS, getAppCommon, getAppPage, type AppSlug } from "@/content/apps";
 import { APP_LOOK } from "@/components/app-icons";
+import { APP_SCENES } from "@/components/scenes";
 import { Card, CardContent } from "@/components/ui/card";
 import { accentAt } from "@/lib/accents";
 import type { Locale } from "@/lib/i18n/types";
@@ -22,11 +23,13 @@ export function AppLandingView({ locale, slug }: { locale: Locale; slug: AppSlug
   const common = getAppCommon(locale);
   const others = APP_SLUGS.filter((other) => other !== slug);
   const { Icon, accent } = APP_LOOK[slug];
+  const Scene = APP_SCENES[slug];
 
   return (
     <article lang={locale} className="animate-fade-in-up mx-auto max-w-2xl space-y-6">
       <header className={cn("relative space-y-3 overflow-hidden rounded-2xl border p-6", accent.card)}>
         <div className={cn("absolute inset-x-0 top-0 h-1.5", accent.bar)} aria-hidden />
+        <Scene className="rounded-xl" />
         <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", accent.tile)}>
           <Icon className="h-6 w-6" aria-hidden />
         </span>

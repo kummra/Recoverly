@@ -4,6 +4,7 @@ import Link from "next/link";
 import { APP_SLUGS, getAppCommon, getAppPage } from "@/content/apps";
 import { APP_LOOK } from "@/components/app-icons";
 import { HeroIllustration } from "@/components/illustrations";
+import { APP_SCENES } from "@/components/scenes";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Locale } from "@/lib/i18n/types";
 import { learnPath, localisedPath } from "@/lib/seo/alternates";
@@ -47,11 +48,13 @@ export function AppsHubView({ locale }: { locale: Locale }) {
         {APP_SLUGS.map((slug) => {
           const page = getAppPage(locale, slug);
           const { Icon, accent } = APP_LOOK[slug];
+          const Scene = APP_SCENES[slug];
           return (
             <li key={slug}>
               <Card className={cn("relative h-full overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg", accent.card, accent.hover)}>
                 <div className={cn("absolute inset-x-0 top-0 h-1", accent.bar)} aria-hidden />
                 <CardContent className="space-y-2 pt-6">
+                  <Scene className="mb-1 rounded-xl" />
                   <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl", accent.tile)}>
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>

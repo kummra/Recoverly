@@ -1,14 +1,15 @@
 import { BookOpen, ChevronLeft, ExternalLink, Info, ListChecks, ShieldAlert } from "lucide-react";
 
 import { getAppCommon, getAppPage, type AppSlug } from "@/content/apps";
-import { getLearnArticle, getLearnMeta, type LearnBlock, type LearnSlug } from "@/content/learn";
+import { getLearnArticle, getLearnMeta, LEARN_SLUGS, type LearnBlock, type LearnSlug } from "@/content/learn";
 import { ListenButton } from "@/components/listen-button";
+import { GUIDE_SCENES } from "@/components/scenes";
 import { MedicalDisclaimer } from "@/components/safety-notice";
 import { ShareButton } from "@/components/share-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { createTranslator } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/types";
-import { ACCENTS } from "@/lib/accents";
+import { ACCENTS, accentAt } from "@/lib/accents";
 import { localisedPath } from "@/lib/seo/alternates";
 import { cn } from "@/lib/utils";
 
@@ -91,6 +92,8 @@ export function LearnArticleView({ locale, slug }: { locale: Locale; slug: Learn
   const t = createTranslator(locale);
   const article = getLearnArticle(locale, slug);
   const meta = getLearnMeta(slug);
+  const accent = accentAt(LEARN_SLUGS.indexOf(slug));
+  const Scene = GUIDE_SCENES[slug];
 
   return (
     <article className="animate-fade-in-up mx-auto max-w-2xl space-y-6">
@@ -105,7 +108,9 @@ export function LearnArticleView({ locale, slug }: { locale: Locale; slug: Learn
       {/* What "Listen" reads: the guide itself, in order. The controls, the
           dates and the source list are marked data-no-speech or sit outside. */}
       <div id="learn-readable" className="space-y-6">
-      <header className="space-y-3">
+      <header className={cn("relative space-y-3 overflow-hidden rounded-2xl border p-5 sm:p-6", accent.card)}>
+        <div className={cn("absolute inset-x-0 top-0 h-1.5", accent.bar)} aria-hidden />
+        <Scene className="rounded-xl" />
         <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{article.title}</h1>
         <p className="text-base leading-relaxed text-muted-foreground">{article.summary}</p>
         <p data-no-speech className="text-xs text-subtle">

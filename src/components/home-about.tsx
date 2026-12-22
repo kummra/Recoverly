@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useI18n } from "@/components/i18n-provider";
 import { APP_LOOK } from "@/components/app-icons";
 import { FEATURE_SPOTS } from "@/components/illustrations";
+import { APP_SCENES, TalkScene } from "@/components/scenes";
 import { useAuth } from "@/hooks/use-auth";
 import { ACCENTS, accentAt } from "@/lib/accents";
 import { HOME_APPS, HOME_FAQ, HOME_FEATURES, HOME_GUIDES } from "@/lib/seo/home-content";
@@ -29,6 +30,21 @@ const LINK =
  * Other languages have their own pages (the guides, support, FAQ and the
  * policy are all translated); this block is not translated yet.
  */
+const FAQ_BORDERS = [
+  "border-emerald-400",
+  "border-sky-400",
+  "border-violet-400",
+  "border-amber-400",
+  "border-rose-400",
+  "border-teal-400",
+  "border-fuchsia-400",
+  "border-orange-400",
+  "border-indigo-400",
+  "border-lime-400",
+  "border-pink-400",
+  "border-cyan-400"
+];
+
 function SectionIcon({ Icon, tile }: { Icon: LucideIcon; tile: string }) {
   return (
     <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", tile)} aria-hidden>
@@ -93,20 +109,24 @@ export function HomeAbout() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {HOME_APPS.map((app) => {
             const { Icon, accent } = APP_LOOK[app.slug];
+            const Scene = APP_SCENES[app.slug];
             return (
               <li key={app.slug}>
                 <Link
                   href={`/apps/${app.slug}`}
                   className={cn(
-                    "group flex h-full items-center gap-3 rounded-xl border p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
+                    "group flex h-full flex-col gap-3 rounded-xl border p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
                     accent.card,
                     accent.hover
                   )}
                 >
-                  <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", accent.tile)}>
-                    <Icon className="h-5 w-5" aria-hidden />
+                  <Scene className="rounded-lg" />
+                  <span className="flex items-center gap-3">
+                    <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", accent.tile)}>
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="flex-1 group-hover:underline">{app.heading}</span>
                   </span>
-                  <span className="flex-1 group-hover:underline">{app.heading}</span>
                 </Link>
               </li>
             );
@@ -145,7 +165,8 @@ export function HomeAbout() {
         </p>
       </div>
 
-      <div className={cn("space-y-3 rounded-2xl border p-5", ACCENTS.amber.card)}>
+      <div className={cn("grid items-center gap-4 rounded-2xl border p-5 md:grid-cols-[1fr_15rem]", ACCENTS.amber.card)}>
+        <div className="space-y-3">
         <h2 className="flex items-center gap-3 text-xl font-semibold">
           <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", ACCENTS.amber.tile)}>
             <ShieldCheck className="h-5 w-5" aria-hidden />
@@ -168,6 +189,8 @@ export function HomeAbout() {
           </Link>
           .
         </p>
+        </div>
+        <TalkScene className="rounded-xl" />
       </div>
 
       <div className="space-y-3">
@@ -177,7 +200,7 @@ export function HomeAbout() {
         </h2>
         <dl className="space-y-4">
           {HOME_FAQ.map((item, index) => (
-            <div key={item.question} className={cn("border-l-4 pl-4", ["border-emerald-400", "border-sky-400", "border-violet-400", "border-amber-400", "border-rose-400", "border-indigo-400"][index % 6])}>
+            <div key={item.question} className={cn("border-l-4 pl-4", FAQ_BORDERS[index % FAQ_BORDERS.length])}>
               <dt className="text-sm font-semibold sm:text-base">{item.question}</dt>
               <dd className="mt-1 text-sm leading-relaxed text-body sm:text-base">{item.answer}</dd>
             </div>

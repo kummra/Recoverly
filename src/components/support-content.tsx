@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n/types";
 import { WithdrawalWarning } from "@/components/safety-notice";
 import { ShareButton } from "@/components/share-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { TalkScene } from "@/components/scenes";
 import { HELPLINES } from "@/lib/safety";
 
 const indiaHelplines = [
@@ -41,6 +42,8 @@ export function SupportContent({ locale }: { locale: Locale }) {
             thing a person can do with this page. */}
         <ShareButton locale={locale} text={t("share.supportText")} className="mt-3" />
       </div>
+
+      <TalkScene className="mx-auto max-w-md rounded-2xl" />
 
       {/* Crisis — most important, shown first */}
       <Card className="border-sky-500/40 bg-sky-500/5">
