@@ -140,12 +140,12 @@ export default function HomePage() {
           in one heading, before anything else. The greeting and the day's quote are for people who
           already use it. */}
       {!user ? (
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-100 p-6 dark:from-emerald-950/40 dark:via-card dark:to-violet-950/40 sm:p-8">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-100 via-sky-100 to-fuchsia-100 p-6 dark:from-emerald-900/40 dark:via-indigo-950/40 dark:to-fuchsia-900/30 sm:p-8">
           <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-400/15 blur-3xl" aria-hidden />
           <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-amber-300/20 blur-3xl" aria-hidden />
           <div className="relative grid items-center gap-6 md:grid-cols-[1.15fr_1fr]">
           <div>
-            <h1 className="mb-3 text-2xl font-bold leading-tight sm:text-4xl">{t("home.visitorTitle")}</h1>
+            <h1 className="text-rainbow mb-3 text-2xl font-extrabold leading-tight sm:text-4xl">{t("home.visitorTitle")}</h1>
             <div className="mb-4 flex gap-1.5" aria-hidden>
               <span className={cn("h-1.5 w-10 rounded-full", ACCENTS.emerald.dot)} />
               <span className={cn("h-1.5 w-6 rounded-full", ACCENTS.sky.dot)} />
@@ -174,7 +174,7 @@ export default function HomePage() {
           </div>
         </section>
       ) : (
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-100 p-6 dark:from-emerald-950/40 dark:via-card dark:to-violet-950/40 sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-100 via-sky-100 to-fuchsia-100 p-6 dark:from-emerald-900/40 dark:via-indigo-950/40 dark:to-fuchsia-900/30 sm:p-8">
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-400/15 blur-3xl" aria-hidden />
         <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-amber-300/20 blur-3xl" aria-hidden />
 
@@ -190,7 +190,7 @@ export default function HomePage() {
               return (
                 <>
                   {before}
-                  <span className="bg-gradient-to-r from-emerald-600 via-sky-600 to-violet-600 dark:from-emerald-400 dark:via-sky-400 dark:to-violet-400 bg-clip-text text-transparent">
+                  <span className="text-rainbow">
                     {t("home.heroIdentity")}
                   </span>
                   {after}
