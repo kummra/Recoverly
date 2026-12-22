@@ -15,6 +15,7 @@ import { useT } from "@/components/i18n-provider";
 import { type AccountKind, homeForKind } from "@/lib/account-kind";
 import { chooseOwnTracking } from "@/lib/account-type";
 import type { CircleRole } from "@/lib/circle";
+import { accentAt } from "@/lib/accents";
 import { cn } from "@/lib/utils";
 
 type NavItem = {
@@ -111,7 +112,8 @@ export function TopNav() {
   const items = !user ? navItems : kind.ready ? itemsFor(kind) : navItems.filter((item) => item.href === "/" || item.href === "/settings");
 
   return (
-    <header className="mb-6 rounded-2xl border border-border bg-surface-muted px-4 py-3 backdrop-blur-md">
+    <header className="relative mb-6 overflow-hidden rounded-2xl border border-border bg-surface-muted px-4 py-3 backdrop-blur-md">
+      <div className="rainbow-bar absolute inset-x-0 top-0 h-1" aria-hidden />
       {/* On a phone the header wraps instead of overflowing: a long "Log in" in Tamil or Malayalam pushed the menu
           button off a 360px screen. From the width where the full menu shows, it stays on one row. */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 md:flex-nowrap">
@@ -122,7 +124,7 @@ export function TopNav() {
 
         {/* Desktop nav */}
         <nav aria-label={t("nav.primary")} className="hidden gap-1 text-sm text-body md:flex">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const Icon = item.icon;
             return (
               <Link
@@ -132,10 +134,11 @@ export function TopNav() {
                 aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 transition-all hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isCurrent(item, pathname) && "bg-surface text-foreground shadow-sm"
+                  isCurrent(item, pathname) &&
+                    "bg-gradient-to-r from-emerald-100 via-sky-100 to-violet-100 text-foreground shadow-sm dark:from-emerald-500/20 dark:via-sky-500/20 dark:to-violet-500/20"
                 )}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={cn("h-4 w-4", accentAt(index).text)} />
                 {t(item.labelKey)}
               </Link>
             );
@@ -186,7 +189,7 @@ export function TopNav() {
       {/* Mobile nav drawer */}
       {mobileOpen && (
         <nav className="mt-3 flex flex-col gap-1 border-t border-border pt-3 md:hidden" aria-label={t("nav.mobile")}>
-          {items.filter((item) => item.href !== "/support").map((item) => {
+          {items.filter((item) => item.href !== "/support").map((item, index) => {
             const Icon = item.icon;
             return (
               <Link
@@ -199,10 +202,11 @@ export function TopNav() {
                 aria-current={isCurrent(item, pathname) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-all hover:bg-surface",
-                  isCurrent(item, pathname) && "bg-surface text-foreground"
+                  isCurrent(item, pathname) &&
+                    "bg-gradient-to-r from-emerald-100 via-sky-100 to-violet-100 text-foreground dark:from-emerald-500/20 dark:via-sky-500/20 dark:to-violet-500/20"
                 )}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={cn("h-4 w-4", accentAt(index).text)} />
                 {t(item.labelKey)}
               </Link>
             );

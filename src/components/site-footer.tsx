@@ -42,7 +42,8 @@ export function SiteFooter() {
   const tracking = !user || (kind.ready && kind.type === "member");
 
   return (
-    <footer className="mt-12 border-t border-border py-6 text-center text-xs text-subtle">
+    <footer className="relative mt-12 py-6 text-center text-xs text-subtle">
+      <div className="rainbow-bar absolute inset-x-0 top-0 h-1 rounded-full" aria-hidden />
       <p>{t("footer.tagline")}</p>
       <nav aria-label="Footer" className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1">
         <a href={href("guide")} className={LINK}>

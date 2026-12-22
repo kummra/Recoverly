@@ -22,7 +22,7 @@ export function AppsHubView({ locale }: { locale: Locale }) {
 
   return (
     <article lang={locale} className="animate-fade-in-up mx-auto max-w-2xl space-y-6">
-      <header className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-100 p-6 dark:from-emerald-950/40 dark:via-card dark:to-violet-950/40">
+      <header className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-100 via-sky-100 to-fuchsia-100 p-6 dark:from-emerald-900/40 dark:via-indigo-950/40 dark:to-fuchsia-900/30">
         <div className="grid items-center gap-4 sm:grid-cols-[1.4fr_1fr]">
         <div className="space-y-3">
         <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{common.hubHeading}</h1>
