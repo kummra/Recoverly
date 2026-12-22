@@ -38,7 +38,9 @@ export const HOME_GUIDES = [
   { slug: "alcohol-anxiety-and-low-mood", title: "Does alcohol help with stress and anxiety? Drinking and mood" },
   { slug: "what-happens-when-you-stop-drinking", title: "What happens when you stop drinking: a simple timeline" },
   { slug: "alcohol-and-your-liver", title: "Alcohol and your liver: signs of damage and what helps" },
-  { slug: "alcohol-and-blood-pressure", title: "Alcohol and blood pressure: what cutting down can do" }
+  { slug: "alcohol-and-blood-pressure", title: "Alcohol and blood pressure: what cutting down can do" },
+  { slug: "alcohol-bottle-sizes-india", title: "Quarter, half, full: how many pegs are in a bottle in India?" },
+  { slug: "alcohol-percentage-in-drinks", title: "How much alcohol is in beer, wine, whisky and desi daru?" }
 ] as const;
 
 /** The "what Recoverly is for" pages, by address and heading. A test checks
