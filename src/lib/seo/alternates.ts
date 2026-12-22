@@ -19,6 +19,7 @@ function isLearnRoute(route: string): boolean {
 }
 
 function isAppRoute(route: string): boolean {
+  if (route === "apps") return true;
   const [section, slug, ...rest] = route.split("/");
   return section === "apps" && rest.length === 0 && isAppSlug(slug);
 }
