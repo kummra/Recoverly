@@ -56,6 +56,12 @@ export type AppCommon = {
   startCta: string;
   howItWorks: string;
   guidesLink: string;
+  /** The /apps hub: <title> (under about 60 characters in English), meta description, h1, intro and the words of a link to it. */
+  hubTitle: string;
+  hubDescription: string;
+  hubHeading: string;
+  hubIntro: string;
+  hubLink: string;
 };
 
 export type AppCatalog = { common: AppCommon; pages: Record<AppSlug, AppPage> };
