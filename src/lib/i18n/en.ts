@@ -169,6 +169,9 @@ export const en: Dictionary = {
   "home.quoteFooter": "A new thought surfaces each day to anchor your intention.",
   "home.recoveryMindset": "Recovery mindset",
   "home.ctaTitle": "Start your recovery journey",
+  "home.visitorTitle": "A free, private app to cut down or quit alcohol",
+  "home.visitorBody": "Recoverly helps you log your drinks, get through cravings and keep going with support from people you trust. It is free, works in your browser and is available in 9 Indian languages.",
+  "home.visitorSafety": "Recoverly is a support tool, not medical care. In an emergency, call 112. For mental health support, call Tele-MANAS on 14416.",
   "home.ctaBody":
     "Create a free account to track consumption, view insights, and talk to our AI guide.",
   "home.orgTitle": "Running a clinic, workplace or college?",

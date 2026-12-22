@@ -86,9 +86,73 @@ export default function HomePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.uid, tracking]);
 
+  const quotes = (
+    <>
+      {/* Daily spotlight quote */}
+      <Card className="relative overflow-hidden border-indigo-500/15 bg-gradient-to-r from-card to-indigo-50 dark:to-indigo-950/20">
+        <div className="absolute right-4 top-4 text-indigo-500/10">
+          <Quote className="h-16 w-16" />
+        </div>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            {t("home.todaysFocus")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="relative text-lg font-medium leading-relaxed text-foreground">
+            {dailyQuoteKey ? <>&ldquo;{t(dailyQuoteKey)}&rdquo;</> : "\u00a0"}
+          </p>
+          <p className="mt-3 text-xs text-subtle">{t("home.quoteFooter")}</p>
+        </CardContent>
+      </Card>
+
+      {/* Motivational cards */}
+      <div className="grid gap-4 md:grid-cols-3">
+        {QUOTE_KEYS.slice(0, CARD_QUOTE_COUNT).map((quoteKey) => (
+          <Card key={quoteKey} className="group transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-surface-muted hover:shadow-lg hover:shadow-emerald-500/5">
+            <CardHeader>
+              <CardTitle className="text-sm font-semibold text-body group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
+                {t("home.recoveryMindset")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm leading-relaxed text-muted-foreground">{t(quoteKey)}</CardContent>
+          </Card>
+        ))}
+      </div>
+    </>
+  );
+
   return (
     <div className="stagger-children space-y-6">
-      {/* Hero section */}
+      {/* First-time visitors (and search engines, which see the signed-out page) get what the app is,
+          in one heading, before anything else. The greeting and the day's quote are for people who
+          already use it. */}
+      {!user ? (
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-emerald-50 dark:to-emerald-950/30 p-6 sm:p-8">
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/5 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-sky-500/5 blur-3xl" />
+          <div className="relative">
+            <h1 className="mb-3 text-2xl font-bold leading-tight sm:text-4xl">{t("home.visitorTitle")}</h1>
+            <p className="mb-5 max-w-2xl text-sm leading-relaxed text-body sm:text-base">{t("home.visitorBody")}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="lg" className="gap-2">
+                <Link href="/login?mode=signup">
+                  {t("home.getStarted")}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="gap-2">
+                <Link href={learnPath(locale)}>
+                  <BookOpen className="h-4 w-4" aria-hidden />
+                  {t("learn.allGuides")}
+                </Link>
+              </Button>
+            </div>
+            <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted-foreground">{t("home.visitorSafety")}</p>
+          </div>
+        </section>
+      ) : (
       <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-emerald-50 dark:to-emerald-950/30 p-6 sm:p-8">
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/5 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-sky-500/5 blur-3xl" />
@@ -133,6 +197,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
+
+      {/* Plain text about what this is: right under the heading for first-time visitors (it shows only to them). */}
+      <HomeAbout />
 
       {/* A supporter or an organisation: the way to their own page, in place of someone's own figures. */}
       {elsewhere && (
@@ -193,38 +261,7 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Daily spotlight quote */}
-      <Card className="relative overflow-hidden border-indigo-500/15 bg-gradient-to-r from-card to-indigo-50 dark:to-indigo-950/20">
-        <div className="absolute right-4 top-4 text-indigo-500/10">
-          <Quote className="h-16 w-16" />
-        </div>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            {t("home.todaysFocus")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="relative text-lg font-medium leading-relaxed text-foreground">
-            {dailyQuoteKey ? <>&ldquo;{t(dailyQuoteKey)}&rdquo;</> : "\u00a0"}
-          </p>
-          <p className="mt-3 text-xs text-subtle">{t("home.quoteFooter")}</p>
-        </CardContent>
-      </Card>
-
-      {/* Motivational cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {QUOTE_KEYS.slice(0, CARD_QUOTE_COUNT).map((quoteKey) => (
-          <Card key={quoteKey} className="group transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-surface-muted hover:shadow-lg hover:shadow-emerald-500/5">
-            <CardHeader>
-              <CardTitle className="text-sm font-semibold text-body group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
-                {t("home.recoveryMindset")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm leading-relaxed text-muted-foreground">{t(quoteKey)}</CardContent>
-          </Card>
-        ))}
-      </div>
+      {user && quotes}
 
       {/* The guides: useful whether or not someone ever makes an account. */}
       <Card>
@@ -282,8 +319,8 @@ export default function HomePage() {
         </Card>
       )}
 
-      {/* Plain text about what this is, for first-time visitors and for search engines. */}
-      <HomeAbout />
+      {/* For first-time visitors the day's quote and the mindset cards come last, after what the app is. */}
+      {!user && quotes}
     </div>
   );
 }
