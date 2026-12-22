@@ -13,7 +13,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        // A gradient across three of the app's colours. The light shades are dark enough for white text
+        // (each stop is at least 5.4:1) and the dark-theme shades light enough for dark text.
+        default:
+          "bg-primary bg-gradient-to-r from-emerald-700 via-teal-700 to-sky-700 text-white shadow-md shadow-teal-700/20 transition-[filter,box-shadow] hover:shadow-lg hover:brightness-110 dark:from-emerald-400 dark:via-sky-400 dark:to-violet-400 dark:text-slate-950 dark:shadow-sky-400/20",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
