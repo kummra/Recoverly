@@ -166,7 +166,7 @@ export const en: AppCatalog = {
       ]
     },
     "de-addiction-app": {
-      "title": "De-addiction app in Hindi and 8 other languages",
+      "title": "Alcohol addiction support app in Hindi and 8 other languages",
       "description": "Recoverly is a free alcohol de-addiction support app in Hindi, Marathi, Punjabi, Tamil, Telugu, Kannada, Malayalam, Gujarati and English.",
       "heading": "Alcohol de-addiction support in your own language",
       "intro": "Recoverly is a free app for nasha mukti from alcohol, made for India. Everything, from the guides to the craving help, works in nine languages, and it can read aloud and take voice input. It does not replace a de-addiction centre or a doctor, but it can support you before, during and after treatment.",

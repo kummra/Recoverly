@@ -109,11 +109,11 @@ export const metadata: Metadata = {
   // template does on every other page. Kept under about 60 characters so a
   // search result does not cut it off.
   title: {
-    default: "Recoverly: free, private app to cut down or quit alcohol",
+    default: "Recoverly: free sobriety app to quit or cut down alcohol",
     template: "%s · Recoverly"
   },
   description:
-    "Free, private app to cut down or quit alcohol. Track drinks, ride out cravings, take the WHO AUDIT self-check, read sourced guides. 9 Indian languages.",
+    "Free, private sobriety app for India to quit or cut down alcohol. Track drinks, get support for cravings and addiction, read guides. 9 Indian languages.",
   keywords: [
     "alcohol recovery app",
     "quit drinking app",
@@ -141,7 +141,7 @@ export const metadata: Metadata = {
   ],
   applicationName: "Recoverly",
   openGraph: {
-    title: "Recoverly: free, private app to cut down or quit alcohol",
+    title: "Recoverly: free sobriety app to quit or cut down alcohol",
     description:
       "Track your drinking privately, get through cravings, read sourced guides and find helplines. In English, Hindi, Marathi, Punjabi, Tamil, Telugu, Kannada, Malayalam and Gujarati.",
     url: "https://recoverly.co.in",
@@ -151,7 +151,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Recoverly: free, private app to cut down or quit alcohol",
+    title: "Recoverly: free sobriety app to quit or cut down alcohol",
     description:
       "Track your drinking privately, get through cravings, read sourced guides and find helplines. Free, in nine Indian languages."
   },
