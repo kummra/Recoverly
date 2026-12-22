@@ -27,7 +27,7 @@ export const HOME_FEATURES = [
 export const HOME_GUIDES = [
   { slug: "stopping-alcohol-safely", title: "Is it safe to stop drinking alcohol suddenly?" },
   { slug: "understanding-audit-score", title: "What does my AUDIT score mean?" },
-  { slug: "standard-drink-india", title: "How much alcohol is in a peg, a beer or a glass of wine?" },
+  { slug: "standard-drink-india", title: "How many ml is 1 peg, and how much alcohol is in a beer?" },
   { slug: "coping-with-alcohol-cravings", title: "What to do when you feel a strong urge to drink alcohol" },
   { slug: "after-a-drinking-slip", title: "I drank after trying to stop. What should I do now?" },
   { slug: "helping-someone-who-drinks", title: "How to help a family member who drinks too much" },
