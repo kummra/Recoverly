@@ -45,7 +45,9 @@ export const LEARN_SLUGS = [
   "alcohol-anxiety-and-low-mood",
   "what-happens-when-you-stop-drinking",
   "alcohol-and-your-liver",
-  "alcohol-and-blood-pressure"
+  "alcohol-and-blood-pressure",
+  "alcohol-bottle-sizes-india",
+  "alcohol-percentage-in-drinks"
 ] as const;
 
 export type LearnSlug = (typeof LEARN_SLUGS)[number];
