@@ -24,7 +24,7 @@ export type Accent = {
 export const ACCENTS = {
   emerald: {
     tile: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-    card: "border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-950/25",
+    card: "border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-950/45",
     text: "text-emerald-700 dark:text-emerald-300",
     bar: "bg-gradient-to-r from-emerald-500 to-teal-400",
     hover: "hover:border-emerald-500/50 hover:shadow-emerald-500/10",
@@ -32,7 +32,7 @@ export const ACCENTS = {
   },
   sky: {
     tile: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
-    card: "border-sky-500/25 bg-sky-50/80 dark:bg-sky-950/25",
+    card: "border-sky-500/25 bg-sky-50/80 dark:bg-sky-950/45",
     text: "text-sky-700 dark:text-sky-300",
     bar: "bg-gradient-to-r from-sky-500 to-cyan-400",
     hover: "hover:border-sky-500/50 hover:shadow-sky-500/10",
@@ -40,7 +40,7 @@ export const ACCENTS = {
   },
   violet: {
     tile: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
-    card: "border-violet-500/25 bg-violet-50/80 dark:bg-violet-950/25",
+    card: "border-violet-500/25 bg-violet-50/80 dark:bg-violet-950/45",
     text: "text-violet-700 dark:text-violet-300",
     bar: "bg-gradient-to-r from-violet-500 to-fuchsia-400",
     hover: "hover:border-violet-500/50 hover:shadow-violet-500/10",
@@ -48,7 +48,7 @@ export const ACCENTS = {
   },
   amber: {
     tile: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
-    card: "border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/25",
+    card: "border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/45",
     text: "text-amber-800 dark:text-amber-300",
     bar: "bg-gradient-to-r from-amber-400 to-orange-400",
     hover: "hover:border-amber-500/50 hover:shadow-amber-500/10",
@@ -56,7 +56,7 @@ export const ACCENTS = {
   },
   rose: {
     tile: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
-    card: "border-rose-500/25 bg-rose-50/80 dark:bg-rose-950/25",
+    card: "border-rose-500/25 bg-rose-50/80 dark:bg-rose-950/45",
     text: "text-rose-700 dark:text-rose-300",
     bar: "bg-gradient-to-r from-rose-500 to-pink-400",
     hover: "hover:border-rose-500/50 hover:shadow-rose-500/10",
@@ -64,7 +64,7 @@ export const ACCENTS = {
   },
   indigo: {
     tile: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300",
-    card: "border-indigo-500/25 bg-indigo-50/80 dark:bg-indigo-950/25",
+    card: "border-indigo-500/25 bg-indigo-50/80 dark:bg-indigo-950/45",
     text: "text-indigo-700 dark:text-indigo-300",
     bar: "bg-gradient-to-r from-indigo-500 to-blue-400",
     hover: "hover:border-indigo-500/50 hover:shadow-indigo-500/10",
