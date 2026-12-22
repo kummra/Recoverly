@@ -252,7 +252,9 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "coping-with-alcohol-cravings",
       "stopping-alcohol-safely",
       "how-to-cut-down-on-drinking",
-      "alcohol-and-your-liver"
+      "alcohol-and-your-liver",
+      "alcohol-bottle-sizes-india",
+      "alcohol-percentage-in-drinks"
     ]
   },
   "coping-with-alcohol-cravings": {
@@ -761,6 +763,135 @@ export const LEARN_META: Record<LearnSlug, LearnMeta> = {
       "what-happens-when-you-stop-drinking",
       "how-to-cut-down-on-drinking",
       "standard-drink-india"
+    ]
+  },
+  "alcohol-bottle-sizes-india": {
+    "published": "2026-12-22",
+    "reviewed": "2026-12-22",
+    "sources": [
+      {
+        "title": "Prevailing rates of excise duties and other fees",
+        "publisher": "Government of Tripura",
+        "url": "https://taxes.tripura.gov.in/sites/default/files/2024-01/PREVAILING-RATES.pdf"
+      },
+      {
+        "title": "Public notice: MRP of spiced country liquor for 2024-25",
+        "publisher": "Office of the Commissioner of Excise, Entertainment and Luxury Tax, Government of NCT of Delhi",
+        "url": "https://excise.delhi.gov.in/sites/default/files/2025-01/public_notice.pdf"
+      },
+      {
+        "title": "Price structure of country liquor for the year 2024-25",
+        "publisher": "Office of the Commissioner of Excise, Entertainment and Luxury Tax, Government of NCT of Delhi",
+        "url": "https://excise.delhi.gov.in/sites/default/files/2025-01/price_structure.pdf"
+      },
+      {
+        "title": "Food Safety and Standards (Alcoholic Beverages) Regulations, 2018 (compendium, 01.12.2025)",
+        "publisher": "Food Safety and Standards Authority of India (FSSAI), Government of India",
+        "url": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Alcoholic_Beverages_01_12_2025.pdf"
+      },
+      {
+        "title": "Not All Drinks Are Created Equal: Implications for Alcohol Assessment in India",
+        "publisher": "Nayak MB, Kerr W, Greenfield TK, Pillai A. Alcohol and Alcoholism, 2008;43(6):713-718 (PubMed Central, US National Library of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720768/"
+      },
+      {
+        "title": "Alcohol, heavy episodic drinking (drinkers only) past 30 days",
+        "publisher": "World Health Organization, Global Health Observatory",
+        "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/458"
+      },
+      {
+        "title": "No level of alcohol consumption is safe for our health",
+        "publisher": "World Health Organization, Regional Office for Europe",
+        "url": "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health"
+      },
+      {
+        "title": "Ethanol (compound summary, CID 702), Density section",
+        "publisher": "PubChem, US National Library of Medicine, National Institutes of Health",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Ethanol"
+      },
+      {
+        "title": "Alcohol withdrawal",
+        "publisher": "MedlinePlus, US National Library of Medicine",
+        "url": "https://medlineplus.gov/ency/article/000764.htm"
+      },
+      {
+        "title": "National Mental Health Programme (Tele MANAS)",
+        "publisher": "Directorate General of Health Services, Ministry of Health and Family Welfare, Government of India",
+        "url": "https://dghs.mohfw.gov.in/national-mental-health-programme.php"
+      },
+      {
+        "title": "Helpline directory",
+        "publisher": "National Portal of India, Government of India",
+        "url": "https://www.india.gov.in/directory/helpline"
+      }
+    ],
+    "related": [
+      "standard-drink-india",
+      "alcohol-percentage-in-drinks",
+      "how-to-cut-down-on-drinking",
+      "stopping-alcohol-safely"
+    ]
+  },
+  "alcohol-percentage-in-drinks": {
+    "published": "2026-12-22",
+    "reviewed": "2026-12-22",
+    "sources": [
+      {
+        "title": "Food Safety and Standards (Alcoholic Beverages) Regulations, 2018 (compendium, 01.12.2025)",
+        "publisher": "Food Safety and Standards Authority of India (FSSAI), Government of India",
+        "url": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Alcoholic_Beverages_01_12_2025.pdf"
+      },
+      {
+        "title": "Not All Drinks Are Created Equal: Implications for Alcohol Assessment in India",
+        "publisher": "Nayak MB, Kerr W, Greenfield TK, Pillai A. Alcohol and Alcoholism, 2008;43(6):713-718 (PubMed Central, US National Library of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720768/"
+      },
+      {
+        "title": "Alcohol (fact sheet, 28 June 2024)",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol"
+      },
+      {
+        "title": "No level of alcohol consumption is safe for our health",
+        "publisher": "World Health Organization, Regional Office for Europe",
+        "url": "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health"
+      },
+      {
+        "title": "Alcohol, heavy episodic drinking (drinkers only) past 30 days",
+        "publisher": "World Health Organization, Global Health Observatory",
+        "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/458"
+      },
+      {
+        "title": "Ethanol (compound summary, CID 702), Density section",
+        "publisher": "PubChem, US National Library of Medicine, National Institutes of Health",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Ethanol"
+      },
+      {
+        "title": "Epidemiological Alert: Methanol poisoning risk, 7 October 2025",
+        "publisher": "Pan American Health Organization / World Health Organization",
+        "url": "https://www.paho.org/sites/default/files/2025-10/2025-oct-07-phe-methanol-poisoning-alert-final.pdf"
+      },
+      {
+        "title": "Alcohol withdrawal",
+        "publisher": "MedlinePlus, US National Library of Medicine",
+        "url": "https://medlineplus.gov/ency/article/000764.htm"
+      },
+      {
+        "title": "National Mental Health Programme (Tele MANAS)",
+        "publisher": "Directorate General of Health Services, Ministry of Health and Family Welfare, Government of India",
+        "url": "https://dghs.mohfw.gov.in/national-mental-health-programme.php"
+      },
+      {
+        "title": "Helpline directory",
+        "publisher": "National Portal of India, Government of India",
+        "url": "https://www.india.gov.in/directory/helpline"
+      }
+    ],
+    "related": [
+      "standard-drink-india",
+      "alcohol-bottle-sizes-india",
+      "how-to-cut-down-on-drinking",
+      "stopping-alcohol-safely"
     ]
   }
 };

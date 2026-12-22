@@ -1549,5 +1549,248 @@ export const en: LearnCatalog = {
         ]
       }
     ]
+  },
+  "alcohol-bottle-sizes-india": {
+    "title": "Quarter, half, full: how many pegs are in a bottle in India?",
+    "description": "A 750 ml bottle holds 25 small pegs of 30 ml. See the pegs in a 180 ml quarter and a 375 ml half, plus beer bottles, cans and a peti.",
+    "summary": "Liquor in India comes in a few common bottle sizes. Here is how many 30 ml and 60 ml pegs each one holds, how much alcohol that is, and how many bottles are in a case, or peti.",
+    "keyPoints": [
+      "Common spirit bottles are 180 ml (often called a quarter), 375 ml (a half or pint) and 750 ml (a full or quart). Names differ, so read the ml on the label.",
+      "A 750 ml bottle holds 25 small pegs of 30 ml, or 12.5 large pegs of 60 ml. A 180 ml quarter holds 6 small pegs.",
+      "A 180 ml quarter of spirits at 42.8% has about 6 standard drinks. A full 750 ml bottle has about 25.",
+      "A case, or peti, of beer usually holds 12 bottles of 650 ml. A case of spirits holds 12 full bottles, 24 halves or 48 quarters.",
+      "No amount of alcohol is free of risk. If you drink heavily every day, speak to a doctor before you stop. In an emergency, call 112."
+    ],
+    "sections": [
+      {
+        "heading": "Bottle names and sizes in India",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Spirits such as whisky, rum, brandy and vodka are sold in a few common sizes. The excise rates published by the Government of Tripura list cases of 750 ml, 375 ml and 180 ml bottles. People often use these names for them."
+          },
+          {
+            "type": "list",
+            "items": [
+              "180 ml: often called a quarter. Delhi's excise notice for country liquor calls it a nip.",
+              "375 ml: often called a half, an adha or a pint.",
+              "750 ml: often called a full, a bottle or a quart."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "The names are not fixed. The same word can mean a different size in another state or shop, so the ml printed on the label is what counts."
+          },
+          {
+            "type": "p",
+            "text": "A case, or peti, of spirits holds 12 bottles of 750 ml, 24 of 375 ml or 48 of 180 ml in the Tripura rates. In Delhi, a case of 180 ml country liquor holds 50."
+          }
+        ]
+      },
+      {
+        "heading": "How many pegs are in each bottle",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A small peg is 30 ml and a large peg is 60 ml. Some bars and homes pour other sizes, so measure your own once. These counts assume every peg is poured exactly."
+          },
+          {
+            "type": "list",
+            "items": [
+              "180 ml quarter: 6 small pegs or 3 large pegs.",
+              "375 ml half: 12.5 small pegs or about 6 large pegs.",
+              "750 ml full: 25 small pegs or 12.5 large pegs.",
+              "1 litre, or 1,000 ml: about 33 small pegs or about 17 large pegs."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "To work it out for any bottle, divide its ml by the size of your peg. For example, 750 divided by 30 is 25."
+          }
+        ]
+      },
+      {
+        "heading": "How much alcohol is in a whole bottle",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "In India, one standard drink is 10 grams of pure alcohol. Indian-made spirits are often 42.8%, so a 30 ml peg is about one standard drink. Here are whole bottles, in grams and then standard drinks."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Quarter, 180 ml at 42.8%: about 61 grams, about 6.",
+              "Half, 375 ml at 42.8%: about 127 grams, about 13.",
+              "Full, 750 ml at 42.8%: about 253 grams, about 25.",
+              "Country liquor, 180 ml: from about 27 grams at 19% to about 61 grams at 43%, so about 3 to 6."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "WHO counts 60 grams or more of pure alcohol on one occasion as heavy drinking. A quarter of spirits at 42.8% is already about that much."
+          }
+        ]
+      },
+      {
+        "heading": "Beer bottles, cans and a peti of beer",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Beer is commonly sold in 650 ml bottles and 500 ml sizes, and also in 330 ml bottles. The Tripura excise rates list cases of 650 ml and 500 ml beer with 12 in each. Regular beer is up to 5% and strong beer up to 8%."
+          },
+          {
+            "type": "list",
+            "items": [
+              "330 ml at 5%: about 13 grams, about 1.3 standard drinks.",
+              "500 ml at 5%: about 20 grams, about 2.",
+              "500 ml strong beer at 8%: about 32 grams, about 3.2.",
+              "650 ml at 5%: about 26 grams, about 2.6.",
+              "650 ml strong beer at 8%: about 41 grams, about 4.1."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "A peti of 12 bottles of 650 ml strong beer at 8% holds about 49 standard drinks. Bars use the word pint for different sizes, so ask how many ml it is."
+          }
+        ]
+      },
+      {
+        "heading": "If your count worries you",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Counting does not give you a safe number. WHO says that no amount of alcohol is free of risk, and the risk grows with the amount. Drinking less lowers it. Recoverly lets you log each drink in ml and see your week in standard drinks."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly on your own",
+            "text": "If you drink heavily every day, stopping suddenly can be medically dangerous. Withdrawal can cause seizures and delirium tremens, a severe state with sudden confusion, fever and seeing things that are not there. Speak to a doctor before you stop or cut down a lot. For a seizure or severe confusion, call 112."
+          },
+          {
+            "type": "p",
+            "text": "Take your written count to the doctor. To talk to a counsellor for free, call Tele-MANAS on 14416 or 1-800-891-4416. The national de-addiction helpline, 14446, is also toll-free. Families can call it too."
+          }
+        ]
+      }
+    ]
+  },
+  "alcohol-percentage-in-drinks": {
+    "title": "How much alcohol is in beer, wine, whisky and desi daru?",
+    "description": "Indian rules: beer up to 5%, strong beer up to 8%, wine 7% to 15.5%, whisky 36% to 50%, country liquor 19% to 43%. See the grams in a usual drink.",
+    "summary": "Every drink sold in India must show its strength on the label. Here are the strengths Indian food rules allow for beer, wine, spirits and country liquor, and what they mean in a glass.",
+    "keyPoints": [
+      "Indian food rules allow regular beer up to 5% alcohol, and strong beer above 5% up to 8%.",
+      "Table wine is 7% to 15.5% alcohol. Fortified wine is 15% to 24%.",
+      "Whisky, brandy and vodka are 36% to 50%. Indian-made spirits are often 42.8%. Country liquor is 19% to 43%.",
+      "What harms you is the amount of pure alcohol, not the kind of drink. Read the % on the label.",
+      "If you drink heavily every day, do not stop suddenly. Speak to a doctor first. In an emergency, call 112."
+    ],
+    "sections": [
+      {
+        "heading": "What the % on the label means",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The % on the label is ABV, alcohol by volume. It is the share of the drink that is pure alcohol. Indian food rules say every label must show it, as a percentage or as proof. To turn proof into a percentage, divide it by 1.75131."
+          },
+          {
+            "type": "p",
+            "text": "A label may also say how many standard drinks the bottle holds. In India, one standard drink is 12.7 ml of pure alcohol, which weighs 10 grams."
+          }
+        ]
+      },
+      {
+        "heading": "Strengths allowed in India",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "These ranges come from the Food Safety and Standards (Alcoholic Beverages) Regulations, 2018, set by FSSAI, India's food regulator."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Regular or mild beer: more than 0.5% up to 5%.",
+              "Strong beer: more than 5% up to 8%.",
+              "Table wine and fruit wine: 7% to 15.5%.",
+              "Fortified wine: 15% to 24%.",
+              "Whisky, brandy and vodka: 36% to 50%.",
+              "Country liquor, or desi daru: 19% to 43%."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "A study in Delhi, Rajasthan and Goa, published in 2008, found Indian-made spirits at 42.8%, regular beer at 5% and strong beer at 8%. Your bottle may differ, so check its label."
+          }
+        ]
+      },
+      {
+        "heading": "Grams of alcohol in a usual drink",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "To find the grams, multiply the ml by the % as a fraction, then by 0.789, the weight of 1 ml of pure alcohol. Divide by 10 for standard drinks."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Small peg of whisky, 30 ml at 42.8%: about 10 grams, about 1.",
+              "Large peg, 60 ml at 42.8%: about 20 grams, about 2.",
+              "Beer, 650 ml at 5%: about 26 grams, about 2.6.",
+              "Strong beer, 650 ml at 8%: about 41 grams, about 4.1.",
+              "Wine, 150 ml glass at 12%: about 14 grams, about 1.4.",
+              "Country liquor, 60 ml at 43%: about 20 grams, about 2."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "So one 650 ml bottle of strong beer has about as much alcohol as two large pegs of whisky."
+          }
+        ]
+      },
+      {
+        "heading": "Beer and wine are not safer by default",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "WHO says the harm comes from the alcohol itself, whatever the drink. There is risk even at low amounts, and it grows with the amount. A big glass of strong wine or a strong beer can hold more alcohol than a peg."
+          },
+          {
+            "type": "p",
+            "text": "Most harm comes from heavy drinking, on one occasion or over a long time. Drinking less lowers the risk. WHO counts 60 grams or more on one occasion as heavy drinking. That is about three large pegs, or one and a half bottles of strong beer."
+          }
+        ]
+      },
+      {
+        "heading": "Liquor with no label",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Liquor with no label has no known strength. In the 2008 study, tests of home-distilled liquor in rural Rajasthan gave results from about 43% to 87%. It can also contain methanol, a toxic kind of alcohol that can cause blindness or death, even in small amounts."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "If someone becomes ill after unlabelled liquor",
+            "text": "Early signs can be nausea, vomiting, headache and dizziness. Later, vision can become blurred. Signs can start 2 to 48 hours after drinking, or sooner after a large amount. Do not wait. Call 112 or go to the nearest hospital."
+          }
+        ]
+      },
+      {
+        "heading": "If your drinking worries you",
+        "blocks": [
+          {
+            "type": "callout",
+            "tone": "warning",
+            "title": "Do not stop suddenly on your own",
+            "text": "If you drink heavily every day, stopping suddenly can be medically dangerous. Withdrawal can cause seizures and delirium tremens, a severe state with sudden confusion, fever and seeing things that are not there. Speak to a doctor before you stop or cut down a lot. For a seizure or severe confusion, call 112."
+          },
+          {
+            "type": "p",
+            "text": "Take your written count to the doctor. To talk to a counsellor for free, call Tele-MANAS on 14416 or 1-800-891-4416. The national de-addiction helpline, 14446, is also toll-free. Families can call it too."
+          }
+        ]
+      }
+    ]
   }
 };
