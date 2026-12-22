@@ -98,7 +98,8 @@ export function HomeAbout() {
                 <Link
                   href={`/apps/${app.slug}`}
                   className={cn(
-                    "group flex h-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
+                    "group flex h-full items-center gap-3 rounded-xl border p-3 text-sm font-medium leading-snug transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base",
+                    accent.card,
                     accent.hover
                   )}
                 >
