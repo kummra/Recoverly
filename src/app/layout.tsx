@@ -6,6 +6,7 @@ import { AppLockProvider } from "@/components/app-lock-provider";
 import { AuthProvider } from "@/components/auth-provider";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { I18nProvider } from "@/components/i18n-provider";
+import { LiveBand } from "@/components/live-band";
 import { ServiceWorkerRegistrar } from "@/components/service-worker";
 import { SiteFooter } from "@/components/site-footer";
 import { AppStructuredData } from "@/components/structured-data";
@@ -190,6 +191,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <AccountKindProvider>
               <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-6 sm:px-6">
                 <TopNav />
+                <LiveBand />
                 <main className="flex-1">{children}</main>
                 <SiteFooter />
               </div>

@@ -1,6 +1,15 @@
 import { FieldValue, type Firestore } from "firebase-admin/firestore";
 
-import { BAND_RECENT_EVENTS, type BandEvent, BAND_EVENTS } from "@/lib/band";
+import {
+  BAND_ALCOHOL_STATES,
+  BAND_EVENTS,
+  BAND_RECENT_EVENTS,
+  startsAlcoholAlert,
+  type BandAlcoholState,
+  type BandEvent,
+  type BandLive,
+  type BandLiveRow
+} from "@/lib/band";
 
 export type LinkedDevice = {
   deviceId: string;
@@ -84,4 +93,38 @@ export async function deleteDevicesOf(db: Firestore, uid: string): Promise<numbe
   const snap = await db.collection("devices").where("ownerUid", "==", uid).get();
   await Promise.all(snap.docs.map((d) => d.ref.delete()));
   return snap.size;
+}
+
+function alcoholState(value: unknown): BandAlcoholState | null {
+  return typeof value === "string" && (BAND_ALCOHOL_STATES as readonly string[]).includes(value) ? (value as BandAlcoholState) : null;
+}
+
+/**
+ * Saves the band's latest live reading over the last one (only the newest is kept, so
+ * this is not a history of the pulse). When alcohol is newly detected, it also adds a
+ * "breath_high" event, so it shows in the band's history and in what supporters can see.
+ */
+export async function recordBandLive(db: Firestore, uid: string, deviceId: string, live: BandLive): Promise<{ alert: boolean }> {
+  const now = FieldValue.serverTimestamp();
+  const statusRef = db.collection("users").doc(uid).collection("deviceStatus").doc(deviceId);
+  const previous = alcoholState((await statusRef.get()).data()?.live?.alcohol);
+  const alert = startsAlcoholAlert(previous, live.alcohol);
+  await statusRef.set({ live: { bpm: live.bpm, alcohol: live.alcohol, at: now }, lastSeenAt: now }, { merge: true });
+  await db.collection("devices").doc(deviceId).set({ lastSeenAt: now }, { merge: true });
+  if (alert) {
+    await db.collection("users").doc(uid).collection("bandEvents").doc().set({ event: "breath_high", deviceId, createdAt: now, source: "live" });
+  }
+  return { alert };
+}
+
+/** The latest live reading of each band this account has linked, newest band first. */
+export async function readBandLive(db: Firestore, uid: string): Promise<BandLiveRow[]> {
+  const devices = (await listDevices(db, uid)).filter((d) => d.kind === "saiyam_band");
+  if (!devices.length) return [];
+  const statuses = await Promise.all(devices.map((d) => db.collection("users").doc(uid).collection("deviceStatus").doc(d.deviceId).get()));
+  return devices.map((d, i) => {
+    const live = statuses[i].data()?.live as { bpm?: unknown; alcohol?: unknown; at?: unknown } | undefined;
+    const bpm = typeof live?.bpm === "number" && Number.isFinite(live.bpm) ? Math.round(live.bpm) : null;
+    return { deviceId: d.deviceId, label: d.label, bpm, alcohol: alcoholState(live?.alcohol) ?? "warming", at: iso(live?.at) };
+  });
 }

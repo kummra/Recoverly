@@ -34,5 +34,21 @@ export const bandEn: Record<string, string> = {
   "band.event.tamper": "Strap opened",
   "band.event.safe": "Said they're OK now",
   "privacy.s19Title": "The Saiyam band",
-  "privacy.s19Body": "If you link a Saiyam band in Settings, it can add events to your account: which button was pressed, whether a breath check came back clear or high, and whether the strap was opened. They are stored with your other records, no one else sees them unless you choose to share them with someone who supports you, and deleting your account deletes them and unlinks the band. Recoverly never receives your location or a breath-sensor number from the band. If the band is set up to message a trusted person on Telegram, those messages go straight from the band to Telegram, not through Recoverly. If you use the Recoverly app on the band, it also sends the drinks, cravings and self-checks you log on it and any message you send to the coach (which goes to Groq like any other coach message), and it receives your goal, your recent records, the names and fixed messages of the people who support you and your programme card, so that they show on the band. Anyone holding the band can read what it shows unless you use the band's lock."
+  "privacy.s19Body": "If you link a Saiyam band in Settings, it can add events to your account: which button was pressed, whether a breath check came back clear or high, and whether the strap was opened. They are stored with your other records, no one else sees them unless you choose to share them with someone who supports you, and deleting your account deletes them and unlinks the band. Recoverly never receives your location or a breath-sensor number from the band. If the band is set up to message a trusted person on Telegram, those messages go straight from the band to Telegram, not through Recoverly. If you use the Recoverly app on the band, it also sends the drinks, cravings and self-checks you log on it and any message you send to the coach (which goes to Groq like any other coach message), and it receives your goal, your recent records, the names and fixed messages of the people who support you and your programme card, so that they show on the band. Anyone holding the band can read what it shows unless you use the band's lock.",
+  "live.title": "Saiyam band, live",
+  "live.online": "Live",
+  "live.offline": "Offline",
+  "live.bpm": "bpm",
+  "live.noPulse": "No steady pulse found",
+  "live.alcohol.clear": "No alcohol detected",
+  "live.alcohol.high": "Alcohol detected",
+  "live.alcohol.warming": "Alcohol sensor warming up",
+  "live.updated": "Updated {seconds} s ago",
+  "live.lastSeen": "Last reading {minutes} min ago",
+  "live.highNote": "The band's sensor picked up alcohol. It's an estimate, and you're not alone with it.",
+  "live.openSos": "Open Craving SOS",
+  "live.estimate": "Rough readings from simple sensors, not medical measurements. If anyone is in danger, call 112.",
+  "live.whatSent": "While the band is on and connected, it also sends a live reading every few seconds: your pulse and whether its alcohol sensor finds alcohol (clear, alcohol detected, or warming up). Only the newest reading is kept, and it shows at the top of the app.",
+  "privacy.s20Title": "Live readings from the Saiyam band",
+  "privacy.s20Body": "While a linked Saiyam band is on and connected, it sends a live reading every few seconds: the pulse it measures and whether its alcohol sensor finds alcohol, shown as clear, detected or warming up. Recoverly keeps only the newest reading, not a history of your pulse. When the band first detects alcohol, that is also saved as a band event, which supporters see only if you share your band's events with them. These are rough readings from simple sensors, not medical measurements. Unlinking the band or deleting your account removes them."
 };

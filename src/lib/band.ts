@@ -54,3 +54,47 @@ export function bandEventKey(event: BandEvent): string {
 export function isUrgentBandEvent(event: BandEvent): boolean {
   return event === "sos" || event === "breath_high" || event === "tamper";
 }
+
+/**
+ * Live readings: while the band is on and online, it sends its pulse and its alcohol
+ * sensor's state every few seconds (`/api/device/live`), so the app can show them as they
+ * change. The pulse is a rough reading from a simple finger/wrist sensor, and the alcohol
+ * state is the band's own estimate from its MQ-3 against the clean air it measured at start:
+ * "clear", "high" or "warming" (the sensor is still heating up). No sensor number, no
+ * location and nothing typed is accepted.
+ */
+export const BAND_ALCOHOL_STATES = ["clear", "high", "warming"] as const;
+export type BandAlcoholState = (typeof BAND_ALCOHOL_STATES)[number];
+
+export const bandLiveSchema = z
+  .object({
+    /** Beats per minute, or null when the band finds no steady pulse. */
+    bpm: z.number().int().min(30).max(220).nullable(),
+    alcohol: z.enum(BAND_ALCOHOL_STATES)
+  })
+  .strict();
+export type BandLive = z.infer<typeof bandLiveSchema>;
+
+/** How often the band sends a live reading, and how old one may be before the app calls the band offline. */
+export const BAND_LIVE = { sendEverySeconds: 5, pollEverySeconds: 5, staleAfterSeconds: 30 } as const;
+
+export type BandLiveRow = {
+  deviceId: string;
+  label: string;
+  bpm: number | null;
+  alcohol: BandAlcoholState;
+  at: string | null;
+};
+
+/** Whether a live reading is recent enough to call the band online. A missing time is never online. */
+export function isLiveFresh(at: string | null, nowMs: number = Date.now()): boolean {
+  if (!at) return false;
+  const t = Date.parse(at);
+  if (!Number.isFinite(t)) return false;
+  return nowMs - t <= BAND_LIVE.staleAfterSeconds * 1000;
+}
+
+/** A new "high" after anything else is worth an event in the band's history; a "high" that continues is not. */
+export function startsAlcoholAlert(previous: BandAlcoholState | null | undefined, next: BandAlcoholState): boolean {
+  return next === "high" && previous !== "high";
+}
