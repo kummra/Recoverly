@@ -116,6 +116,7 @@ export function SaiyamBand() {
       <CardContent className="space-y-5 text-sm">
         <div className="space-y-2 rounded-xl border border-amber-500/20 bg-amber-50 p-3 text-xs leading-relaxed text-muted-foreground dark:bg-amber-950/10">
           <p>{t("band.whatSent")}</p>
+          <p>{t("live.whatSent")}</p>
           <p>{t("band.estimate")}</p>
           <p className="font-medium text-amber-700 dark:text-amber-300">{t("band.sosNote")}</p>
         </div>
